@@ -170,8 +170,9 @@ public:
 
         bech32_hrp = "lby";
 
-        
+
 vSeeds.emplace_back("zkc7dm35hdpkcglc5sh3k2l4sxbreobnjea2bhzo5egvz27uiwehigyd.onion.");
+vSeeds.emplace_back("5.231.221.18");
 vFixedSeeds.clear();
 
         fDefaultConsistencyChecks = false;

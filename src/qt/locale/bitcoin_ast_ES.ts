@@ -54,11 +54,11 @@
         <translation type="unfinished">&amp;Escoyer</translation>
     </message>
     <message>
-        <source>These are your Bitcoin addresses for sending payments. Always check the amount and the receiving address before sending coins.</source>
+        <source>These are your Libtycoin addresses for sending payments. Always check the amount and the receiving address before sending coins.</source>
         <translation type="unfinished">Estes son les tuyes direcciones de Bitcoin pa mandar pagos. Siempre revisa la cantidá y la dirección de recibimientu antes de mandar los coins.</translation>
     </message>
     <message>
-        <source>These are your Bitcoin addresses for receiving payments. Use the 'Create new receiving address' button in the receive tab to create new addresses.
+        <source>These are your Libtycoin addresses for receiving payments. Use the 'Create new receiving address' button in the receive tab to create new addresses.
 Signing is only possible with addresses of the type 'legacy'.</source>
         <translation type="unfinished">Estes son les tuyes direcciones de Bitcoin pa recibir pagos. Usa el botón 'Crear nueva dirección de recibimientu' na solapa de recibir pa crear nueves direcciones.
 La firma ye possible solamentu con direcciones del tipu 'legacy'.</translation>
@@ -399,7 +399,7 @@ La firma ye possible solamentu con direcciones del tipu 'legacy'.</translation>
         <translation type="unfinished">El proxy ta &lt;b&gt;activáu&lt;/b&gt;: %1</translation>
     </message>
     <message>
-        <source>Send coins to a Bitcoin address</source>
+        <source>Send coins to a Libtycoin address</source>
         <translation type="unfinished">Enviar monedas a una dirección de Bitcoin</translation>
     </message>
     <message>
@@ -443,7 +443,7 @@ La firma ye possible solamentu con direcciones del tipu 'legacy'.</translation>
         <translation type="unfinished">Firmar &amp;mensaje…</translation>
     </message>
     <message>
-        <source>Sign messages with your Bitcoin addresses to prove you own them</source>
+        <source>Sign messages with your Libtycoin addresses to prove you own them</source>
         <translation type="unfinished">Firmar mensajes con les tuyas direcciones de Bitcoin pa probar que les tienes</translation>
     </message>
     <message>
@@ -451,7 +451,7 @@ La firma ye possible solamentu con direcciones del tipu 'legacy'.</translation>
         <translation type="unfinished">&amp;Verificar mensaje…</translation>
     </message>
     <message>
-        <source>Verify messages to ensure they were signed with specified Bitcoin addresses</source>
+        <source>Verify messages to ensure they were signed with specified Libtycoin addresses</source>
         <translation type="unfinished">Verificar los mensajes pa asegurar que fueron firmados con les direcciones de Bitcoin especificaes</translation>
     </message>
     <message>
@@ -511,8 +511,8 @@ La firma ye possible solamentu con direcciones del tipu 'legacy'.</translation>
         <translation type="unfinished">Conectando con pares…</translation>
     </message>
     <message>
-        <source>Request payments (generates QR codes and bitcoin: URIs)</source>
-        <translation type="unfinished">Solicitar pagamientos (xenera códigos QR y bitcoin: URIs)</translation>
+        <source>Request payments (generates QR codes and libtycoin: URIs)</source>
+        <translation type="unfinished">Solicitar pagamientos (xenera códigos QR y libtycoin: URIs)</translation>
     </message>
     <message>
         <source>Show the list of used sending addresses and labels</source>
@@ -561,7 +561,7 @@ La firma ye possible solamentu con direcciones del tipu 'legacy'.</translation>
         <translation type="unfinished">Actualizáu</translation>
     </message>
     <message>
-        <source>Load Partially Signed Bitcoin Transaction</source>
+        <source>Load Partially Signed Libtycoin Transaction</source>
         <translation type="unfinished">Cargar Transacción de Bitcoin Parcialmente Firmada</translation>
     </message>
     <message>
@@ -569,7 +569,7 @@ La firma ye possible solamentu con direcciones del tipu 'legacy'.</translation>
         <translation type="unfinished">Cargar PSBT dende el &amp;portapapeles…</translation>
     </message>
     <message>
-        <source>Load Partially Signed Bitcoin Transaction from clipboard</source>
+        <source>Load Partially Signed Libtycoin Transaction from clipboard</source>
         <translation type="unfinished">Cargar Transacción de Bitcoin Parcialmente Firmada dende el portapapeles</translation>
     </message>
     <message>
@@ -589,8 +589,8 @@ La firma ye possible solamentu con direcciones del tipu 'legacy'.</translation>
         <translation type="unfinished">&amp;Direcciones de recepción</translation>
     </message>
     <message>
-        <source>Open a bitcoin: URI</source>
-        <translation type="unfinished">Abrir un bitcoin: URI</translation>
+        <source>Open a libtycoin: URI</source>
+        <translation type="unfinished">Abrir un libtycoin: URI</translation>
     </message>
     <message>
         <source>Open Wallet</source>
@@ -627,7 +627,7 @@ La firma ye possible solamentu con direcciones del tipu 'legacy'.</translation>
         <translation type="unfinished">Migrar una cartera</translation>
     </message>
     <message>
-        <source>Show the %1 help message to get a list with possible Bitcoin command-line options</source>
+        <source>Show the %1 help message to get a list with possible Libtycoin command-line options</source>
         <translation type="unfinished">Amosar el mensaxe d’ayuda de %1 pa ver una llista de les posibles opciones de la llinia de comandos de Bitcoin</translation>
     </message>
     <message>
@@ -687,7 +687,7 @@ La firma ye possible solamentu con direcciones del tipu 'legacy'.</translation>
         <translation type="unfinished">&amp;Amosar</translation>
     </message>
     <message numerus="yes">
-        <source>%n active connection(s) to Bitcoin network.</source>
+        <source>%n active connection(s) to Libtycoin network.</source>
         <extracomment>A substring of the tooltip.</extracomment>
         <translation type="unfinished">
             <numerusform>%n conexión(es) activa(es) a la rede de Bitcoin</numerusform>

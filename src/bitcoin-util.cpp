@@ -59,7 +59,7 @@ static int AppInitUtil(ArgsManager& args, int argc, char* argv[])
             strUsage += FormatParagraph(LicenseInfo());
         } else {
             strUsage += "\n"
-                "The libtycoin-util tool provides bitcoin related functionality that does not rely on the ability to access a running node. Available [commands] are listed below.\n"
+                "The libtycoin-util tool provides libtycoin related functionality that does not rely on the ability to access a running node. Available [commands] are listed below.\n"
                 "\n"
                 "Usage:  libtycoin-util [options] [command]\n"
                 "or:     libtycoin-util [options] grind <hex-block-header>\n";

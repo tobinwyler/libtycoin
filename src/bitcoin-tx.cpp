@@ -114,8 +114,8 @@ static int AppInitRawTx(int argc, char* argv[])
             strUsage += FormatParagraph(LicenseInfo());
         } else {
             strUsage += "\n"
-                "The libtycoin-tx tool is used for creating and modifying bitcoin transactions.\n\n"
-                "libtycoin-tx can be used with \"<hex-tx> [commands]\" to update a hex-encoded bitcoin transaction, or with \"-create [commands]\" to create a hex-encoded bitcoin transaction.\n"
+                "The libtycoin-tx tool is used for creating and modifying libtycoin transactions.\n\n"
+                "libtycoin-tx can be used with \"<hex-tx> [commands]\" to update a hex-encoded libtycoin transaction, or with \"-create [commands]\" to create a hex-encoded libtycoin transaction.\n"
                 "\n"
                 "Usage: libtycoin-tx [options] <hex-tx> [commands]\n"
                 "or:    libtycoin-tx [options] -create [commands]\n"
@@ -812,7 +812,7 @@ static int CommandLineRawTx(int argc, char* argv[])
             if (argc < 2)
                 throw std::runtime_error("too few parameters");
 
-            // param: hex-encoded bitcoin transaction
+            // param: hex-encoded libtycoin transaction
             std::string strHexTx(argv[1]);
             if (strHexTx == "-")                 // "-" implies standard input
                 strHexTx = readStdin();

@@ -84,7 +84,7 @@ int main(int argc, char* argv[])
                 return EXIT_FAILURE;
             }
         } else if (cmd.command == "gui") {
-            args.emplace_back(UseMultiprocess(cmd) ? "bitcoin-gui" : "libtycoin-qt");
+            args.emplace_back(UseMultiprocess(cmd) ? "libtycoin-gui" : "libtycoin-qt");
         } else if (cmd.command == "node") {
             args.emplace_back(UseMultiprocess(cmd) ? "libtycoin-node" : "libtycoind");
         } else if (cmd.command == "rpc") {

@@ -160,7 +160,7 @@ Signing is only possible with addresses of the type 'legacy'.</source>
         <translation type="unfinished">אישור הצפנת הארנק</translation>
     </message>
     <message>
-        <source>Warning: If you encrypt your wallet and lose your passphrase, you will &lt;b&gt;LOSE ALL OF YOUR BITCOINS&lt;/b&gt;!</source>
+        <source>Warning: If you encrypt your wallet and lose your passphrase, you will &lt;b&gt;LOSE ALL OF YOUR LIBTYCOINS&lt;/b&gt;!</source>
         <translation type="unfinished">אזהרה: הצפנת הארנק שלך ושיכחת הסיסמה &lt;b&gt;תגרום לאיבוד כל הביטקוינים שלך&lt;/b&gt;!</translation>
     </message>
     <message>
@@ -188,7 +188,7 @@ Signing is only possible with addresses of the type 'legacy'.</source>
         <translation type="unfinished">חזרה</translation>
     </message>
     <message>
-        <source>Remember that encrypting your wallet cannot fully protect your bitcoins from being stolen by malware infecting your computer.</source>
+        <source>Remember that encrypting your wallet cannot fully protect your libtycoins from being stolen by malware infecting your computer.</source>
         <translation type="unfinished">זכור שהצפנת הארנק לא יכולה להגן עליך לגמרי מגניבת המטבעות שלך על ידי תוכנה זדונית שנמצאת על המחשב שלך.</translation>
     </message>
     <message>
@@ -531,8 +531,8 @@ Signing is only possible with addresses of the type 'legacy'.</source>
         <translation type="unfinished">אמת הודעות כדי להבטיח שהן נחתמו עם כתובת ביטקוין מסוימות</translation>
     </message>
     <message>
-        <source>&amp;Load PSBT from file…</source>
-        <translation type="unfinished">&amp;טעינת PBST מקובץ…</translation>
+        <source>&amp;Load PSLT from file…</source>
+        <translation type="unfinished">&amp;טעינת PLST מקובץ…</translation>
     </message>
     <message>
         <source>Open &amp;URI…</source>
@@ -588,7 +588,7 @@ Signing is only possible with addresses of the type 'legacy'.</source>
     </message>
     <message>
         <source>Request payments (generates QR codes and libtycoin: URIs)</source>
-        <translation type="unfinished">בקשת תשלומים (יצירה של קודים מסוג QR וסכימות כתובות משאב של :bitcoin)</translation>
+        <translation type="unfinished">בקשת תשלומים (יצירה של קודים מסוג QR וסכימות כתובות משאב של :libtycoin)</translation>
     </message>
     <message>
         <source>Show the list of used sending addresses and labels</source>
@@ -646,8 +646,8 @@ Signing is only possible with addresses of the type 'legacy'.</source>
         <translation type="unfinished">העלה עיסקת ביטקוין חתומה חלקית</translation>
     </message>
     <message>
-        <source>Load PSBT from &amp;clipboard…</source>
-        <translation type="unfinished">העלאת PSBT מהקליפבורד...</translation>
+        <source>Load PSLT from &amp;clipboard…</source>
+        <translation type="unfinished">העלאת PSLT מהקליפבורד...</translation>
     </message>
     <message>
         <source>Load Partially Signed Libtycoin Transaction from clipboard</source>
@@ -1345,7 +1345,7 @@ Signing is only possible with addresses of the type 'legacy'.</source>
         <translation type="unfinished">טופס</translation>
     </message>
     <message>
-        <source>Recent transactions may not yet be visible, and therefore your wallet's balance might be incorrect. This information will be correct once your wallet has finished synchronizing with the bitcoin network, as detailed below.</source>
+        <source>Recent transactions may not yet be visible, and therefore your wallet's balance might be incorrect. This information will be correct once your wallet has finished synchronizing with the libtycoin network, as detailed below.</source>
         <translation type="unfinished">ייתכן שהעברות שבוצעו לאחרונה לא יופיעו עדיין, ולכן המאזן בארנק שלך יהיה שגוי. המידע הנכון יוצג במלואו כאשר הארנק שלך יסיים להסתנכרן עם רשת הביטקוין, כמפורט למטה.</translation>
     </message>
     <message>
@@ -1697,7 +1697,7 @@ Signing is only possible with addresses of the type 'legacy'.</source>
     </message>
 </context>
 <context>
-    <name>PSBTOperationsDialog</name>
+    <name>PSLTOperationsDialog</name>
     <message>
         <source>Sign Tx</source>
         <translation type="unfinished">חתימת עיסקה</translation>
@@ -1754,16 +1754,16 @@ Signing is only possible with addresses of the type 'legacy'.</source>
         <translation type="unfinished">שידור העיסקה נכשל: %1</translation>
     </message>
     <message>
-        <source>PSBT copied to clipboard.</source>
-        <translation type="unfinished">PSBT הועתקה ללוח הגזירים.</translation>
+        <source>PSLT copied to clipboard.</source>
+        <translation type="unfinished">PSLT הועתקה ללוח הגזירים.</translation>
     </message>
     <message>
         <source>Save Transaction Data</source>
         <translation type="unfinished">שמירת נתוני העיסקה</translation>
     </message>
     <message>
-        <source>PSBT saved to disk.</source>
-        <translation type="unfinished">PSBT נשמרה לדיסק.</translation>
+        <source>PSLT saved to disk.</source>
+        <translation type="unfinished">PSLT נשמרה לדיסק.</translation>
     </message>
     <message>
         <source>own address</source>
@@ -1825,7 +1825,7 @@ Signing is only possible with addresses of the type 'legacy'.</source>
     </message>
     <message>
         <source>Cannot start libtycoin: click-to-pay handler</source>
-        <translation type="unfinished">לא ניתן להפעיל את המקשר bitcoin: click-to-pay</translation>
+        <translation type="unfinished">לא ניתן להפעיל את המקשר libtycoin: click-to-pay</translation>
     </message>
     <message>
         <source>URI handling</source>
@@ -1833,7 +1833,7 @@ Signing is only possible with addresses of the type 'legacy'.</source>
     </message>
     <message>
         <source>'libtycoin://' is not a valid URI. Use 'libtycoin:' instead.</source>
-        <translation type="unfinished">'//:bitcoin' אינה כתובת תקנית. נא להשתמש ב־"bitcoin:‎"‏ במקום.</translation>
+        <translation type="unfinished">'//:libtycoin' אינה כתובת תקנית. נא להשתמש ב־"libtycoin:‎"‏ במקום.</translation>
     </message>
     <message>
         <source>URI cannot be parsed! This can be caused by an invalid Libtycoin address or malformed URI parameters.</source>
@@ -2528,8 +2528,8 @@ Signing is only possible with addresses of the type 'legacy'.</source>
         <translation type="unfinished">י&amp;צירת לא חתומה</translation>
     </message>
     <message>
-        <source>Creates a Partially Signed Libtycoin Transaction (PSBT) for use with e.g. an offline %1 wallet, or a PSBT-compatible hardware wallet.</source>
-        <translation type="unfinished">יוצר עסקת ביטקוין חתומה חלקית (PSBT) לשימוש עם ארנק %1 לא מחובר למשל, או עם PSBT ארנק חומרה תואם.</translation>
+        <source>Creates a Partially Signed Libtycoin Transaction (PSLT) for use with e.g. an offline %1 wallet, or a PSLT-compatible hardware wallet.</source>
+        <translation type="unfinished">יוצר עסקת ביטקוין חתומה חלקית (PSLT) לשימוש עם ארנק %1 לא מחובר למשל, או עם PSLT ארנק חומרה תואם.</translation>
     </message>
     <message>
         <source>%1 to '%2'</source>
@@ -2548,9 +2548,9 @@ Signing is only possible with addresses of the type 'legacy'.</source>
         <translation type="unfinished">שמירת נתוני העיסקה</translation>
     </message>
     <message>
-        <source>PSBT saved</source>
-        <extracomment>Popup message when a PSBT has been saved to a file</extracomment>
-        <translation type="unfinished">PSBT נשמרה</translation>
+        <source>PSLT saved</source>
+        <extracomment>Popup message when a PSLT has been saved to a file</extracomment>
+        <translation type="unfinished">PSLT נשמרה</translation>
     </message>
     <message>
         <source>or</source>
@@ -2561,9 +2561,9 @@ Signing is only possible with addresses of the type 'legacy'.</source>
         <translation type="unfinished">תוכלו להגדיל את העמלה מאוחר יותר (איתות Replace-By-Fee, BIP-125).</translation>
     </message>
     <message>
-        <source>Please, review your transaction proposal. This will produce a Partially Signed Libtycoin Transaction (PSBT) which you can save or copy and then sign with e.g. an offline %1 wallet, or a PSBT-compatible hardware wallet.</source>
-        <extracomment>Text to inform a user attempting to create a transaction of their current options. At this stage, a user can only create a PSBT. This string is displayed when private keys are disabled and an external signer is not available.</extracomment>
-        <translation type="unfinished">בבקשה לסקור את העיסקה המוצעת. הדבר יצור עיסקת ביטקוין חתומה חלקית (PSBT) אשר ניתן לשמור או להעתיק ואז לחתום עם למשל ארנק לא מקוון %1, או עם ארנק חומרה תואם-PSBT.</translation>
+        <source>Please, review your transaction proposal. This will produce a Partially Signed Libtycoin Transaction (PSLT) which you can save or copy and then sign with e.g. an offline %1 wallet, or a PSLT-compatible hardware wallet.</source>
+        <extracomment>Text to inform a user attempting to create a transaction of their current options. At this stage, a user can only create a PSLT. This string is displayed when private keys are disabled and an external signer is not available.</extracomment>
+        <translation type="unfinished">בבקשה לסקור את העיסקה המוצעת. הדבר יצור עיסקת ביטקוין חתומה חלקית (PSLT) אשר ניתן לשמור או להעתיק ואז לחתום עם למשל ארנק לא מקוון %1, או עם ארנק חומרה תואם-PSLT.</translation>
     </message>
     <message>
         <source>Please, review your transaction.</source>
@@ -3226,8 +3226,8 @@ Go to File &gt; Open Wallet to load a wallet.
         <translation type="unfinished">שגיאה</translation>
     </message>
     <message>
-        <source>Unable to decode PSBT from clipboard (invalid base64)</source>
-        <translation type="unfinished">לא ניתן לפענח PSBT מתוך לוח הגזירים (base64 שגוי)  </translation>
+        <source>Unable to decode PSLT from clipboard (invalid base64)</source>
+        <translation type="unfinished">לא ניתן לפענח PSLT מתוך לוח הגזירים (base64 שגוי)  </translation>
     </message>
     <message>
         <source>Load Transaction Data</source>
@@ -3238,12 +3238,12 @@ Go to File &gt; Open Wallet to load a wallet.
         <translation type="unfinished">עיסקה חתומה חלקית  (*.psbt)</translation>
     </message>
     <message>
-        <source>PSBT file must be smaller than 100 MiB</source>
-        <translation type="unfinished">קובץ PSBT צריך להיות קטמן מ 100 MiB</translation>
+        <source>PSLT file must be smaller than 100 MiB</source>
+        <translation type="unfinished">קובץ PSLT צריך להיות קטמן מ 100 MiB</translation>
     </message>
     <message>
-        <source>Unable to decode PSBT</source>
-        <translation type="unfinished">לא מצליח לפענח PSBT</translation>
+        <source>Unable to decode PSLT</source>
+        <translation type="unfinished">לא מצליח לפענח PSLT</translation>
     </message>
 </context>
 <context>
@@ -3286,8 +3286,8 @@ Go to File &gt; Open Wallet to load a wallet.
         <translation type="unfinished">לא ניתן לשמור את העסקה כטיוטה.</translation>
     </message>
     <message>
-        <source>PSBT copied</source>
-        <translation type="unfinished">PSBT הועתקה</translation>
+        <source>PSLT copied</source>
+        <translation type="unfinished">PSLT הועתקה</translation>
     </message>
     <message>
         <source>Can't sign transaction.</source>

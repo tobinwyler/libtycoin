@@ -351,8 +351,8 @@ Signing is only possible with addresses of the type 'legacy'.</source>
         <translation type="unfinished">پیام‌ها را تأیید کنید تا مطمئن شوید که با آدرس‌های بیت‌کوین مشخص‌شده امضا شده‌اند</translation>
     </message>
     <message>
-        <source>&amp;Load PSBT from file…</source>
-        <translation type="unfinished">بارگیری PSBT از پرونده</translation>
+        <source>&amp;Load PSLT from file…</source>
+        <translation type="unfinished">بارگیری PSLT از پرونده</translation>
     </message>
     <message>
         <source>Open &amp;URI…</source>
@@ -461,8 +461,8 @@ Signing is only possible with addresses of the type 'legacy'.</source>
         <translation type="unfinished">به روز</translation>
     </message>
     <message>
-        <source>Load PSBT from &amp;clipboard…</source>
-        <translation type="unfinished">بارگیری PSBT از &amp;clipboard…</translation>
+        <source>Load PSLT from &amp;clipboard…</source>
+        <translation type="unfinished">بارگیری PSLT از &amp;clipboard…</translation>
     </message>
     <message>
         <source>Node window</source>
@@ -981,14 +981,14 @@ Signing is only possible with addresses of the type 'legacy'.</source>
         <translation type="unfinished">فعال کردن قابلیت سکه و کنترل</translation>
     </message>
     <message>
-        <source>Enable &amp;PSBT controls</source>
-        <extracomment>An options window setting to enable PSBT controls.</extracomment>
-        <translation type="unfinished">کنترل‌های &amp;PSBT را فعال کنید</translation>
+        <source>Enable &amp;PSLT controls</source>
+        <extracomment>An options window setting to enable PSLT controls.</extracomment>
+        <translation type="unfinished">کنترل‌های &amp;PSLT را فعال کنید</translation>
     </message>
     <message>
-        <source>Whether to show PSBT controls.</source>
-        <extracomment>Tooltip text for options window setting that enables PSBT controls.</extracomment>
-        <translation type="unfinished">برای نمایش کنترل‌های PSBT.</translation>
+        <source>Whether to show PSLT controls.</source>
+        <extracomment>Tooltip text for options window setting that enables PSLT controls.</extracomment>
+        <translation type="unfinished">برای نمایش کنترل‌های PSLT.</translation>
     </message>
     <message>
         <source>External Signer (e.g. hardware wallet)</source>
@@ -1184,7 +1184,7 @@ Signing is only possible with addresses of the type 'legacy'.</source>
     </message>
     <message>
         <source>The displayed information may be out of date. Your wallet automatically synchronizes with the Libtycoin network after a connection is established, but this process has not completed yet.</source>
-        <translation type="unfinished">اطلاعات نمایش داده شده ممکن است قدیمی باشد. کیف پول شما پس از برقراری اتصال به طور خودکار با شبکه Bitcoin همگام سازی می شود ، اما این روند هنوز کامل نشده است.
+        <translation type="unfinished">اطلاعات نمایش داده شده ممکن است قدیمی باشد. کیف پول شما پس از برقراری اتصال به طور خودکار با شبکه Libtycoin همگام سازی می شود ، اما این روند هنوز کامل نشده است.
  </translation>
     </message>
     <message>
@@ -1229,7 +1229,7 @@ Signing is only possible with addresses of the type 'legacy'.</source>
     </message>
     </context>
 <context>
-    <name>PSBTOperationsDialog</name>
+    <name>PSLTOperationsDialog</name>
     <message>
         <source>Copy to Clipboard</source>
         <translation type="unfinished">کپی کردن</translation>
@@ -1262,7 +1262,7 @@ Signing is only possible with addresses of the type 'legacy'.</source>
     </message>
     <message>
         <source>Partially Signed Transaction (Binary)</source>
-        <extracomment>Expanded name of the binary PSBT file format. See: BIP 174.</extracomment>
+        <extracomment>Expanded name of the binary PSLT file format. See: BIP 174.</extracomment>
         <translation type="unfinished">تراکنش نسبتا امضا شده (باینری)</translation>
     </message>
     <message>
@@ -1512,7 +1512,7 @@ If you are receiving this error you should request the merchant provide a BIP21 
     </message>
     <message>
         <source>Partially Signed Transaction (Binary)</source>
-        <extracomment>Expanded name of the binary PSBT file format. See: BIP 174.</extracomment>
+        <extracomment>Expanded name of the binary PSLT file format. See: BIP 174.</extracomment>
         <translation type="unfinished">تراکنش نسبتا امضا شده (باینری)</translation>
     </message>
     <message>
@@ -1591,8 +1591,8 @@ If you are receiving this error you should request the merchant provide a BIP21 
 <context>
     <name>WalletModel</name>
     <message>
-        <source>Fee-bump PSBT copied to clipboard</source>
-        <translation type="unfinished">PSBT با هزینه اضافه شده، در بریده‌دان کپی شد</translation>
+        <source>Fee-bump PSLT copied to clipboard</source>
+        <translation type="unfinished">PSLT با هزینه اضافه شده، در بریده‌دان کپی شد</translation>
     </message>
     <message>
         <source>Signer error</source>

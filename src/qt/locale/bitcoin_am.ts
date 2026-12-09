@@ -160,7 +160,7 @@ Signing is only possible with addresses of the type 'legacy'.</source>
         <translation type="unfinished">የቢትኮይን ቦርሳዎን ማመስጠር ያረጋግጡ</translation>
     </message>
     <message>
-        <source>Warning: If you encrypt your wallet and lose your passphrase, you will &lt;b&gt;LOSE ALL OF YOUR BITCOINS&lt;/b&gt;!</source>
+        <source>Warning: If you encrypt your wallet and lose your passphrase, you will &lt;b&gt;LOSE ALL OF YOUR LIBTYCOINS&lt;/b&gt;!</source>
         <translation type="unfinished">ማስጠንቀቂያ: የቢትኮይን ቦርሳዎን አመስጥረው የይለፍ-ሐረግዎን ካጡት&lt;b&gt;ቢትኮይኖቾን በሙሉ ያጣሉ&lt;/b&gt;!</translation>
     </message>
     <message>
@@ -380,7 +380,7 @@ Signing is only possible with addresses of the type 'legacy'.</source>
     </message>
     <message>
         <source>Sign messages with your Libtycoin addresses to prove you own them</source>
-        <translation type="unfinished">በእርሶ የተያዙ መሆኑን ለማረጋገጥ በBitcoin አድራሻዎችዎ መልዕክቶችን ይፈርሙ</translation>
+        <translation type="unfinished">በእርሶ የተያዙ መሆኑን ለማረጋገጥ በLibtycoin አድራሻዎችዎ መልዕክቶችን ይፈርሙ</translation>
     </message>
     <message>
         <source>&amp;File</source>
@@ -689,7 +689,7 @@ The migration process will create a backup of the wallet before migrating. This 
     </message>
     </context>
 <context>
-    <name>PSBTOperationsDialog</name>
+    <name>PSLTOperationsDialog</name>
     <message numerus="yes">
         <source>Signed %n input(s), but more signatures are still required.</source>
         <translation type="unfinished">
@@ -725,7 +725,7 @@ The migration process will create a backup of the wallet before migrating. This 
     </message>
     <message>
         <source>Network addresses that your Libtycoin node is currently using to communicate with other nodes.</source>
-        <translation type="unfinished">የእርስዎ Bitcoin ኖድ ከሌሎች ኖዶች ጋር ለመገናኘት በአሁኑ ጊዜ እየተጠቀመበት ያለው የአውታረ መረብ አድራሻ።</translation>
+        <translation type="unfinished">የእርስዎ Libtycoin ኖድ ከሌሎች ኖዶች ጋር ለመገናኘት በአሁኑ ጊዜ እየተጠቀመበት ያለው የአውታረ መረብ አድራሻ።</translation>
     </message>
     <message>
         <source>Hide Peers Detail</source>
@@ -921,8 +921,8 @@ The migration process will create a backup of the wallet before migrating. This 
 <context>
     <name>WalletModel</name>
     <message>
-        <source>Fee-bump PSBT copied to clipboard</source>
-        <translation type="unfinished">ከክፍያ-ነፃ PSBT ወደ ቅንጥብ ሰሌዳ ተቀድቷል።</translation>
+        <source>Fee-bump PSLT copied to clipboard</source>
+        <translation type="unfinished">ከክፍያ-ነፃ PSLT ወደ ቅንጥብ ሰሌዳ ተቀድቷል።</translation>
     </message>
     <message>
         <source>Signer error</source>

@@ -59,12 +59,12 @@
     </message>
     <message>
         <source>These are your Libtycoin addresses for sending payments. Always check the amount and the receiving address before sending coins.</source>
-        <translation type="unfinished">Ce sont vos adresses Bitcoin pour envoyer des paiements. Vérifiez toujours le montant et l’adresse du destinataire avant d’envoyer des pièces.</translation>
+        <translation type="unfinished">Ce sont vos adresses Libtycoin pour envoyer des paiements. Vérifiez toujours le montant et l’adresse du destinataire avant d’envoyer des pièces.</translation>
     </message>
     <message>
         <source>These are your Libtycoin addresses for receiving payments. Use the 'Create new receiving address' button in the receive tab to create new addresses.
 Signing is only possible with addresses of the type 'legacy'.</source>
-        <translation type="unfinished">Ce sont vos adresses Bitcoin pour recevoir des paiements. Utilisez le bouton « Créer une nouvelle adresse de réception » dans l’onglet Recevoir afin de créer de nouvelles adresses.
+        <translation type="unfinished">Ce sont vos adresses Libtycoin pour recevoir des paiements. Utilisez le bouton « Créer une nouvelle adresse de réception » dans l’onglet Recevoir afin de créer de nouvelles adresses.
 Il n’est possible de signer qu’avec les adresses de type « legacy ».</translation>
     </message>
     <message>
@@ -164,8 +164,8 @@ Il n’est possible de signer qu’avec les adresses de type « legacy ».</tr
         <translation type="unfinished">Confirmer le chiffrement du portefeuille</translation>
     </message>
     <message>
-        <source>Warning: If you encrypt your wallet and lose your passphrase, you will &lt;b&gt;LOSE ALL OF YOUR BITCOINS&lt;/b&gt;!</source>
-        <translation type="unfinished">Avertissement : Si vous chiffrez votre portefeuille et perdez votre phrase de passe, vous &lt;b&gt;PERDREZ TOUS VOS BITCOINS&lt;/b&gt; !</translation>
+        <source>Warning: If you encrypt your wallet and lose your passphrase, you will &lt;b&gt;LOSE ALL OF YOUR LIBTYCOINS&lt;/b&gt;!</source>
+        <translation type="unfinished">Avertissement : Si vous chiffrez votre portefeuille et perdez votre phrase de passe, vous &lt;b&gt;PERDREZ TOUS VOS LIBTYCOINS&lt;/b&gt; !</translation>
     </message>
     <message>
         <source>Are you sure you wish to encrypt your wallet?</source>
@@ -192,8 +192,8 @@ Il n’est possible de signer qu’avec les adresses de type « legacy ».</tr
         <translation type="unfinished">Retour</translation>
     </message>
     <message>
-        <source>Remember that encrypting your wallet cannot fully protect your bitcoins from being stolen by malware infecting your computer.</source>
-        <translation type="unfinished">N’oubliez pas que le chiffrement de votre portefeuille ne peut pas protéger entièrement vos bitcoins contre le vol par des programmes malveillants qui infecteraient votre ordinateur.</translation>
+        <source>Remember that encrypting your wallet cannot fully protect your libtycoins from being stolen by malware infecting your computer.</source>
+        <translation type="unfinished">N’oubliez pas que le chiffrement de votre portefeuille ne peut pas protéger entièrement vos libtycoins contre le vol par des programmes malveillants qui infecteraient votre ordinateur.</translation>
     </message>
     <message>
         <source>Wallet to be encrypted</source>
@@ -328,7 +328,7 @@ Il n’est possible de signer qu’avec les adresses de type « legacy ».</tr
     </message>
     <message>
         <source>Enter a Libtycoin address (e.g. %1)</source>
-        <translation type="unfinished">Saisissez une adresse Bitcoin (p. ex. %1)</translation>
+        <translation type="unfinished">Saisissez une adresse Libtycoin (p. ex. %1)</translation>
     </message>
     <message>
         <source>Unroutable</source>
@@ -528,7 +528,7 @@ Il n’est possible de signer qu’avec les adresses de type « legacy ».</tr
     </message>
     <message>
         <source>Send coins to a Libtycoin address</source>
-        <translation type="unfinished">Envoyer des pièces à une adresse Bitcoin</translation>
+        <translation type="unfinished">Envoyer des pièces à une adresse Libtycoin</translation>
     </message>
     <message>
         <source>Backup wallet to another location</source>
@@ -568,7 +568,7 @@ Il n’est possible de signer qu’avec les adresses de type « legacy ».</tr
     </message>
     <message>
         <source>Sign messages with your Libtycoin addresses to prove you own them</source>
-        <translation type="unfinished">Signer les messages avec vos adresses Bitcoin pour prouver que vous les détenez</translation>
+        <translation type="unfinished">Signer les messages avec vos adresses Libtycoin pour prouver que vous les détenez</translation>
     </message>
     <message>
         <source>&amp;Verify message…</source>
@@ -576,11 +576,11 @@ Il n’est possible de signer qu’avec les adresses de type « legacy ».</tr
     </message>
     <message>
         <source>Verify messages to ensure they were signed with specified Libtycoin addresses</source>
-        <translation type="unfinished">Vérifier les messages pour s’assurer qu’ils ont été signés avec les adresses Bitcoin indiquées</translation>
+        <translation type="unfinished">Vérifier les messages pour s’assurer qu’ils ont été signés avec les adresses Libtycoin indiquées</translation>
     </message>
     <message>
-        <source>&amp;Load PSBT from file…</source>
-        <translation type="unfinished">&amp;Charger la TBSP d’un fichier…</translation>
+        <source>&amp;Load PSLT from file…</source>
+        <translation type="unfinished">&amp;Charger la TLSP d’un fichier…</translation>
     </message>
     <message>
         <source>Open &amp;URI…</source>
@@ -640,7 +640,7 @@ Il n’est possible de signer qu’avec les adresses de type « legacy ».</tr
     </message>
     <message>
         <source>Request payments (generates QR codes and libtycoin: URIs)</source>
-        <translation type="unfinished">Demander des paiements (génère des codes QR et des URI bitcoin:)</translation>
+        <translation type="unfinished">Demander des paiements (génère des codes QR et des URI libtycoin:)</translation>
     </message>
     <message>
         <source>Show the list of used sending addresses and labels</source>
@@ -695,15 +695,15 @@ Il n’est possible de signer qu’avec les adresses de type « legacy ».</tr
     </message>
     <message>
         <source>Load Partially Signed Libtycoin Transaction</source>
-        <translation type="unfinished">Charger une transaction Bitcoin signée partiellement</translation>
+        <translation type="unfinished">Charger une transaction Libtycoin signée partiellement</translation>
     </message>
     <message>
-        <source>Load PSBT from &amp;clipboard…</source>
-        <translation type="unfinished">Charger la TBSP du &amp;presse-papiers…</translation>
+        <source>Load PSLT from &amp;clipboard…</source>
+        <translation type="unfinished">Charger la TLSP du &amp;presse-papiers…</translation>
     </message>
     <message>
         <source>Load Partially Signed Libtycoin Transaction from clipboard</source>
-        <translation type="unfinished">Charger du presse-papiers une transaction Bitcoin signée partiellement</translation>
+        <translation type="unfinished">Charger du presse-papiers une transaction Libtycoin signée partiellement</translation>
     </message>
     <message>
         <source>Node window</source>
@@ -723,7 +723,7 @@ Il n’est possible de signer qu’avec les adresses de type « legacy ».</tr
     </message>
     <message>
         <source>Open a libtycoin: URI</source>
-        <translation type="unfinished">Ouvrir une URI bitcoin:</translation>
+        <translation type="unfinished">Ouvrir une URI libtycoin:</translation>
     </message>
     <message>
         <source>Open Wallet</source>
@@ -761,7 +761,7 @@ Il n’est possible de signer qu’avec les adresses de type « legacy ».</tr
     </message>
     <message>
         <source>Show the %1 help message to get a list with possible Libtycoin command-line options</source>
-        <translation type="unfinished">Afficher le message d’aide de %1 pour obtenir la liste des options possibles en ligne de commande Bitcoin</translation>
+        <translation type="unfinished">Afficher le message d’aide de %1 pour obtenir la liste des options possibles en ligne de commande Libtycoin</translation>
     </message>
     <message>
         <source>&amp;Mask values</source>
@@ -840,8 +840,8 @@ Il n’est possible de signer qu’avec les adresses de type « legacy ».</tr
         <source>%n active connection(s) to Libtycoin network.</source>
         <extracomment>A substring of the tooltip.</extracomment>
         <translation type="unfinished">
-            <numerusform>%n connexion active avec le réseau Bitcoin.</numerusform>
-            <numerusform>%n connexions actives avec le réseau Bitcoin.</numerusform>
+            <numerusform>%n connexion active avec le réseau Libtycoin.</numerusform>
+            <numerusform>%n connexions actives avec le réseau Libtycoin.</numerusform>
         </translation>
     </message>
     <message>
@@ -1382,7 +1382,7 @@ Le processus de migration crée une sauvegarde du portefeuille avant migration. 
     </message>
     <message>
         <source>The entered address "%1" is not a valid Libtycoin address.</source>
-        <translation type="unfinished">L’adresse saisie « %1 » n’est pas une adresse Bitcoin valide.</translation>
+        <translation type="unfinished">L’adresse saisie « %1 » n’est pas une adresse Libtycoin valide.</translation>
     </message>
     <message>
         <source>Address "%1" already exists as a receiving address with label "%2" and so cannot be added as a sending address.</source>
@@ -1535,7 +1535,7 @@ Le processus de migration crée une sauvegarde du portefeuille avant migration. 
     </message>
     <message>
         <source>%1 will download and store a copy of the Libtycoin block chain.</source>
-        <translation type="unfinished">%1 téléchargera et stockera une copie de la chaîne de blocs Bitcoin.</translation>
+        <translation type="unfinished">%1 téléchargera et stockera une copie de la chaîne de blocs Libtycoin.</translation>
     </message>
     <message>
         <source>The wallet will also be stored in this directory.</source>
@@ -1557,12 +1557,12 @@ Le processus de migration crée une sauvegarde du portefeuille avant migration. 
         <translation type="unfinished">Formulaire</translation>
     </message>
     <message>
-        <source>Recent transactions may not yet be visible, and therefore your wallet's balance might be incorrect. This information will be correct once your wallet has finished synchronizing with the bitcoin network, as detailed below.</source>
-        <translation type="unfinished">Les transactions récentes ne sont peut-être pas encore visibles et par conséquent le solde de votre portefeuille est peut-être erroné. Ces renseignements seront justes quand votre portefeuille aura fini de se synchroniser avec le réseau Bitcoin, comme décrit ci-dessous.</translation>
+        <source>Recent transactions may not yet be visible, and therefore your wallet's balance might be incorrect. This information will be correct once your wallet has finished synchronizing with the libtycoin network, as detailed below.</source>
+        <translation type="unfinished">Les transactions récentes ne sont peut-être pas encore visibles et par conséquent le solde de votre portefeuille est peut-être erroné. Ces renseignements seront justes quand votre portefeuille aura fini de se synchroniser avec le réseau Libtycoin, comme décrit ci-dessous.</translation>
     </message>
     <message>
         <source>Attempting to spend libtycoins that are affected by not-yet-displayed transactions will not be accepted by the network.</source>
-        <translation type="unfinished">Toute tentative de dépense de bitcoins affectés par des transactions qui ne sont pas encore affichées ne sera pas acceptée par le réseau.</translation>
+        <translation type="unfinished">Toute tentative de dépense de libtycoins affectés par des transactions qui ne sont pas encore affichées ne sera pas acceptée par le réseau.</translation>
     </message>
     <message>
         <source>Number of blocks left</source>
@@ -1617,7 +1617,7 @@ Le processus de migration crée une sauvegarde du portefeuille avant migration. 
     <name>OpenURIDialog</name>
     <message>
         <source>Open libtycoin URI</source>
-        <translation type="unfinished">Ouvrir une URI bitcoin</translation>
+        <translation type="unfinished">Ouvrir une URI libtycoin</translation>
     </message>
     <message>
         <source>URI:</source>
@@ -1666,7 +1666,7 @@ Le processus de migration crée une sauvegarde du portefeuille avant migration. 
     </message>
     <message>
         <source>Automatically open the Libtycoin client port on the router. This only works when your router supports PCP or NAT-PMP and it is enabled. The external port could be random.</source>
-        <translation type="unfinished">Ouvrir automatiquement le port du client Bitcoin sur le routeur. Cela ne fonctionne que si votre routeur prend en charge PCP ou NAT-PMP. Le port externe peut être aléatoire.</translation>
+        <translation type="unfinished">Ouvrir automatiquement le port du client Libtycoin sur le routeur. Cela ne fonctionne que si votre routeur prend en charge PCP ou NAT-PMP. Le port externe peut être aléatoire.</translation>
     </message>
     <message>
         <source>Map port using PCP or NA&amp;T-PMP</source>
@@ -1774,14 +1774,14 @@ Le processus de migration crée une sauvegarde du portefeuille avant migration. 
         <translation type="unfinished">&amp;Dépenser la monnaie non confirmée</translation>
     </message>
     <message>
-        <source>Enable &amp;PSBT controls</source>
-        <extracomment>An options window setting to enable PSBT controls.</extracomment>
-        <translation type="unfinished">Activer les contrôles &amp;TBSP</translation>
+        <source>Enable &amp;PSLT controls</source>
+        <extracomment>An options window setting to enable PSLT controls.</extracomment>
+        <translation type="unfinished">Activer les contrôles &amp;TLSP</translation>
     </message>
     <message>
-        <source>Whether to show PSBT controls.</source>
-        <extracomment>Tooltip text for options window setting that enables PSBT controls.</extracomment>
-        <translation type="unfinished">Afficher ou non les contrôles TBSP.</translation>
+        <source>Whether to show PSLT controls.</source>
+        <extracomment>Tooltip text for options window setting that enables PSLT controls.</extracomment>
+        <translation type="unfinished">Afficher ou non les contrôles TLSP.</translation>
     </message>
     <message>
         <source>External Signer (e.g. hardware wallet)</source>
@@ -1801,7 +1801,7 @@ Le processus de migration crée une sauvegarde du portefeuille avant migration. 
     </message>
     <message>
         <source>Connect to the Libtycoin network through a SOCKS5 proxy.</source>
-        <translation type="unfinished">Se connecter au réseau Bitcoin par un mandataire SOCKS5.</translation>
+        <translation type="unfinished">Se connecter au réseau Libtycoin par un mandataire SOCKS5.</translation>
     </message>
     <message>
         <source>&amp;Connect through SOCKS5 proxy (default proxy):</source>
@@ -1881,7 +1881,7 @@ Le processus de migration crée une sauvegarde du portefeuille avant migration. 
     </message>
     <message>
         <source>Connect to the Libtycoin network through a separate SOCKS5 proxy for Tor onion services.</source>
-        <translation type="unfinished">Se connecter au réseau Bitcoin par un mandataire SOCKS5 séparé pour les services oignon de Tor.</translation>
+        <translation type="unfinished">Se connecter au réseau Libtycoin par un mandataire SOCKS5 séparé pour les services oignon de Tor.</translation>
     </message>
     <message>
         <source>Use separate SOCKS&amp;5 proxy to reach peers via Tor onion services:</source>
@@ -1978,7 +1978,7 @@ Le processus de migration crée une sauvegarde du portefeuille avant migration. 
     </message>
     <message>
         <source>The displayed information may be out of date. Your wallet automatically synchronizes with the Libtycoin network after a connection is established, but this process has not completed yet.</source>
-        <translation type="unfinished">Les renseignements affichés peuvent être obsolètes. Votre portefeuille se synchronise automatiquement avec le réseau Bitcoin dès qu’une connexion est établie, mais ce processus n’est pas encore achevé.</translation>
+        <translation type="unfinished">Les renseignements affichés peuvent être obsolètes. Votre portefeuille se synchronise automatiquement avec le réseau Libtycoin dès qu’une connexion est établie, mais ce processus n’est pas encore achevé.</translation>
     </message>
     <message>
         <source>Available:</source>
@@ -2026,10 +2026,10 @@ Le processus de migration crée une sauvegarde du portefeuille avant migration. 
     </message>
 </context>
 <context>
-    <name>PSBTOperationsDialog</name>
+    <name>PSLTOperationsDialog</name>
     <message>
-        <source>PSBT Operations</source>
-        <translation type="unfinished">Opérations TBSP</translation>
+        <source>PSLT Operations</source>
+        <translation type="unfinished">Opérations TLSP</translation>
     </message>
     <message>
         <source>Sign Tx</source>
@@ -2091,8 +2091,8 @@ Le processus de migration crée une sauvegarde du portefeuille avant migration. 
         <translation type="unfinished">Échec de diffusion de la transaction : %1</translation>
     </message>
     <message>
-        <source>PSBT copied to clipboard.</source>
-        <translation type="unfinished">La TBSP a été copiée dans le presse-papiers.</translation>
+        <source>PSLT copied to clipboard.</source>
+        <translation type="unfinished">La TLSP a été copiée dans le presse-papiers.</translation>
     </message>
     <message>
         <source>Save Transaction Data</source>
@@ -2100,12 +2100,12 @@ Le processus de migration crée une sauvegarde du portefeuille avant migration. 
     </message>
     <message>
         <source>Partially Signed Transaction (Binary)</source>
-        <extracomment>Expanded name of the binary PSBT file format. See: BIP 174.</extracomment>
+        <extracomment>Expanded name of the binary PSLT file format. See: BIP 174.</extracomment>
         <translation type="unfinished">Transaction signée partiellement (fichier binaire)</translation>
     </message>
     <message>
-        <source>PSBT saved to disk.</source>
-        <translation type="unfinished">La TBSP a été enregistrée sur le disque.</translation>
+        <source>PSLT saved to disk.</source>
+        <translation type="unfinished">La TLSP a été enregistrée sur le disque.</translation>
     </message>
     <message>
         <source>Sends %1 to %2</source>
@@ -2175,7 +2175,7 @@ Le processus de migration crée une sauvegarde du portefeuille avant migration. 
     </message>
     <message>
         <source>Cannot start libtycoin: click-to-pay handler</source>
-        <translation type="unfinished">Impossible de démarrer un gestionnaire bitcoin: cliquer-pour-payer</translation>
+        <translation type="unfinished">Impossible de démarrer un gestionnaire libtycoin: cliquer-pour-payer</translation>
     </message>
     <message>
         <source>URI handling</source>
@@ -2193,7 +2193,7 @@ If you are receiving this error you should request the merchant provide a BIP21 
     </message>
     <message>
         <source>URI cannot be parsed! This can be caused by an invalid Libtycoin address or malformed URI parameters.</source>
-        <translation type="unfinished">L’URI ne peut pas être analysée. Cela peut être causé par une adresse Bitcoin invalide ou par des paramètres d’URI mal formés.</translation>
+        <translation type="unfinished">L’URI ne peut pas être analysée. Cela peut être causé par une adresse Libtycoin invalide ou par des paramètres d’URI mal formés.</translation>
     </message>
     <message>
         <source>Payment request file handling</source>
@@ -2336,7 +2336,7 @@ If you are receiving this error you should request the merchant provide a BIP21 
     </message>
     <message>
         <source>Network addresses that your Libtycoin node is currently using to communicate with other nodes.</source>
-        <translation type="unfinished">Adresses réseau que votre nœud Bitcoin utilise actuellement pour communiquer avec d’autres nœuds.</translation>
+        <translation type="unfinished">Adresses réseau que votre nœud Libtycoin utilise actuellement pour communiquer avec d’autres nœuds.</translation>
     </message>
     <message>
         <source>Block chain</source>
@@ -2775,7 +2775,7 @@ Pour plus de précisions sur cette console, tapez %6.
     </message>
     <message>
         <source>An optional message to attach to the payment request, which will be displayed when the request is opened. Note: The message will not be sent with the payment over the Libtycoin network.</source>
-        <translation type="unfinished">Un message facultatif à joindre à la demande de paiement et qui sera affiché à l’ouverture de celle-ci. Note : Le message ne sera pas envoyé avec le paiement par le réseau Bitcoin.</translation>
+        <translation type="unfinished">Un message facultatif à joindre à la demande de paiement et qui sera affiché à l’ouverture de celle-ci. Note : Le message ne sera pas envoyé avec le paiement par le réseau Libtycoin.</translation>
     </message>
     <message>
         <source>An optional label to associate with the new receiving address.</source>
@@ -3064,7 +3064,7 @@ Note : Les frais étant calculés par octet, un taux de frais de « 100 tobins 
     </message>
     <message>
         <source>When there is less transaction volume than space in the blocks, miners as well as relaying nodes may enforce a minimum fee. Paying only this minimum fee is just fine, but be aware that this can result in a never confirming transaction once there is more demand for libtycoin transactions than the network can process.</source>
-        <translation type="unfinished">Quand le volume des transactions est inférieur à l’espace dans les blocs, les mineurs et les nœuds de relais peuvent imposer des frais minimaux. Il est correct de payer ces frais minimaux, mais soyez conscient que cette transaction pourrait n’être jamais confirmée si la demande en transactions de bitcoins dépassait la capacité de traitement du réseau.</translation>
+        <translation type="unfinished">Quand le volume des transactions est inférieur à l’espace dans les blocs, les mineurs et les nœuds de relais peuvent imposer des frais minimaux. Il est correct de payer ces frais minimaux, mais soyez conscient que cette transaction pourrait n’être jamais confirmée si la demande en transactions de libtycoins dépassait la capacité de traitement du réseau.</translation>
     </message>
     <message>
         <source>A too low fee might result in a never confirming transaction (read the tooltip)</source>
@@ -3149,8 +3149,8 @@ Note : Les frais étant calculés par octet, un taux de frais de « 100 tobins 
         <translation type="unfinished">Cr&amp;éer une transaction non signée</translation>
     </message>
     <message>
-        <source>Creates a Partially Signed Libtycoin Transaction (PSBT) for use with e.g. an offline %1 wallet, or a PSBT-compatible hardware wallet.</source>
-        <translation type="unfinished">Crée une transaction Bitcoin signée partiellement (TBSP) à utiliser, par exemple, avec un portefeuille %1 hors ligne ou avec un portefeuille matériel compatible TBSP.</translation>
+        <source>Creates a Partially Signed Libtycoin Transaction (PSLT) for use with e.g. an offline %1 wallet, or a PSLT-compatible hardware wallet.</source>
+        <translation type="unfinished">Crée une transaction Libtycoin signée partiellement (TLSP) à utiliser, par exemple, avec un portefeuille %1 hors ligne ou avec un portefeuille matériel compatible TLSP.</translation>
     </message>
     <message>
         <source>%1 to '%2'</source>
@@ -3184,13 +3184,13 @@ Note : Les frais étant calculés par octet, un taux de frais de « 100 tobins 
     </message>
     <message>
         <source>Partially Signed Transaction (Binary)</source>
-        <extracomment>Expanded name of the binary PSBT file format. See: BIP 174.</extracomment>
+        <extracomment>Expanded name of the binary PSLT file format. See: BIP 174.</extracomment>
         <translation type="unfinished">Transaction signée partiellement (fichier binaire)</translation>
     </message>
     <message>
-        <source>PSBT saved</source>
-        <extracomment>Popup message when a PSBT has been saved to a file</extracomment>
-        <translation type="unfinished">La TBSP a été enregistrée</translation>
+        <source>PSLT saved</source>
+        <extracomment>Popup message when a PSLT has been saved to a file</extracomment>
+        <translation type="unfinished">La TLSP a été enregistrée</translation>
     </message>
     <message>
         <source>External balance:</source>
@@ -3205,9 +3205,9 @@ Note : Les frais étant calculés par octet, un taux de frais de « 100 tobins 
         <translation type="unfinished">Vous pouvez augmenter les frais ultérieurement (signale Remplacer-par-des-frais, BIP-125).</translation>
     </message>
     <message>
-        <source>Please, review your transaction proposal. This will produce a Partially Signed Libtycoin Transaction (PSBT) which you can save or copy and then sign with e.g. an offline %1 wallet, or a PSBT-compatible hardware wallet.</source>
-        <extracomment>Text to inform a user attempting to create a transaction of their current options. At this stage, a user can only create a PSBT. This string is displayed when private keys are disabled and an external signer is not available.</extracomment>
-        <translation type="unfinished">Vérifiez votre proposition de transaction. Une transaction Bitcoin partiellement signée (TBSP) sera produite, que vous pourrez enregistrer ou copier puis signer avec, par exemple, un portefeuille %1 hors ligne ou avec un portefeuille matériel compatible TBSP.</translation>
+        <source>Please, review your transaction proposal. This will produce a Partially Signed Libtycoin Transaction (PSLT) which you can save or copy and then sign with e.g. an offline %1 wallet, or a PSLT-compatible hardware wallet.</source>
+        <extracomment>Text to inform a user attempting to create a transaction of their current options. At this stage, a user can only create a PSLT. This string is displayed when private keys are disabled and an external signer is not available.</extracomment>
+        <translation type="unfinished">Vérifiez votre proposition de transaction. Une transaction Libtycoin partiellement signée (TLSP) sera produite, que vous pourrez enregistrer ou copier puis signer avec, par exemple, un portefeuille %1 hors ligne ou avec un portefeuille matériel compatible TLSP.</translation>
     </message>
     <message>
         <source>%1 from wallet '%2'</source>
@@ -3219,9 +3219,9 @@ Note : Les frais étant calculés par octet, un taux de frais de « 100 tobins 
         <translation type="unfinished">Voulez-vous créer cette transaction ?</translation>
     </message>
     <message>
-        <source>Please, review your transaction. You can create and send this transaction or create a Partially Signed Libtycoin Transaction (PSBT), which you can save or copy and then sign with, e.g., an offline %1 wallet, or a PSBT-compatible hardware wallet.</source>
-        <extracomment>Text to inform a user attempting to create a transaction of their current options. At this stage, a user can send their transaction or create a PSBT. This string is displayed when both private keys and PSBT controls are enabled.</extracomment>
-        <translation type="unfinished">Révisez votre transaction. Vous pouvez créer et envoyer cette transaction ou créer une transaction Bitcoin partiellement signée (TBSP), que vous pouvez enregistrer ou copier, et ensuite avec laquelle signer, par ex., un portefeuille %1 hors ligne ou avec un portefeuille matériel compatible TBSP.</translation>
+        <source>Please, review your transaction. You can create and send this transaction or create a Partially Signed Libtycoin Transaction (PSLT), which you can save or copy and then sign with, e.g., an offline %1 wallet, or a PSLT-compatible hardware wallet.</source>
+        <extracomment>Text to inform a user attempting to create a transaction of their current options. At this stage, a user can send their transaction or create a PSLT. This string is displayed when both private keys and PSLT controls are enabled.</extracomment>
+        <translation type="unfinished">Révisez votre transaction. Vous pouvez créer et envoyer cette transaction ou créer une transaction Libtycoin partiellement signée (TLSP), que vous pouvez enregistrer ou copier, et ensuite avec laquelle signer, par ex., un portefeuille %1 hors ligne ou avec un portefeuille matériel compatible TLSP.</translation>
     </message>
     <message>
         <source>Please, review your transaction.</source>
@@ -3234,8 +3234,8 @@ Note : Les frais étant calculés par octet, un taux de frais de « 100 tobins 
     </message>
     <message>
         <source>%1 kvB</source>
-        <comment>PSBT transaction creation</comment>
-        <extracomment>When reviewing a newly created PSBT (via Send flow), the transaction fee is shown, with "virtual size" of the transaction displayed for context</extracomment>
+        <comment>PSLT transaction creation</comment>
+        <extracomment>When reviewing a newly created PSLT (via Send flow), the transaction fee is shown, with "virtual size" of the transaction displayed for context</extracomment>
         <translation type="unfinished">%1 kvB</translation>
     </message>
     <message>
@@ -3248,17 +3248,17 @@ Note : Les frais étant calculés par octet, un taux de frais de « 100 tobins 
     </message>
     <message>
         <source>Unsigned Transaction</source>
-        <comment>PSBT copied</comment>
-        <extracomment>Caption of "PSBT has been copied" messagebox</extracomment>
+        <comment>PSLT copied</comment>
+        <extracomment>Caption of "PSLT has been copied" messagebox</extracomment>
         <translation type="unfinished">Transaction non signée</translation>
     </message>
     <message>
-        <source>The PSBT has been copied to the clipboard. You can also save it.</source>
-        <translation type="unfinished">La TBSP a été copiée dans le presse-papiers. Vous pouvez aussi l’enregistrer.</translation>
+        <source>The PSLT has been copied to the clipboard. You can also save it.</source>
+        <translation type="unfinished">La TLSP a été copiée dans le presse-papiers. Vous pouvez aussi l’enregistrer.</translation>
     </message>
     <message>
-        <source>PSBT saved to disk</source>
-        <translation type="unfinished">La TBSP a été enregistrée sur le disque</translation>
+        <source>PSLT saved to disk</source>
+        <translation type="unfinished">La TLSP a été enregistrée sur le disque</translation>
     </message>
     <message>
         <source>Confirm send coins</source>
@@ -3297,7 +3297,7 @@ Note : Les frais étant calculés par octet, un taux de frais de « 100 tobins 
     </message>
     <message>
         <source>Warning: Invalid Libtycoin address</source>
-        <translation type="unfinished">Avertissement : L’adresse Bitcoin est invalide</translation>
+        <translation type="unfinished">Avertissement : L’adresse Libtycoin est invalide</translation>
     </message>
     <message>
         <source>Warning: Unknown change address</source>
@@ -3336,7 +3336,7 @@ Note : Les frais étant calculés par octet, un taux de frais de « 100 tobins 
     </message>
     <message>
         <source>The Libtycoin address to send the payment to</source>
-        <translation type="unfinished">L’adresse Bitcoin à laquelle envoyer le paiement</translation>
+        <translation type="unfinished">L’adresse Libtycoin à laquelle envoyer le paiement</translation>
     </message>
     <message>
         <source>Paste address from clipboard</source>
@@ -3352,7 +3352,7 @@ Note : Les frais étant calculés par octet, un taux de frais de « 100 tobins 
     </message>
     <message>
         <source>The fee will be deducted from the amount being sent. The recipient will receive less libtycoins than you enter in the amount field. If multiple recipients are selected, the fee is split equally.</source>
-        <translation type="unfinished">Les frais seront déduits du montant envoyé. Le destinataire recevra moins de bitcoins que le montant saisi dans le champ de montant. Si plusieurs destinataires sont choisis, les frais seront partagés également.</translation>
+        <translation type="unfinished">Les frais seront déduits du montant envoyé. Le destinataire recevra moins de libtycoins que le montant saisi dans le champ de montant. Si plusieurs destinataires sont choisis, les frais seront partagés également.</translation>
     </message>
     <message>
         <source>S&amp;ubtract fee from amount</source>
@@ -3372,7 +3372,7 @@ Note : Les frais étant calculés par octet, un taux de frais de « 100 tobins 
     </message>
     <message>
         <source>A message that was attached to the libtycoin: URI which will be stored with the transaction for your reference. Note: This message will not be sent over the Libtycoin network.</source>
-        <translation type="unfinished">Un message qui était joint à l’URI bitcoin: et qui sera stocké avec la transaction pour référence. Note : Ce message ne sera pas envoyé par le réseau Bitcoin.</translation>
+        <translation type="unfinished">Un message qui était joint à l’URI libtycoin: et qui sera stocké avec la transaction pour référence. Note : Ce message ne sera pas envoyé par le réseau Libtycoin.</translation>
     </message>
 </context>
 <context>
@@ -3398,11 +3398,11 @@ Note : Les frais étant calculés par octet, un taux de frais de « 100 tobins 
     </message>
     <message>
         <source>You can sign messages/agreements with your legacy (P2PKH) addresses to prove you can receive libtycoins sent to them. Be careful not to sign anything vague or random, as phishing attacks may try to trick you into signing your identity over to them. Only sign fully-detailed statements you agree to.</source>
-        <translation type="unfinished">Vous pouvez signer des messages ou des accords avec vos anciennes adresses (P2PKH) pour prouver que vous pouvez recevoir des bitcoins à ces dernières. Ne signer rien de vague ou au hasard, car des attaques d’hameçonnage pourraient essayer de vous faire signer avec votre identité afin de l’usurper. Ne signez que des déclarations entièrement détaillées et que vous acceptez.</translation>
+        <translation type="unfinished">Vous pouvez signer des messages ou des accords avec vos anciennes adresses (P2PKH) pour prouver que vous pouvez recevoir des libtycoins à ces dernières. Ne signer rien de vague ou au hasard, car des attaques d’hameçonnage pourraient essayer de vous faire signer avec votre identité afin de l’usurper. Ne signez que des déclarations entièrement détaillées et que vous acceptez.</translation>
     </message>
     <message>
         <source>The Libtycoin address to sign the message with</source>
-        <translation type="unfinished">L’adresse Bitcoin avec laquelle signer le message</translation>
+        <translation type="unfinished">L’adresse Libtycoin avec laquelle signer le message</translation>
     </message>
     <message>
         <source>Choose previously used address</source>
@@ -3422,7 +3422,7 @@ Note : Les frais étant calculés par octet, un taux de frais de « 100 tobins 
     </message>
     <message>
         <source>Sign the message to prove you own this Libtycoin address</source>
-        <translation type="unfinished">Signer le message afin de prouver que vous détenez cette adresse Bitcoin</translation>
+        <translation type="unfinished">Signer le message afin de prouver que vous détenez cette adresse Libtycoin</translation>
     </message>
     <message>
         <source>Sign &amp;Message</source>
@@ -3446,7 +3446,7 @@ Note : Les frais étant calculés par octet, un taux de frais de « 100 tobins 
     </message>
     <message>
         <source>The Libtycoin address the message was signed with</source>
-        <translation type="unfinished">L’adresse Bitcoin avec laquelle le message a été signé</translation>
+        <translation type="unfinished">L’adresse Libtycoin avec laquelle le message a été signé</translation>
     </message>
     <message>
         <source>The signed message to verify</source>
@@ -3458,7 +3458,7 @@ Note : Les frais étant calculés par octet, un taux de frais de « 100 tobins 
     </message>
     <message>
         <source>Verify the message to ensure it was signed with the specified Libtycoin address</source>
-        <translation type="unfinished">Vérifier le message pour s’assurer qu’il a été signé avec l’adresse Bitcoin indiquée</translation>
+        <translation type="unfinished">Vérifier le message pour s’assurer qu’il a été signé avec l’adresse Libtycoin indiquée</translation>
     </message>
     <message>
         <source>Verify &amp;Message</source>
@@ -3940,8 +3940,8 @@ Accédez à Fichier &gt; Ouvrir un portefeuille pour en charger un.
         <translation type="unfinished">Erreur</translation>
     </message>
     <message>
-        <source>Unable to decode PSBT from clipboard (invalid base64)</source>
-        <translation type="unfinished">Impossible de décoder la TBSP du presse-papiers (le Base64 est invalide)</translation>
+        <source>Unable to decode PSLT from clipboard (invalid base64)</source>
+        <translation type="unfinished">Impossible de décoder la TLSP du presse-papiers (le Base64 est invalide)</translation>
     </message>
     <message>
         <source>Load Transaction Data</source>
@@ -3952,12 +3952,12 @@ Accédez à Fichier &gt; Ouvrir un portefeuille pour en charger un.
         <translation type="unfinished">Transaction signée partiellement (*.psbt)</translation>
     </message>
     <message>
-        <source>PSBT file must be smaller than 100 MiB</source>
-        <translation type="unfinished">Le fichier TBSP doit être inférieur à 100 Mio</translation>
+        <source>PSLT file must be smaller than 100 MiB</source>
+        <translation type="unfinished">Le fichier TLSP doit être inférieur à 100 Mio</translation>
     </message>
     <message>
-        <source>Unable to decode PSBT</source>
-        <translation type="unfinished">Impossible de décoder la TBSP</translation>
+        <source>Unable to decode PSLT</source>
+        <translation type="unfinished">Impossible de décoder la TLSP</translation>
     </message>
 </context>
 <context>
@@ -4004,12 +4004,12 @@ Accédez à Fichier &gt; Ouvrir un portefeuille pour en charger un.
         <translation type="unfinished">Impossible de créer une ébauche de la transaction.</translation>
     </message>
     <message>
-        <source>PSBT copied</source>
-        <translation type="unfinished">La TBSP a été copiée</translation>
+        <source>PSLT copied</source>
+        <translation type="unfinished">La TLSP a été copiée</translation>
     </message>
     <message>
-        <source>Fee-bump PSBT copied to clipboard</source>
-        <translation type="unfinished">La TBSP des augmentations de frais a été copiée dans le presse-papiers.</translation>
+        <source>Fee-bump PSLT copied to clipboard</source>
+        <translation type="unfinished">La TLSP des augmentations de frais a été copiée dans le presse-papiers.</translation>
     </message>
     <message>
         <source>Can't sign transaction.</source>
@@ -4111,8 +4111,8 @@ Accédez à Fichier &gt; Ouvrir un portefeuille pour en charger un.
         <translation type="unfinished">Erreur : L’enregistrement de l’identificateur du fichier de vidage est incorrect. Est « %s », mais « %s » est attendu. </translation>
     </message>
     <message>
-        <source>Error: Dumpfile version is not supported. This version of bitcoin-wallet only supports version 1 dumpfiles. Got dumpfile with version %s</source>
-        <translation type="unfinished">Erreur : La version du fichier de vidage n’est pas prise en charge. Cette version de bitcoin-wallet ne prend en charge que les fichiers de vidage version 1. Le fichier de vidage obtenu est de la version %s.</translation>
+        <source>Error: Dumpfile version is not supported. This version of libtycoin-wallet only supports version 1 dumpfiles. Got dumpfile with version %s</source>
+        <translation type="unfinished">Erreur : La version du fichier de vidage n’est pas prise en charge. Cette version de libtycoin-wallet ne prend en charge que les fichiers de vidage version 1. Le fichier de vidage obtenu est de la version %s.</translation>
     </message>
     <message>
         <source>Error: Unable to produce descriptors for this legacy wallet. Make sure to provide the wallet's passphrase if it is encrypted.</source>

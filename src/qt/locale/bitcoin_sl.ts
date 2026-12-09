@@ -55,12 +55,12 @@
     </message>
     <message>
         <source>These are your Libtycoin addresses for sending payments. Always check the amount and the receiving address before sending coins.</source>
-        <translation type="unfinished">To so vaši bitcoin-naslovi za pošiljanje. Pred pošiljanjem vedno preverite znesek in prejemnikov naslov.</translation>
+        <translation type="unfinished">To so vaši libtycoin-naslovi za pošiljanje. Pred pošiljanjem vedno preverite znesek in prejemnikov naslov.</translation>
     </message>
     <message>
         <source>These are your Libtycoin addresses for receiving payments. Use the 'Create new receiving address' button in the receive tab to create new addresses.
 Signing is only possible with addresses of the type 'legacy'.</source>
-        <translation type="unfinished">To so vaši bitcoin-naslovi, ki jih uporabljate za prejemanje plačil. Za tvorbo novega naslova uporabite gumb "Ustvari nov prejemni naslov" v zavihku Prejmi.
+        <translation type="unfinished">To so vaši libtycoin-naslovi, ki jih uporabljate za prejemanje plačil. Za tvorbo novega naslova uporabite gumb "Ustvari nov prejemni naslov" v zavihku Prejmi.
 Podpisovanje je možno le s podedovanimi ("legacy") naslovi.</translation>
     </message>
     <message>
@@ -160,7 +160,7 @@ Podpisovanje je možno le s podedovanimi ("legacy") naslovi.</translation>
         <translation type="unfinished">Potrdi šifriranje denarnice</translation>
     </message>
     <message>
-        <source>Warning: If you encrypt your wallet and lose your passphrase, you will &lt;b&gt;LOSE ALL OF YOUR BITCOINS&lt;/b&gt;!</source>
+        <source>Warning: If you encrypt your wallet and lose your passphrase, you will &lt;b&gt;LOSE ALL OF YOUR LIBTYCOINS&lt;/b&gt;!</source>
         <translation type="unfinished">Opozorilo: V primeru izgube gesla šifrirane denarnice, boste &lt;b&gt;IZGUBILI VSE SVOJE BITCOINE&lt;/b&gt;!</translation>
     </message>
     <message>
@@ -188,8 +188,8 @@ Podpisovanje je možno le s podedovanimi ("legacy") naslovi.</translation>
         <translation type="unfinished">Nazaj</translation>
     </message>
     <message>
-        <source>Remember that encrypting your wallet cannot fully protect your bitcoins from being stolen by malware infecting your computer.</source>
-        <translation type="unfinished">Pomnite, da šifriranje denarnice ne more preprečiti morebitnim virusom na vašem računalniku, da bi ukradli vaše bitcoine.</translation>
+        <source>Remember that encrypting your wallet cannot fully protect your libtycoins from being stolen by malware infecting your computer.</source>
+        <translation type="unfinished">Pomnite, da šifriranje denarnice ne more preprečiti morebitnim virusom na vašem računalniku, da bi ukradli vaše libtycoine.</translation>
     </message>
     <message>
         <source>Wallet to be encrypted</source>
@@ -312,7 +312,7 @@ Podpisovanje je možno le s podedovanimi ("legacy") naslovi.</translation>
     </message>
     <message>
         <source>Enter a Libtycoin address (e.g. %1)</source>
-        <translation type="unfinished">Vnesite bitcoin-naslov (npr. %1)</translation>
+        <translation type="unfinished">Vnesite libtycoin-naslov (npr. %1)</translation>
     </message>
     <message>
         <source>Inbound</source>
@@ -489,7 +489,7 @@ Podpisovanje je možno le s podedovanimi ("legacy") naslovi.</translation>
     </message>
     <message>
         <source>Send coins to a Libtycoin address</source>
-        <translation type="unfinished">Pošljite novce na bitcoin-naslov</translation>
+        <translation type="unfinished">Pošljite novce na libtycoin-naslov</translation>
     </message>
     <message>
         <source>Backup wallet to another location</source>
@@ -533,7 +533,7 @@ Podpisovanje je možno le s podedovanimi ("legacy") naslovi.</translation>
     </message>
     <message>
         <source>Sign messages with your Libtycoin addresses to prove you own them</source>
-        <translation type="unfinished">Podpišite poljubno sporočilo z enim svojih bitcoin-naslovov, da prejemniku sporočila dokažete, da je ta naslov v vaši lasti.</translation>
+        <translation type="unfinished">Podpišite poljubno sporočilo z enim svojih libtycoin-naslovov, da prejemniku sporočila dokažete, da je ta naslov v vaši lasti.</translation>
     </message>
     <message>
         <source>&amp;Verify message…</source>
@@ -541,11 +541,11 @@ Podpisovanje je možno le s podedovanimi ("legacy") naslovi.</translation>
     </message>
     <message>
         <source>Verify messages to ensure they were signed with specified Libtycoin addresses</source>
-        <translation type="unfinished">Preverite, če je bilo prejeto sporočilo podpisano z določenim bitcoin-naslovom.</translation>
+        <translation type="unfinished">Preverite, če je bilo prejeto sporočilo podpisano z določenim libtycoin-naslovom.</translation>
     </message>
     <message>
-        <source>&amp;Load PSBT from file…</source>
-        <translation type="unfinished">&amp;Naloži DPBT iz datoteke...</translation>
+        <source>&amp;Load PSLT from file…</source>
+        <translation type="unfinished">&amp;Naloži DPLT iz datoteke...</translation>
     </message>
     <message>
         <source>Open &amp;URI…</source>
@@ -601,7 +601,7 @@ Podpisovanje je možno le s podedovanimi ("legacy") naslovi.</translation>
     </message>
     <message>
         <source>Request payments (generates QR codes and libtycoin: URIs)</source>
-        <translation type="unfinished">Zahtevajte plačilo (ustvarite zahtevek s kodo QR in URI tipa bitcoin)</translation>
+        <translation type="unfinished">Zahtevajte plačilo (ustvarite zahtevek s kodo QR in URI tipa libtycoin)</translation>
     </message>
     <message>
         <source>Show the list of used sending addresses and labels</source>
@@ -658,15 +658,15 @@ Podpisovanje je možno le s podedovanimi ("legacy") naslovi.</translation>
     </message>
     <message>
         <source>Load Partially Signed Libtycoin Transaction</source>
-        <translation type="unfinished">Naloži delno podpisano bitcoin-transakcijo</translation>
+        <translation type="unfinished">Naloži delno podpisano libtycoin-transakcijo</translation>
     </message>
     <message>
-        <source>Load PSBT from &amp;clipboard…</source>
-        <translation type="unfinished">Naloži DPBT z &amp;odložišča...</translation>
+        <source>Load PSLT from &amp;clipboard…</source>
+        <translation type="unfinished">Naloži DPLT z &amp;odložišča...</translation>
     </message>
     <message>
         <source>Load Partially Signed Libtycoin Transaction from clipboard</source>
-        <translation type="unfinished">Naloži delno podpisano bitcoin-transakcijo z odložišča</translation>
+        <translation type="unfinished">Naloži delno podpisano libtycoin-transakcijo z odložišča</translation>
     </message>
     <message>
         <source>Node window</source>
@@ -686,7 +686,7 @@ Podpisovanje je možno le s podedovanimi ("legacy") naslovi.</translation>
     </message>
     <message>
         <source>Open a libtycoin: URI</source>
-        <translation type="unfinished">Odpri URI tipa bitcoin:</translation>
+        <translation type="unfinished">Odpri URI tipa libtycoin:</translation>
     </message>
     <message>
         <source>Open Wallet</source>
@@ -786,10 +786,10 @@ Podpisovanje je možno le s podedovanimi ("legacy") naslovi.</translation>
         <source>%n active connection(s) to Libtycoin network.</source>
         <extracomment>A substring of the tooltip.</extracomment>
         <translation type="unfinished">
-            <numerusform>%n aktivna povezava v omrežje bitcoin. </numerusform>
-            <numerusform>%n aktivni povezavi v omrežje bitcoin.</numerusform>
-            <numerusform>%n aktivne povezave v omrežje bitcoin.</numerusform>
-            <numerusform>%n aktivnih povezav v omrežje bitcoin.</numerusform>
+            <numerusform>%n aktivna povezava v omrežje libtycoin. </numerusform>
+            <numerusform>%n aktivni povezavi v omrežje libtycoin.</numerusform>
+            <numerusform>%n aktivne povezave v omrežje libtycoin.</numerusform>
+            <numerusform>%n aktivnih povezav v omrežje libtycoin.</numerusform>
         </translation>
     </message>
     <message>
@@ -1282,7 +1282,7 @@ Podpisovanje je možno le s podedovanimi ("legacy") naslovi.</translation>
     </message>
     <message>
         <source>The entered address "%1" is not a valid Libtycoin address.</source>
-        <translation type="unfinished">Vnešeni naslov "%1" ni veljaven bitcoin-naslov.</translation>
+        <translation type="unfinished">Vnešeni naslov "%1" ni veljaven libtycoin-naslov.</translation>
     </message>
     <message>
         <source>Address "%1" already exists as a receiving address with label "%2" and so cannot be added as a sending address.</source>
@@ -1465,12 +1465,12 @@ Podpisovanje je možno le s podedovanimi ("legacy") naslovi.</translation>
         <translation type="unfinished">Obrazec</translation>
     </message>
     <message>
-        <source>Recent transactions may not yet be visible, and therefore your wallet's balance might be incorrect. This information will be correct once your wallet has finished synchronizing with the bitcoin network, as detailed below.</source>
-        <translation type="unfinished">Zadnje transakcije morda še niso vidne, zato je prikazano dobroimetje v denarnici lahko napačno. Pravilni podatki bodo prikazani, ko bo vaša denarnica končala s sinhronizacijo z omrežjem bitcoin; glejte podrobnosti spodaj.</translation>
+        <source>Recent transactions may not yet be visible, and therefore your wallet's balance might be incorrect. This information will be correct once your wallet has finished synchronizing with the libtycoin network, as detailed below.</source>
+        <translation type="unfinished">Zadnje transakcije morda še niso vidne, zato je prikazano dobroimetje v denarnici lahko napačno. Pravilni podatki bodo prikazani, ko bo vaša denarnica končala s sinhronizacijo z omrežjem libtycoin; glejte podrobnosti spodaj.</translation>
     </message>
     <message>
         <source>Attempting to spend libtycoins that are affected by not-yet-displayed transactions will not be accepted by the network.</source>
-        <translation type="unfinished">Poskusa pošiljanja bitcoinov, na katere vplivajo še ne prikazane transakcije, omrežje ne bo sprejelo.</translation>
+        <translation type="unfinished">Poskusa pošiljanja libtycoinov, na katere vplivajo še ne prikazane transakcije, omrežje ne bo sprejelo.</translation>
     </message>
     <message>
         <source>Number of blocks left</source>
@@ -1521,7 +1521,7 @@ Podpisovanje je možno le s podedovanimi ("legacy") naslovi.</translation>
     <name>OpenURIDialog</name>
     <message>
         <source>Open libtycoin URI</source>
-        <translation type="unfinished">Odpri URI tipa bitcoin:</translation>
+        <translation type="unfinished">Odpri URI tipa libtycoin:</translation>
     </message>
     <message>
         <source>Paste address from clipboard</source>
@@ -1570,7 +1570,7 @@ Podpisovanje je možno le s podedovanimi ("legacy") naslovi.</translation>
     </message>
     <message>
         <source>Automatically open the Libtycoin client port on the router. This only works when your router supports PCP or NAT-PMP and it is enabled. The external port could be random.</source>
-        <translation type="unfinished">Samodejno odpiranje vrat (port) za bitcoin-odjemalec na usmerjevalniku. To deluje le, če usmerjevalnik podpira PCP ali NAT-PMP in je ta funkcija na usmerjevalniku vklopljena. Zunanja številka vrat je lahko naključna.</translation>
+        <translation type="unfinished">Samodejno odpiranje vrat (port) za libtycoin-odjemalec na usmerjevalniku. To deluje le, če usmerjevalnik podpira PCP ali NAT-PMP in je ta funkcija na usmerjevalniku vklopljena. Zunanja številka vrat je lahko naključna.</translation>
     </message>
     <message>
         <source>Map port using PCP or NA&amp;T-PMP</source>
@@ -1670,14 +1670,14 @@ Podpisovanje je možno le s podedovanimi ("legacy") naslovi.</translation>
         <translation type="unfinished">Omogoči &amp;trošenje vračila iz še nepotrjenih plačil</translation>
     </message>
     <message>
-        <source>Enable &amp;PSBT controls</source>
-        <extracomment>An options window setting to enable PSBT controls.</extracomment>
-        <translation type="unfinished">Omogoči nastavitve &amp;DPBT</translation>
+        <source>Enable &amp;PSLT controls</source>
+        <extracomment>An options window setting to enable PSLT controls.</extracomment>
+        <translation type="unfinished">Omogoči nastavitve &amp;DPLT</translation>
     </message>
     <message>
-        <source>Whether to show PSBT controls.</source>
-        <extracomment>Tooltip text for options window setting that enables PSBT controls.</extracomment>
-        <translation type="unfinished">Ali naj se prikaže upravljanje z DPBT</translation>
+        <source>Whether to show PSLT controls.</source>
+        <extracomment>Tooltip text for options window setting that enables PSLT controls.</extracomment>
+        <translation type="unfinished">Ali naj se prikaže upravljanje z DPLT</translation>
     </message>
     <message>
         <source>External Signer (e.g. hardware wallet)</source>
@@ -1697,7 +1697,7 @@ Podpisovanje je možno le s podedovanimi ("legacy") naslovi.</translation>
     </message>
     <message>
         <source>Connect to the Libtycoin network through a SOCKS5 proxy.</source>
-        <translation type="unfinished">Poveži se v omrežje Bitcoin preko posredniškega strežnika SOCKS5.</translation>
+        <translation type="unfinished">Poveži se v omrežje Libtycoin preko posredniškega strežnika SOCKS5.</translation>
     </message>
     <message>
         <source>&amp;Connect through SOCKS5 proxy (default proxy):</source>
@@ -1777,7 +1777,7 @@ Podpisovanje je možno le s podedovanimi ("legacy") naslovi.</translation>
     </message>
     <message>
         <source>Connect to the Libtycoin network through a separate SOCKS5 proxy for Tor onion services.</source>
-        <translation type="unfinished">Poveži se v omrežje Bitcoin prek ločenega posredniškega strežnika SOCKS5 za storitve onion (Tor).</translation>
+        <translation type="unfinished">Poveži se v omrežje Libtycoin prek ločenega posredniškega strežnika SOCKS5 za storitve onion (Tor).</translation>
     </message>
     <message>
         <source>Use separate SOCKS&amp;5 proxy to reach peers via Tor onion services:</source>
@@ -1874,7 +1874,7 @@ Podpisovanje je možno le s podedovanimi ("legacy") naslovi.</translation>
     </message>
     <message>
         <source>The displayed information may be out of date. Your wallet automatically synchronizes with the Libtycoin network after a connection is established, but this process has not completed yet.</source>
-        <translation type="unfinished">Prikazani podatki so morda zastareli. Program ob vzpostavitvi povezave samodejno sinhronizira denarnico z omrežjem Bitcoin, a trenutno ta postopek še ni zaključen.</translation>
+        <translation type="unfinished">Prikazani podatki so morda zastareli. Program ob vzpostavitvi povezave samodejno sinhronizira denarnico z omrežjem Libtycoin, a trenutno ta postopek še ni zaključen.</translation>
     </message>
     <message>
         <source>Available:</source>
@@ -1922,10 +1922,10 @@ Podpisovanje je možno le s podedovanimi ("legacy") naslovi.</translation>
     </message>
 </context>
 <context>
-    <name>PSBTOperationsDialog</name>
+    <name>PSLTOperationsDialog</name>
     <message>
-        <source>PSBT Operations</source>
-        <translation type="unfinished">Operacije na DPBT (PSBT)</translation>
+        <source>PSLT Operations</source>
+        <translation type="unfinished">Operacije na DPLT (PSLT)</translation>
     </message>
     <message>
         <source>Sign Tx</source>
@@ -1989,8 +1989,8 @@ Podpisovanje je možno le s podedovanimi ("legacy") naslovi.</translation>
         <translation type="unfinished">Oddaja transakcije v omrežje je spodletela: %1</translation>
     </message>
     <message>
-        <source>PSBT copied to clipboard.</source>
-        <translation type="unfinished">DPBT kopirana v odložišče.</translation>
+        <source>PSLT copied to clipboard.</source>
+        <translation type="unfinished">DPLT kopirana v odložišče.</translation>
     </message>
     <message>
         <source>Save Transaction Data</source>
@@ -1998,12 +1998,12 @@ Podpisovanje je možno le s podedovanimi ("legacy") naslovi.</translation>
     </message>
     <message>
         <source>Partially Signed Transaction (Binary)</source>
-        <extracomment>Expanded name of the binary PSBT file format. See: BIP 174.</extracomment>
+        <extracomment>Expanded name of the binary PSLT file format. See: BIP 174.</extracomment>
         <translation type="unfinished">Delno podpisana transakcija (binarno)</translation>
     </message>
     <message>
-        <source>PSBT saved to disk.</source>
-        <translation type="unfinished">DPBT shranjena na disk.</translation>
+        <source>PSLT saved to disk.</source>
+        <translation type="unfinished">DPLT shranjena na disk.</translation>
     </message>
     <message>
         <source>own address</source>
@@ -2071,7 +2071,7 @@ Podpisovanje je možno le s podedovanimi ("legacy") naslovi.</translation>
     </message>
     <message>
         <source>Cannot start libtycoin: click-to-pay handler</source>
-        <translation type="unfinished">Ni mogoče zagnati rokovalca plačilnih povezav tipa bitcoin:.</translation>
+        <translation type="unfinished">Ni mogoče zagnati rokovalca plačilnih povezav tipa libtycoin:.</translation>
     </message>
     <message>
         <source>URI handling</source>
@@ -2091,7 +2091,7 @@ Svetujemo, da prodajalca prosite, naj vam priskrbi URI na podlagi BIP21.</transl
     </message>
     <message>
         <source>URI cannot be parsed! This can be caused by an invalid Libtycoin address or malformed URI parameters.</source>
-        <translation type="unfinished">URI je nerazumljiv. Možno je, da je bitcoin-naslov neveljaven ali pa so parametri URI-ja napačno oblikovani.</translation>
+        <translation type="unfinished">URI je nerazumljiv. Možno je, da je libtycoin-naslov neveljaven ali pa so parametri URI-ja napačno oblikovani.</translation>
     </message>
     <message>
         <source>Payment request file handling</source>
@@ -2677,7 +2677,7 @@ Za več informacij glede uporabe konzole uporabite ukaz %6.
     </message>
     <message>
         <source>An optional message to attach to the payment request, which will be displayed when the request is opened. Note: The message will not be sent with the payment over the Libtycoin network.</source>
-        <translation type="unfinished">Neobvezno sporočilo kot priponka zahtevku za plačilo, ki bo prikazano, ko bo zahtevek odprt. Opomba: Opravljeno plačilo v omrežju bitcoin tega sporočila ne bo vsebovalo.</translation>
+        <translation type="unfinished">Neobvezno sporočilo kot priponka zahtevku za plačilo, ki bo prikazano, ko bo zahtevek odprt. Opomba: Opravljeno plačilo v omrežju libtycoin tega sporočila ne bo vsebovalo.</translation>
     </message>
     <message>
         <source>An optional label to associate with the new receiving address.</source>
@@ -3059,8 +3059,8 @@ Opomba: Ker se provizija izračuna na bajt, bi provizija "100 tobinjev na kvB" z
         <translation type="unfinished">Ustvari n&amp;epodpisano</translation>
     </message>
     <message>
-        <source>Creates a Partially Signed Libtycoin Transaction (PSBT) for use with e.g. an offline %1 wallet, or a PSBT-compatible hardware wallet.</source>
-        <translation type="unfinished">Ustvari delno podpisano bitcoin-transakcijo (DPBT, angl. PSBT), ki jo lahko kopirate in potem podpišete n.pr. z nepovezano (offline) %1 denarnico ali pa s hardversko denarnico, ki podpira DPBT.</translation>
+        <source>Creates a Partially Signed Libtycoin Transaction (PSLT) for use with e.g. an offline %1 wallet, or a PSLT-compatible hardware wallet.</source>
+        <translation type="unfinished">Ustvari delno podpisano libtycoin-transakcijo (DPLT, angl. PSLT), ki jo lahko kopirate in potem podpišete n.pr. z nepovezano (offline) %1 denarnico ali pa s hardversko denarnico, ki podpira DPLT.</translation>
     </message>
     <message>
         <source>%1 to '%2'</source>
@@ -3094,13 +3094,13 @@ Opomba: Ker se provizija izračuna na bajt, bi provizija "100 tobinjev na kvB" z
     </message>
     <message>
         <source>Partially Signed Transaction (Binary)</source>
-        <extracomment>Expanded name of the binary PSBT file format. See: BIP 174.</extracomment>
+        <extracomment>Expanded name of the binary PSLT file format. See: BIP 174.</extracomment>
         <translation type="unfinished">Delno podpisana transakcija (binarno)</translation>
     </message>
     <message>
-        <source>PSBT saved</source>
-        <extracomment>Popup message when a PSBT has been saved to a file</extracomment>
-        <translation type="unfinished">DPBT shranjena</translation>
+        <source>PSLT saved</source>
+        <extracomment>Popup message when a PSLT has been saved to a file</extracomment>
+        <translation type="unfinished">DPLT shranjena</translation>
     </message>
     <message>
         <source>External balance:</source>
@@ -3115,9 +3115,9 @@ Opomba: Ker se provizija izračuna na bajt, bi provizija "100 tobinjev na kvB" z
         <translation type="unfinished">Provizijo lahko zvišate kasneje (vsebuje Replace-By-Fee, BIP-125).</translation>
     </message>
     <message>
-        <source>Please, review your transaction proposal. This will produce a Partially Signed Libtycoin Transaction (PSBT) which you can save or copy and then sign with e.g. an offline %1 wallet, or a PSBT-compatible hardware wallet.</source>
-        <extracomment>Text to inform a user attempting to create a transaction of their current options. At this stage, a user can only create a PSBT. This string is displayed when private keys are disabled and an external signer is not available.</extracomment>
-        <translation type="unfinished">Prosimo, preglejte predlog za transakcijo. Ustvarjena bo delno podpisana bitcoin-transakcija (DPBT), ki jo lahko shranite ali kopirate in potem podpišete n.pr. z nepovezano (offline) %1 denarnico ali pa s hardversko denarnico, ki podpira DPBT.</translation>
+        <source>Please, review your transaction proposal. This will produce a Partially Signed Libtycoin Transaction (PSLT) which you can save or copy and then sign with e.g. an offline %1 wallet, or a PSLT-compatible hardware wallet.</source>
+        <extracomment>Text to inform a user attempting to create a transaction of their current options. At this stage, a user can only create a PSLT. This string is displayed when private keys are disabled and an external signer is not available.</extracomment>
+        <translation type="unfinished">Prosimo, preglejte predlog za transakcijo. Ustvarjena bo delno podpisana libtycoin-transakcija (DPLT), ki jo lahko shranite ali kopirate in potem podpišete n.pr. z nepovezano (offline) %1 denarnico ali pa s hardversko denarnico, ki podpira DPLT.</translation>
     </message>
     <message>
         <source>Do you want to create this transaction?</source>
@@ -3125,9 +3125,9 @@ Opomba: Ker se provizija izračuna na bajt, bi provizija "100 tobinjev na kvB" z
         <translation type="unfinished">Želite ustvariti takšno transakcijo?</translation>
     </message>
     <message>
-        <source>Please, review your transaction. You can create and send this transaction or create a Partially Signed Libtycoin Transaction (PSBT), which you can save or copy and then sign with, e.g., an offline %1 wallet, or a PSBT-compatible hardware wallet.</source>
-        <extracomment>Text to inform a user attempting to create a transaction of their current options. At this stage, a user can send their transaction or create a PSBT. This string is displayed when both private keys and PSBT controls are enabled.</extracomment>
-        <translation type="unfinished">Prosimo, preglejte podrobnosti transakcije. Transakcijo lahko ustvarite in pošljete, lahko pa tudi ustvarite delno podpisano bitcoin-transakcijo (DPBT, angl. PSBT), ki jo lahko shranite ali kopirate na odložišče in kasneje prodpišete n.pr. z nepovezano %1 denarnico ali z denarnico, ki podpiral DPBT.</translation>
+        <source>Please, review your transaction. You can create and send this transaction or create a Partially Signed Libtycoin Transaction (PSLT), which you can save or copy and then sign with, e.g., an offline %1 wallet, or a PSLT-compatible hardware wallet.</source>
+        <extracomment>Text to inform a user attempting to create a transaction of their current options. At this stage, a user can send their transaction or create a PSLT. This string is displayed when both private keys and PSLT controls are enabled.</extracomment>
+        <translation type="unfinished">Prosimo, preglejte podrobnosti transakcije. Transakcijo lahko ustvarite in pošljete, lahko pa tudi ustvarite delno podpisano libtycoin-transakcijo (DPLT, angl. PSLT), ki jo lahko shranite ali kopirate na odložišče in kasneje prodpišete n.pr. z nepovezano %1 denarnico ali z denarnico, ki podpiral DPLT.</translation>
     </message>
     <message>
         <source>Please, review your transaction.</source>
@@ -3148,17 +3148,17 @@ Opomba: Ker se provizija izračuna na bajt, bi provizija "100 tobinjev na kvB" z
     </message>
     <message>
         <source>Unsigned Transaction</source>
-        <comment>PSBT copied</comment>
-        <extracomment>Caption of "PSBT has been copied" messagebox</extracomment>
+        <comment>PSLT copied</comment>
+        <extracomment>Caption of "PSLT has been copied" messagebox</extracomment>
         <translation type="unfinished">Nepodpisana transakcija</translation>
     </message>
     <message>
-        <source>The PSBT has been copied to the clipboard. You can also save it.</source>
-        <translation type="unfinished">DPBT je bila skopirana na odložišče. Lahko jo tudi shranite.</translation>
+        <source>The PSLT has been copied to the clipboard. You can also save it.</source>
+        <translation type="unfinished">DPLT je bila skopirana na odložišče. Lahko jo tudi shranite.</translation>
     </message>
     <message>
-        <source>PSBT saved to disk</source>
-        <translation type="unfinished">DPBT shranjena na disk</translation>
+        <source>PSLT saved to disk</source>
+        <translation type="unfinished">DPLT shranjena na disk</translation>
     </message>
     <message>
         <source>Confirm send coins</source>
@@ -3199,7 +3199,7 @@ Opomba: Ker se provizija izračuna na bajt, bi provizija "100 tobinjev na kvB" z
     </message>
     <message>
         <source>Warning: Invalid Libtycoin address</source>
-        <translation type="unfinished">Opozorilo: Neveljaven bitcoin-naslov</translation>
+        <translation type="unfinished">Opozorilo: Neveljaven libtycoin-naslov</translation>
     </message>
     <message>
         <source>Warning: Unknown change address</source>
@@ -3238,7 +3238,7 @@ Opomba: Ker se provizija izračuna na bajt, bi provizija "100 tobinjev na kvB" z
     </message>
     <message>
         <source>The Libtycoin address to send the payment to</source>
-        <translation type="unfinished">Bitcoin-naslov, na katerega bo plačilo poslano</translation>
+        <translation type="unfinished">Libtycoin-naslov, na katerega bo plačilo poslano</translation>
     </message>
     <message>
         <source>Paste address from clipboard</source>
@@ -3274,7 +3274,7 @@ Opomba: Ker se provizija izračuna na bajt, bi provizija "100 tobinjev na kvB" z
     </message>
     <message>
         <source>A message that was attached to the libtycoin: URI which will be stored with the transaction for your reference. Note: This message will not be sent over the Libtycoin network.</source>
-        <translation type="unfinished">Sporočilo, ki je bilo pripeto na URI tipa bitcoin: in bo shranjeno skupaj s podatki o transakciji. Opomba: Sporočilo ne bo poslano preko omrežja Bitcoin.</translation>
+        <translation type="unfinished">Sporočilo, ki je bilo pripeto na URI tipa libtycoin: in bo shranjeno skupaj s podatki o transakciji. Opomba: Sporočilo ne bo poslano preko omrežja Libtycoin.</translation>
     </message>
 </context>
 <context>
@@ -3300,7 +3300,7 @@ Opomba: Ker se provizija izračuna na bajt, bi provizija "100 tobinjev na kvB" z
     </message>
     <message>
         <source>The Libtycoin address to sign the message with</source>
-        <translation type="unfinished">Bitcoin-naslov, s katerim podpisujete sporočilo</translation>
+        <translation type="unfinished">Libtycoin-naslov, s katerim podpisujete sporočilo</translation>
     </message>
     <message>
         <source>Choose previously used address</source>
@@ -3344,7 +3344,7 @@ Opomba: Ker se provizija izračuna na bajt, bi provizija "100 tobinjev na kvB" z
     </message>
     <message>
         <source>The Libtycoin address the message was signed with</source>
-        <translation type="unfinished">Bitcoin-naslov, s katerim je bilo sporočilo podpisano</translation>
+        <translation type="unfinished">Libtycoin-naslov, s katerim je bilo sporočilo podpisano</translation>
     </message>
     <message>
         <source>The signed message to verify</source>
@@ -3356,7 +3356,7 @@ Opomba: Ker se provizija izračuna na bajt, bi provizija "100 tobinjev na kvB" z
     </message>
     <message>
         <source>Verify the message to ensure it was signed with the specified Libtycoin address</source>
-        <translation type="unfinished">Preverite, ali je bilo sporočilo v resnici podpisano z navedenim bitcoin-naslovom.</translation>
+        <translation type="unfinished">Preverite, ali je bilo sporočilo v resnici podpisano z navedenim libtycoin-naslovom.</translation>
     </message>
     <message>
         <source>Verify &amp;Message</source>
@@ -3862,8 +3862,8 @@ Za odpiranje denarnice kliknite Datoteka &gt; Odpri denarnico
         <translation type="unfinished">Napaka</translation>
     </message>
     <message>
-        <source>Unable to decode PSBT from clipboard (invalid base64)</source>
-        <translation type="unfinished">Ne morem dekodirati DPBT z odložišča (neveljaven format base64)</translation>
+        <source>Unable to decode PSLT from clipboard (invalid base64)</source>
+        <translation type="unfinished">Ne morem dekodirati DPLT z odložišča (neveljaven format base64)</translation>
     </message>
     <message>
         <source>Load Transaction Data</source>
@@ -3874,12 +3874,12 @@ Za odpiranje denarnice kliknite Datoteka &gt; Odpri denarnico
         <translation type="unfinished">Delno podpisana transakcija (*.psbt)</translation>
     </message>
     <message>
-        <source>PSBT file must be smaller than 100 MiB</source>
-        <translation type="unfinished">Velikost DPBT ne sme presegati 100 MiB.</translation>
+        <source>PSLT file must be smaller than 100 MiB</source>
+        <translation type="unfinished">Velikost DPLT ne sme presegati 100 MiB.</translation>
     </message>
     <message>
-        <source>Unable to decode PSBT</source>
-        <translation type="unfinished">Ne morem dekodirati DPBT</translation>
+        <source>Unable to decode PSLT</source>
+        <translation type="unfinished">Ne morem dekodirati DPLT</translation>
     </message>
 </context>
 <context>
@@ -3926,12 +3926,12 @@ Za odpiranje denarnice kliknite Datoteka &gt; Odpri denarnico
         <translation type="unfinished">Ne morem shraniti osnutka transakcije</translation>
     </message>
     <message>
-        <source>PSBT copied</source>
-        <translation type="unfinished">DPBT kopirana</translation>
+        <source>PSLT copied</source>
+        <translation type="unfinished">DPLT kopirana</translation>
     </message>
     <message>
-        <source>Fee-bump PSBT copied to clipboard</source>
-        <translation type="unfinished">DPBT z višjo provizijo kopirana v odložišče.</translation>
+        <source>Fee-bump PSLT copied to clipboard</source>
+        <translation type="unfinished">DPLT z višjo provizijo kopirana v odložišče.</translation>
     </message>
     <message>
         <source>Can't sign transaction.</source>
@@ -4013,8 +4013,8 @@ Za odpiranje denarnice kliknite Datoteka &gt; Odpri denarnico
         <translation type="unfinished">Napaka: identifikator zapisa v izvozni (dump) datoteki je napačen. Vsebuje "%s", pričakovano "%s".</translation>
     </message>
     <message>
-        <source>Error: Dumpfile version is not supported. This version of bitcoin-wallet only supports version 1 dumpfiles. Got dumpfile with version %s</source>
-        <translation type="unfinished">Napaka: verzija izvozne (dump) datoteke ni podprta. Ta verzija ukaza bitcoin-wallet podpira le izvozne datoteke verzije 1, ta datoteka pa ima verzijo %s.</translation>
+        <source>Error: Dumpfile version is not supported. This version of libtycoin-wallet only supports version 1 dumpfiles. Got dumpfile with version %s</source>
+        <translation type="unfinished">Napaka: verzija izvozne (dump) datoteke ni podprta. Ta verzija ukaza libtycoin-wallet podpira le izvozne datoteke verzije 1, ta datoteka pa ima verzijo %s.</translation>
     </message>
     <message>
         <source>Error: Unable to produce descriptors for this legacy wallet. Make sure to provide the wallet's passphrase if it is encrypted.</source>

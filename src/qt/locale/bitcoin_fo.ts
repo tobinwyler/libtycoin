@@ -59,12 +59,12 @@
     </message>
     <message>
         <source>These are your Libtycoin addresses for sending payments. Always check the amount and the receiving address before sending coins.</source>
-        <translation type="unfinished">Hetta eru goymdar Bitcoin adressur at senda til. Kanna altíð upphæddina og útgjaldsadressuna áðrenn hvørja flyting.</translation>
+        <translation type="unfinished">Hetta eru goymdar Libtycoin adressur at senda til. Kanna altíð upphæddina og útgjaldsadressuna áðrenn hvørja flyting.</translation>
     </message>
     <message>
         <source>These are your Libtycoin addresses for receiving payments. Use the 'Create new receiving address' button in the receive tab to create new addresses.
 Signing is only possible with addresses of the type 'legacy'.</source>
-        <translation type="unfinished">Hetta eru tínar Bitcoin adressur at móttakað við. Vel 'Framleið nýggja inngjaldsadressu', undir Móttak-skiljiblaðnum fyri at útroknað nýggjar adressur.
+        <translation type="unfinished">Hetta eru tínar Libtycoin adressur at móttakað við. Vel 'Framleið nýggja inngjaldsadressu', undir Móttak-skiljiblaðnum fyri at útroknað nýggjar adressur.
 Undirritan, av boðum, er einans møgulig fyri 'legacy' (eldri) adressusløg.</translation>
     </message>
     <message>
@@ -164,7 +164,7 @@ Undirritan, av boðum, er einans møgulig fyri 'legacy' (eldri) adressusløg.</t
         <translation type="unfinished">Vátta mappu bronglan</translation>
     </message>
     <message>
-        <source>Warning: If you encrypt your wallet and lose your passphrase, you will &lt;b&gt;LOSE ALL OF YOUR BITCOINS&lt;/b&gt;!</source>
+        <source>Warning: If you encrypt your wallet and lose your passphrase, you will &lt;b&gt;LOSE ALL OF YOUR LIBTYCOINS&lt;/b&gt;!</source>
         <translation type="unfinished">Gev gætur: Bronglar tú mappuna og gloymur loyniorðið &lt;b&gt;MISSUR TÚ ALLAR TÍNAR BITCOINS&lt;/b&gt;!</translation>
     </message>
     <message>
@@ -192,8 +192,8 @@ Undirritan, av boðum, er einans møgulig fyri 'legacy' (eldri) adressusløg.</t
         <translation type="unfinished">Ógilda</translation>
     </message>
     <message>
-        <source>Remember that encrypting your wallet cannot fully protect your bitcoins from being stolen by malware infecting your computer.</source>
-        <translation type="unfinished">Hav í huga at tað at brongla tína mappu ikki er ein fullfíggjað verja ímóti at tínar bitcoins kunnu stjalast av illbúnaði á tíni teldu.</translation>
+        <source>Remember that encrypting your wallet cannot fully protect your libtycoins from being stolen by malware infecting your computer.</source>
+        <translation type="unfinished">Hav í huga at tað at brongla tína mappu ikki er ein fullfíggjað verja ímóti at tínar libtycoins kunnu stjalast av illbúnaði á tíni teldu.</translation>
     </message>
     <message>
         <source>Wallet to be encrypted</source>
@@ -328,7 +328,7 @@ Undirritan, av boðum, er einans møgulig fyri 'legacy' (eldri) adressusløg.</t
     </message>
     <message>
         <source>Enter a Libtycoin address (e.g. %1)</source>
-        <translation type="unfinished">Inntøppa eina Bitcoin adressu (t.d. %1)</translation>
+        <translation type="unfinished">Inntøppa eina Libtycoin adressu (t.d. %1)</translation>
     </message>
     <message>
         <source>Ctrl+W</source>
@@ -510,7 +510,7 @@ Undirritan, av boðum, er einans møgulig fyri 'legacy' (eldri) adressusløg.</t
     </message>
     <message>
         <source>Send coins to a Libtycoin address</source>
-        <translation type="unfinished">Send myntir til eina Bitcoin adressu</translation>
+        <translation type="unfinished">Send myntir til eina Libtycoin adressu</translation>
     </message>
     <message>
         <source>Backup wallet to another location</source>
@@ -550,7 +550,7 @@ Undirritan, av boðum, er einans møgulig fyri 'legacy' (eldri) adressusløg.</t
     </message>
     <message>
         <source>Sign messages with your Libtycoin addresses to prove you own them</source>
-        <translation type="unfinished">Undirrita boðini við tíni Bitcoin-adressu fyri at prógva at tey eru tíni</translation>
+        <translation type="unfinished">Undirrita boðini við tíni Libtycoin-adressu fyri at prógva at tey eru tíni</translation>
     </message>
     <message>
         <source>&amp;Verify message…</source>
@@ -558,11 +558,11 @@ Undirritan, av boðum, er einans møgulig fyri 'legacy' (eldri) adressusløg.</t
     </message>
     <message>
         <source>Verify messages to ensure they were signed with specified Libtycoin addresses</source>
-        <translation type="unfinished">Sannroyn boð fyri at tryggja at tey vóru undirritaði av ávísaru Bitcoin adressu</translation>
+        <translation type="unfinished">Sannroyn boð fyri at tryggja at tey vóru undirritaði av ávísaru Libtycoin adressu</translation>
     </message>
     <message>
-        <source>&amp;Load PSBT from file…</source>
-        <translation type="unfinished">&amp;Innles PSBT frá fílu…</translation>
+        <source>&amp;Load PSLT from file…</source>
+        <translation type="unfinished">&amp;Innles PSLT frá fílu…</translation>
     </message>
     <message>
         <source>Open &amp;URI…</source>
@@ -677,15 +677,15 @@ Undirritan, av boðum, er einans møgulig fyri 'legacy' (eldri) adressusløg.</t
     </message>
     <message>
         <source>Load Partially Signed Libtycoin Transaction</source>
-        <translation type="unfinished">Innles Partvís Undirritaða Bitcoin Flyting</translation>
+        <translation type="unfinished">Innles Partvís Undirritaða Libtycoin Flyting</translation>
     </message>
     <message>
-        <source>Load PSBT from &amp;clipboard…</source>
-        <translation type="unfinished">Innles PSBT av setiborði…</translation>
+        <source>Load PSLT from &amp;clipboard…</source>
+        <translation type="unfinished">Innles PSLT av setiborði…</translation>
     </message>
     <message>
         <source>Load Partially Signed Libtycoin Transaction from clipboard</source>
-        <translation type="unfinished">Innles Partvís Undirritaða Bitcoin Flyting av setiborði</translation>
+        <translation type="unfinished">Innles Partvís Undirritaða Libtycoin Flyting av setiborði</translation>
     </message>
     <message>
         <source>Node window</source>
@@ -743,7 +743,7 @@ Undirritan, av boðum, er einans møgulig fyri 'legacy' (eldri) adressusløg.</t
     </message>
     <message>
         <source>Show the %1 help message to get a list with possible Libtycoin command-line options</source>
-        <translation type="unfinished">Vís %1 hjálpartekstin fyri ein lista við Bitcoin stýriboð-linju møgulleikum</translation>
+        <translation type="unfinished">Vís %1 hjálpartekstin fyri ein lista við Libtycoin stýriboð-linju møgulleikum</translation>
     </message>
     <message>
         <source>&amp;Mask values</source>
@@ -822,8 +822,8 @@ Undirritan, av boðum, er einans møgulig fyri 'legacy' (eldri) adressusløg.</t
         <source>%n active connection(s) to Libtycoin network.</source>
         <extracomment>A substring of the tooltip.</extracomment>
         <translation type="unfinished">
-            <numerusform>%n virkið samband til Bitcoin netið.</numerusform>
-            <numerusform>%n virkin sambond til Bitcoin netið.</numerusform>
+            <numerusform>%n virkið samband til Libtycoin netið.</numerusform>
+            <numerusform>%n virkin sambond til Libtycoin netið.</numerusform>
         </translation>
     </message>
     <message>
@@ -1373,7 +1373,7 @@ Trygdaravritið verður kallað &lt;wallet name&gt;-&lt;timestamp&gt;.legacy.bak
     </message>
     <message>
         <source>The entered address "%1" is not a valid Libtycoin address.</source>
-        <translation type="unfinished">Inntøppaða adressan "%1" er ikki ein gildig Bitcoin adressa.</translation>
+        <translation type="unfinished">Inntøppaða adressan "%1" er ikki ein gildig Libtycoin adressa.</translation>
     </message>
     <message>
         <source>Address "%1" already exists as a receiving address with label "%2" and so cannot be added as a sending address.</source>
@@ -1530,7 +1530,7 @@ Trygdaravritið verður kallað &lt;wallet name&gt;-&lt;timestamp&gt;.legacy.bak
     </message>
     <message>
         <source>%1 will download and store a copy of the Libtycoin block chain.</source>
-        <translation type="unfinished">%1 tekur niður og goymir eitt avrit av Bitcoin blokkketuni.</translation>
+        <translation type="unfinished">%1 tekur niður og goymir eitt avrit av Libtycoin blokkketuni.</translation>
     </message>
     <message>
         <source>The wallet will also be stored in this directory.</source>
@@ -1552,12 +1552,12 @@ Trygdaravritið verður kallað &lt;wallet name&gt;-&lt;timestamp&gt;.legacy.bak
         <translation type="unfinished">Formil</translation>
     </message>
     <message>
-        <source>Recent transactions may not yet be visible, and therefore your wallet's balance might be incorrect. This information will be correct once your wallet has finished synchronizing with the bitcoin network, as detailed below.</source>
-        <translation type="unfinished">Nýggjari flytingar eru enn ókendar, og tí kann vísta saldan, á mappuni, vera óeftirfarandi. Kunningin gerst tíðarhóskandi tá tín knútur er samstillaður við bitcoin netið; nágreina niðanfyri.</translation>
+        <source>Recent transactions may not yet be visible, and therefore your wallet's balance might be incorrect. This information will be correct once your wallet has finished synchronizing with the libtycoin network, as detailed below.</source>
+        <translation type="unfinished">Nýggjari flytingar eru enn ókendar, og tí kann vísta saldan, á mappuni, vera óeftirfarandi. Kunningin gerst tíðarhóskandi tá tín knútur er samstillaður við libtycoin netið; nágreina niðanfyri.</translation>
     </message>
     <message>
         <source>Attempting to spend libtycoins that are affected by not-yet-displayed transactions will not be accepted by the network.</source>
-        <translation type="unfinished">Netið góðtekur ikki nýtslu av bitcoins, ið hesin knúturin ikki enn hevur kunnleika til og harvið ikki vera vístar.</translation>
+        <translation type="unfinished">Netið góðtekur ikki nýtslu av libtycoins, ið hesin knúturin ikki enn hevur kunnleika til og harvið ikki vera vístar.</translation>
     </message>
     <message>
         <source>Number of blocks left</source>
@@ -1657,7 +1657,7 @@ Trygdaravritið verður kallað &lt;wallet name&gt;-&lt;timestamp&gt;.legacy.bak
     </message>
     <message>
         <source>Automatically open the Libtycoin client port on the router. This only works when your router supports PCP or NAT-PMP and it is enabled. The external port could be random.</source>
-        <translation type="unfinished">Sjálvvirkandi upplating av Bitcoin viðskiftara portrið á beinaranum. Hetta virkar bert um tín beinari hevur virktan PCP ella NAT-PMP hentleika. Ytra portrið kann vera tilvildarligt.</translation>
+        <translation type="unfinished">Sjálvvirkandi upplating av Libtycoin viðskiftara portrið á beinaranum. Hetta virkar bert um tín beinari hevur virktan PCP ella NAT-PMP hentleika. Ytra portrið kann vera tilvildarligt.</translation>
     </message>
     <message>
         <source>Map port using PCP or NA&amp;T-PMP</source>
@@ -1761,13 +1761,13 @@ Trygdaravritið verður kallað &lt;wallet name&gt;-&lt;timestamp&gt;.legacy.bak
         <translation type="unfinished">&amp;Nýt óváttaðan vekslipening</translation>
     </message>
     <message>
-        <source>Enable &amp;PSBT controls</source>
-        <extracomment>An options window setting to enable PSBT controls.</extracomment>
-        <translation type="unfinished">Vís &amp;PSBT møgulleikar</translation>
+        <source>Enable &amp;PSLT controls</source>
+        <extracomment>An options window setting to enable PSLT controls.</extracomment>
+        <translation type="unfinished">Vís &amp;PSLT møgulleikar</translation>
     </message>
     <message>
-        <source>Whether to show PSBT controls.</source>
-        <extracomment>Tooltip text for options window setting that enables PSBT controls.</extracomment>
+        <source>Whether to show PSLT controls.</source>
+        <extracomment>Tooltip text for options window setting that enables PSLT controls.</extracomment>
         <translation type="unfinished">Um møgulleikar, fyri at partvís undirritað flytingar, eru sjónligir ella ikki.</translation>
     </message>
     <message>
@@ -1788,7 +1788,7 @@ Trygdaravritið verður kallað &lt;wallet name&gt;-&lt;timestamp&gt;.legacy.bak
     </message>
     <message>
         <source>Connect to the Libtycoin network through a SOCKS5 proxy.</source>
-        <translation type="unfinished">Sambind við Bitcoin netið umvegis ein SOCKS5 proxy.</translation>
+        <translation type="unfinished">Sambind við Libtycoin netið umvegis ein SOCKS5 proxy.</translation>
     </message>
     <message>
         <source>&amp;Connect through SOCKS5 proxy (default proxy):</source>
@@ -1864,7 +1864,7 @@ Trygdaravritið verður kallað &lt;wallet name&gt;-&lt;timestamp&gt;.legacy.bak
     </message>
     <message>
         <source>Connect to the Libtycoin network through a separate SOCKS5 proxy for Tor onion services.</source>
-        <translation type="unfinished">Sambind við Bitcoin netið umvegis ein serstakan SOCKS5 proxy, til at røkka Tor-onion-tænastum.</translation>
+        <translation type="unfinished">Sambind við Libtycoin netið umvegis ein serstakan SOCKS5 proxy, til at røkka Tor-onion-tænastum.</translation>
     </message>
     <message>
         <source>Use separate SOCKS&amp;5 proxy to reach peers via Tor onion services:</source>
@@ -1961,7 +1961,7 @@ Trygdaravritið verður kallað &lt;wallet name&gt;-&lt;timestamp&gt;.legacy.bak
     </message>
     <message>
         <source>The displayed information may be out of date. Your wallet automatically synchronizes with the Libtycoin network after a connection is established, but this process has not completed yet.</source>
-        <translation type="unfinished">Vísta kunningin kann vera ótíðarhóskandi. Tín knútur samstillar við Bitcoin netið, sjálvvirkandi, eftir at samband er fingið við tað; men tann tilgongdin er ikki liðug enn.</translation>
+        <translation type="unfinished">Vísta kunningin kann vera ótíðarhóskandi. Tín knútur samstillar við Libtycoin netið, sjálvvirkandi, eftir at samband er fingið við tað; men tann tilgongdin er ikki liðug enn.</translation>
     </message>
     <message>
         <source>Available:</source>
@@ -2009,10 +2009,10 @@ Trygdaravritið verður kallað &lt;wallet name&gt;-&lt;timestamp&gt;.legacy.bak
     </message>
 </context>
 <context>
-    <name>PSBTOperationsDialog</name>
+    <name>PSLTOperationsDialog</name>
     <message>
-        <source>PSBT Operations</source>
-        <translation type="unfinished">PSBT viðgerðir</translation>
+        <source>PSLT Operations</source>
+        <translation type="unfinished">PSLT viðgerðir</translation>
     </message>
     <message>
         <source>Sign Tx</source>
@@ -2074,8 +2074,8 @@ Trygdaravritið verður kallað &lt;wallet name&gt;-&lt;timestamp&gt;.legacy.bak
         <translation type="unfinished">Flytingarútvarping miseydnaðist: %1</translation>
     </message>
     <message>
-        <source>PSBT copied to clipboard.</source>
-        <translation type="unfinished">PSBT avritað á setiborð.</translation>
+        <source>PSLT copied to clipboard.</source>
+        <translation type="unfinished">PSLT avritað á setiborð.</translation>
     </message>
     <message>
         <source>Save Transaction Data</source>
@@ -2083,12 +2083,12 @@ Trygdaravritið verður kallað &lt;wallet name&gt;-&lt;timestamp&gt;.legacy.bak
     </message>
     <message>
         <source>Partially Signed Transaction (Binary)</source>
-        <extracomment>Expanded name of the binary PSBT file format. See: BIP 174.</extracomment>
+        <extracomment>Expanded name of the binary PSLT file format. See: BIP 174.</extracomment>
         <translation type="unfinished">Partvís Undirritað Flyting (Tvítalskotað)</translation>
     </message>
     <message>
-        <source>PSBT saved to disk.</source>
-        <translation type="unfinished">PSBT goymt á diski.</translation>
+        <source>PSLT saved to disk.</source>
+        <translation type="unfinished">PSLT goymt á diski.</translation>
     </message>
     <message>
         <source>Sends %1 to %2</source>
@@ -2158,7 +2158,7 @@ Trygdaravritið verður kallað &lt;wallet name&gt;-&lt;timestamp&gt;.legacy.bak
     </message>
     <message>
         <source>Cannot start libtycoin: click-to-pay handler</source>
-        <translation type="unfinished">Bar ikki til at byrja bitcoin: click-to-pay handfaran</translation>
+        <translation type="unfinished">Bar ikki til at byrja libtycoin: click-to-pay handfaran</translation>
     </message>
     <message>
         <source>URI handling</source>
@@ -2166,7 +2166,7 @@ Trygdaravritið verður kallað &lt;wallet name&gt;-&lt;timestamp&gt;.legacy.bak
     </message>
     <message>
         <source>'libtycoin://' is not a valid URI. Use 'libtycoin:' instead.</source>
-        <translation type="unfinished">"bitcoin://" er ikki eitt gildigt URI. Brúka ístaðin 'libtycoin:'.</translation>
+        <translation type="unfinished">"libtycoin://" er ikki eitt gildigt URI. Brúka ístaðin 'libtycoin:'.</translation>
     </message>
     <message>
         <source>Cannot process payment request because BIP70 is not supported.
@@ -2178,7 +2178,7 @@ Fært tú hesi feilboð, skalt tú biðja seljaran, ella tann vinnurekandi, útf
     </message>
     <message>
         <source>URI cannot be parsed! This can be caused by an invalid Libtycoin address or malformed URI parameters.</source>
-        <translation type="unfinished">Bar ikki til at tulkað URI! Tað kann standast av ógildigari Bitcoin adressu ella avskeplaðum URI ávirkjum.</translation>
+        <translation type="unfinished">Bar ikki til at tulkað URI! Tað kann standast av ógildigari Libtycoin adressu ella avskeplaðum URI ávirkjum.</translation>
     </message>
     <message>
         <source>Payment request file handling</source>
@@ -2326,7 +2326,7 @@ Fært tú hesi feilboð, skalt tú biðja seljaran, ella tann vinnurekandi, útf
     </message>
     <message>
         <source>Network addresses that your Libtycoin node is currently using to communicate with other nodes.</source>
-        <translation type="unfinished">Tín Bitcoin knútur brúkar fylgjandi net-atsetur at samskifta við aðrar knútar.</translation>
+        <translation type="unfinished">Tín Libtycoin knútur brúkar fylgjandi net-atsetur at samskifta við aðrar knútar.</translation>
     </message>
     <message>
         <source>Block chain</source>
@@ -2778,7 +2778,7 @@ Fyri meira upplýsingar um nýtslu av hesi stýristøð, skriva og send %6.
     </message>
     <message>
         <source>An optional message to attach to the payment request, which will be displayed when the request is opened. Note: The message will not be sent with the payment over the Libtycoin network.</source>
-        <translation type="unfinished">Eini valfríð boð at festa í gjaldsumbønina, ið kunnu verða víst, tá umbønin verður latin upp. Hav í huga: Boðini verða ikki send, við gjaldinum, umvegis Bitcoin netið.</translation>
+        <translation type="unfinished">Eini valfríð boð at festa í gjaldsumbønina, ið kunnu verða víst, tá umbønin verður latin upp. Hav í huga: Boðini verða ikki send, við gjaldinum, umvegis Libtycoin netið.</translation>
     </message>
     <message>
         <source>An optional label to associate with the new receiving address.</source>
@@ -3079,7 +3079,7 @@ Gev gætur: Av tí at avgjaldið verður roknað fyri hvørt být, fer ein avgja
     </message>
     <message>
         <source>When there is less transaction volume than space in the blocks, miners as well as relaying nodes may enforce a minimum fee. Paying only this minimum fee is just fine, but be aware that this can result in a never confirming transaction once there is more demand for libtycoin transactions than the network can process.</source>
-        <translation type="unfinished">Tá nøgdin av flytingum er minni enn pláss er fyri teimum, í blokkunum, kunnu blokk-útvinnarar og framsendandi knútar hava lágmark fyri flytingaravgjald. Tað er í lagið at gjalda hesa minstu upphædd sum flytingaravgjald, men hav í huga at tað kann elva til at flytingin ongantíð verður váttað, tá eftirspurningurin, eftir bitcoin flytingum, er stórri enn netið kann útinna.</translation>
+        <translation type="unfinished">Tá nøgdin av flytingum er minni enn pláss er fyri teimum, í blokkunum, kunnu blokk-útvinnarar og framsendandi knútar hava lágmark fyri flytingaravgjald. Tað er í lagið at gjalda hesa minstu upphædd sum flytingaravgjald, men hav í huga at tað kann elva til at flytingin ongantíð verður váttað, tá eftirspurningurin, eftir libtycoin flytingum, er stórri enn netið kann útinna.</translation>
     </message>
     <message>
         <source>A too low fee might result in a never confirming transaction (read the tooltip)</source>
@@ -3160,8 +3160,8 @@ Gev gætur: Av tí at avgjaldið verður roknað fyri hvørt být, fer ein avgja
         <translation type="unfinished">Ger &amp;óundirritaða flyting</translation>
     </message>
     <message>
-        <source>Creates a Partially Signed Libtycoin Transaction (PSBT) for use with e.g. an offline %1 wallet, or a PSBT-compatible hardware wallet.</source>
-        <translation type="unfinished">Ger eina Partvís Undirritaða Bitcoin Flyting (PSBT) at nýta við t.d. einum avlinju-%1 mappu, ella eini tólbúnaðarmappu við PSBT hentleika.</translation>
+        <source>Creates a Partially Signed Libtycoin Transaction (PSLT) for use with e.g. an offline %1 wallet, or a PSLT-compatible hardware wallet.</source>
+        <translation type="unfinished">Ger eina Partvís Undirritaða Libtycoin Flyting (PSLT) at nýta við t.d. einum avlinju-%1 mappu, ella eini tólbúnaðarmappu við PSLT hentleika.</translation>
     </message>
     <message>
         <source>%1 to '%2'</source>
@@ -3195,13 +3195,13 @@ Gev gætur: Av tí at avgjaldið verður roknað fyri hvørt být, fer ein avgja
     </message>
     <message>
         <source>Partially Signed Transaction (Binary)</source>
-        <extracomment>Expanded name of the binary PSBT file format. See: BIP 174.</extracomment>
+        <extracomment>Expanded name of the binary PSLT file format. See: BIP 174.</extracomment>
         <translation type="unfinished">Partvís Undirritað Flyting (Tvítalskotað)</translation>
     </message>
     <message>
-        <source>PSBT saved</source>
-        <extracomment>Popup message when a PSBT has been saved to a file</extracomment>
-        <translation type="unfinished">PSBT goymd</translation>
+        <source>PSLT saved</source>
+        <extracomment>Popup message when a PSLT has been saved to a file</extracomment>
+        <translation type="unfinished">PSLT goymd</translation>
     </message>
     <message>
         <source>External balance:</source>
@@ -3216,9 +3216,9 @@ Gev gætur: Av tí at avgjaldið verður roknað fyri hvørt být, fer ein avgja
         <translation type="unfinished">Tú hevur møgulleika at hækka avgjaldið seinni (signalerar Replace-By-Fee, BIP-125).</translation>
     </message>
     <message>
-        <source>Please, review your transaction proposal. This will produce a Partially Signed Libtycoin Transaction (PSBT) which you can save or copy and then sign with e.g. an offline %1 wallet, or a PSBT-compatible hardware wallet.</source>
-        <extracomment>Text to inform a user attempting to create a transaction of their current options. At this stage, a user can only create a PSBT. This string is displayed when private keys are disabled and an external signer is not available.</extracomment>
-        <translation type="unfinished">Vinaliga met um flytingaruppskotið. Hetta ger eina partvís undirritaða bitcoin flyting (PSBT), ið tú kanst goyma ella avrita og síðani undirrita við t.d. eini avlinju %1 mappu, ella eini tólbúnaðarmappu við PSBT hentleika.</translation>
+        <source>Please, review your transaction proposal. This will produce a Partially Signed Libtycoin Transaction (PSLT) which you can save or copy and then sign with e.g. an offline %1 wallet, or a PSLT-compatible hardware wallet.</source>
+        <extracomment>Text to inform a user attempting to create a transaction of their current options. At this stage, a user can only create a PSLT. This string is displayed when private keys are disabled and an external signer is not available.</extracomment>
+        <translation type="unfinished">Vinaliga met um flytingaruppskotið. Hetta ger eina partvís undirritaða libtycoin flyting (PSLT), ið tú kanst goyma ella avrita og síðani undirrita við t.d. eini avlinju %1 mappu, ella eini tólbúnaðarmappu við PSLT hentleika.</translation>
     </message>
     <message>
         <source>%1 from wallet '%2'</source>
@@ -3230,9 +3230,9 @@ Gev gætur: Av tí at avgjaldið verður roknað fyri hvørt být, fer ein avgja
         <translation type="unfinished">Ynskir tú at fremja hesa flyting?</translation>
     </message>
     <message>
-        <source>Please, review your transaction. You can create and send this transaction or create a Partially Signed Libtycoin Transaction (PSBT), which you can save or copy and then sign with, e.g., an offline %1 wallet, or a PSBT-compatible hardware wallet.</source>
-        <extracomment>Text to inform a user attempting to create a transaction of their current options. At this stage, a user can send their transaction or create a PSBT. This string is displayed when both private keys and PSBT controls are enabled.</extracomment>
-        <translation type="unfinished">Vinaliga met um flytingina. Tú kanst gera og senda flytingina, ella gera eina partvís undirritaða bitcoin flyting (PSBT), ið tú kanst goyma ella avrita og síðani undirrita við t.d. eini avlinju %1 mappu, ella eini tólbúnaðarmappu við PSBT hentleika.</translation>
+        <source>Please, review your transaction. You can create and send this transaction or create a Partially Signed Libtycoin Transaction (PSLT), which you can save or copy and then sign with, e.g., an offline %1 wallet, or a PSLT-compatible hardware wallet.</source>
+        <extracomment>Text to inform a user attempting to create a transaction of their current options. At this stage, a user can send their transaction or create a PSLT. This string is displayed when both private keys and PSLT controls are enabled.</extracomment>
+        <translation type="unfinished">Vinaliga met um flytingina. Tú kanst gera og senda flytingina, ella gera eina partvís undirritaða libtycoin flyting (PSLT), ið tú kanst goyma ella avrita og síðani undirrita við t.d. eini avlinju %1 mappu, ella eini tólbúnaðarmappu við PSLT hentleika.</translation>
     </message>
     <message>
         <source>Please, review your transaction.</source>
@@ -3245,8 +3245,8 @@ Gev gætur: Av tí at avgjaldið verður roknað fyri hvørt být, fer ein avgja
     </message>
     <message>
         <source>%1 kvB</source>
-        <comment>PSBT transaction creation</comment>
-        <extracomment>When reviewing a newly created PSBT (via Send flow), the transaction fee is shown, with "virtual size" of the transaction displayed for context</extracomment>
+        <comment>PSLT transaction creation</comment>
+        <extracomment>When reviewing a newly created PSLT (via Send flow), the transaction fee is shown, with "virtual size" of the transaction displayed for context</extracomment>
         <translation type="unfinished">%1 ktB</translation>
     </message>
     <message>
@@ -3259,21 +3259,21 @@ Gev gætur: Av tí at avgjaldið verður roknað fyri hvørt být, fer ein avgja
     </message>
     <message>
         <source>Unsigned Transaction</source>
-        <comment>PSBT copied</comment>
-        <extracomment>Caption of "PSBT has been copied" messagebox</extracomment>
+        <comment>PSLT copied</comment>
+        <extracomment>Caption of "PSLT has been copied" messagebox</extracomment>
         <translation type="unfinished">Óundirritað Flyting</translation>
     </message>
     <message>
-        <source>The PSBT has been copied to the clipboard. You can also save it.</source>
-        <translation type="unfinished">PSBT dátur eru avritaðar á setiborðið. Tú hevur eisini møgulleika at goyma tær.</translation>
+        <source>The PSLT has been copied to the clipboard. You can also save it.</source>
+        <translation type="unfinished">PSLT dátur eru avritaðar á setiborðið. Tú hevur eisini møgulleika at goyma tær.</translation>
     </message>
     <message>
-        <source>PSBT saved to disk</source>
-        <translation type="unfinished">PSBT goymd á diski</translation>
+        <source>PSLT saved to disk</source>
+        <translation type="unfinished">PSLT goymd á diski</translation>
     </message>
     <message>
         <source>Confirm send coins</source>
-        <translation type="unfinished">Vátta bitcoin flyting</translation>
+        <translation type="unfinished">Vátta libtycoin flyting</translation>
     </message>
     <message>
         <source>The recipient address is not valid. Please recheck.</source>
@@ -3312,7 +3312,7 @@ Gev gætur: Av tí at avgjaldið verður roknað fyri hvørt být, fer ein avgja
     </message>
     <message>
         <source>Warning: Invalid Libtycoin address</source>
-        <translation type="unfinished">Ávaring: Ógildig Bitcoin adressa</translation>
+        <translation type="unfinished">Ávaring: Ógildig Libtycoin adressa</translation>
     </message>
     <message>
         <source>Warning: Unknown change address</source>
@@ -3351,7 +3351,7 @@ Gev gætur: Av tí at avgjaldið verður roknað fyri hvørt být, fer ein avgja
     </message>
     <message>
         <source>The Libtycoin address to send the payment to</source>
-        <translation type="unfinished">Bitcoin adressan at rinda til</translation>
+        <translation type="unfinished">Libtycoin adressan at rinda til</translation>
     </message>
     <message>
         <source>Alt+A</source>
@@ -3375,7 +3375,7 @@ Gev gætur: Av tí at avgjaldið verður roknað fyri hvørt být, fer ein avgja
     </message>
     <message>
         <source>The fee will be deducted from the amount being sent. The recipient will receive less libtycoins than you enter in the amount field. If multiple recipients are selected, the fee is split equally.</source>
-        <translation type="unfinished">Avgjaldið verður drigi frá sendu upphæddini. Móttakarin móttekur færri bitcoins enn tú ásetur í upphædd teigin. Um fleiri móttakaraadressur eru ásettar verður avgjaldið javnt býtt.</translation>
+        <translation type="unfinished">Avgjaldið verður drigi frá sendu upphæddini. Móttakarin móttekur færri libtycoins enn tú ásetur í upphædd teigin. Um fleiri móttakaraadressur eru ásettar verður avgjaldið javnt býtt.</translation>
     </message>
     <message>
         <source>S&amp;ubtract fee from amount</source>
@@ -3395,7 +3395,7 @@ Gev gætur: Av tí at avgjaldið verður roknað fyri hvørt být, fer ein avgja
     </message>
     <message>
         <source>A message that was attached to the libtycoin: URI which will be stored with the transaction for your reference. Note: This message will not be sent over the Libtycoin network.</source>
-        <translation type="unfinished">Eini boð, ið vóru partur at libtycoin: URI'inum, ið verða goymd saman við flytingini, og sum tú kann brúka sum tilvísing. Hav í huga: Boðini verða ikki send, við gjaldinum, umvegis Bitcoin netið.</translation>
+        <translation type="unfinished">Eini boð, ið vóru partur at libtycoin: URI'inum, ið verða goymd saman við flytingini, og sum tú kann brúka sum tilvísing. Hav í huga: Boðini verða ikki send, við gjaldinum, umvegis Libtycoin netið.</translation>
     </message>
 </context>
 <context>
@@ -3417,11 +3417,11 @@ Gev gætur: Av tí at avgjaldið verður roknað fyri hvørt být, fer ein avgja
     </message>
     <message>
         <source>You can sign messages/agreements with your legacy (P2PKH) addresses to prove you can receive libtycoins sent to them. Be careful not to sign anything vague or random, as phishing attacks may try to trick you into signing your identity over to them. Only sign fully-detailed statements you agree to.</source>
-        <translation type="unfinished">Tú kann undirrita boð/sáttmálar við tínum legacy/eldru (P2PKH) adressum, fyri at prógva at tú kann móttaka bitcoins, sendar til tær. Ver ansin so tú ikki skrivar undir nakað ógreitt ella tilvildarligt, tí fysking-álop kunnu royna at snýta teg til at latað tín samleika til tey. Undirrita bert nágreiniligar útsagnir sum tú tekur undir við.</translation>
+        <translation type="unfinished">Tú kann undirrita boð/sáttmálar við tínum legacy/eldru (P2PKH) adressum, fyri at prógva at tú kann móttaka libtycoins, sendar til tær. Ver ansin so tú ikki skrivar undir nakað ógreitt ella tilvildarligt, tí fysking-álop kunnu royna at snýta teg til at latað tín samleika til tey. Undirrita bert nágreiniligar útsagnir sum tú tekur undir við.</translation>
     </message>
     <message>
         <source>The Libtycoin address to sign the message with</source>
-        <translation type="unfinished">Bitcoin adressan at undirskriva boðini við</translation>
+        <translation type="unfinished">Libtycoin adressan at undirskriva boðini við</translation>
     </message>
     <message>
         <source>Choose previously used address</source>
@@ -3453,7 +3453,7 @@ Gev gætur: Av tí at avgjaldið verður roknað fyri hvørt být, fer ein avgja
     </message>
     <message>
         <source>Sign the message to prove you own this Libtycoin address</source>
-        <translation type="unfinished">Undirskriva boðini fyri at prógva at Bitcoin-adressan er tín</translation>
+        <translation type="unfinished">Undirskriva boðini fyri at prógva at Libtycoin-adressan er tín</translation>
     </message>
     <message>
         <source>Sign &amp;Message</source>
@@ -3477,7 +3477,7 @@ Gev gætur: Av tí at avgjaldið verður roknað fyri hvørt být, fer ein avgja
     </message>
     <message>
         <source>The Libtycoin address the message was signed with</source>
-        <translation type="unfinished">Bitcoin-adressan ið undirskrivaði boðini</translation>
+        <translation type="unfinished">Libtycoin-adressan ið undirskrivaði boðini</translation>
     </message>
     <message>
         <source>The signed message to verify</source>
@@ -3489,7 +3489,7 @@ Gev gætur: Av tí at avgjaldið verður roknað fyri hvørt být, fer ein avgja
     </message>
     <message>
         <source>Verify the message to ensure it was signed with the specified Libtycoin address</source>
-        <translation type="unfinished">Vátta at boðini vóru undirritað av ásettu Bitcoin adressuni</translation>
+        <translation type="unfinished">Vátta at boðini vóru undirritað av ásettu Libtycoin adressuni</translation>
     </message>
     <message>
         <source>Verify &amp;Message</source>
@@ -4001,8 +4001,8 @@ Vel Fíla -&gt; Innles Mappu fyri at innlesa eina mappu.
         <translation type="unfinished">Villa</translation>
     </message>
     <message>
-        <source>Unable to decode PSBT from clipboard (invalid base64)</source>
-        <translation type="unfinished">Bar ikki til at avkota PSBT av setiborði (ikki gildigt base64)</translation>
+        <source>Unable to decode PSLT from clipboard (invalid base64)</source>
+        <translation type="unfinished">Bar ikki til at avkota PSLT av setiborði (ikki gildigt base64)</translation>
     </message>
     <message>
         <source>Load Transaction Data</source>
@@ -4013,12 +4013,12 @@ Vel Fíla -&gt; Innles Mappu fyri at innlesa eina mappu.
         <translation type="unfinished">Partvís Undirritað Flyting (*.psbt)</translation>
     </message>
     <message>
-        <source>PSBT file must be smaller than 100 MiB</source>
-        <translation type="unfinished">PSBT fíla skal fylla minni enn 100 MiB</translation>
+        <source>PSLT file must be smaller than 100 MiB</source>
+        <translation type="unfinished">PSLT fíla skal fylla minni enn 100 MiB</translation>
     </message>
     <message>
-        <source>Unable to decode PSBT</source>
-        <translation type="unfinished">Bar ikki til at avkota PSBT</translation>
+        <source>Unable to decode PSLT</source>
+        <translation type="unfinished">Bar ikki til at avkota PSLT</translation>
     </message>
 </context>
 <context>
@@ -4065,12 +4065,12 @@ Vel Fíla -&gt; Innles Mappu fyri at innlesa eina mappu.
         <translation type="unfinished">Fær ikki samansett flyting.</translation>
     </message>
     <message>
-        <source>PSBT copied</source>
-        <translation type="unfinished">PSBT avritað</translation>
+        <source>PSLT copied</source>
+        <translation type="unfinished">PSLT avritað</translation>
     </message>
     <message>
-        <source>Fee-bump PSBT copied to clipboard</source>
-        <translation type="unfinished">Avgjaldshækkanar PSBT avritað á setiborð</translation>
+        <source>Fee-bump PSLT copied to clipboard</source>
+        <translation type="unfinished">Avgjaldshækkanar PSLT avritað á setiborð</translation>
     </message>
     <message>
         <source>Can't sign transaction.</source>
@@ -4172,8 +4172,8 @@ Vel Fíla -&gt; Innles Mappu fyri at innlesa eina mappu.
         <translation type="unfinished">Villa: Dátuheitis-dáta, tilhoyrandi dusmfílu, er ikki rætt. Fekk "%s", væntaði "%s".</translation>
     </message>
     <message>
-        <source>Error: Dumpfile version is not supported. This version of bitcoin-wallet only supports version 1 dumpfiles. Got dumpfile with version %s</source>
-        <translation type="unfinished">Villa: Hendan útgávan av bitcoin-mappuni kann bert innlesa útgávu 1 dumsufílur. Læs útgávu %s dumsufílu</translation>
+        <source>Error: Dumpfile version is not supported. This version of libtycoin-wallet only supports version 1 dumpfiles. Got dumpfile with version %s</source>
+        <translation type="unfinished">Villa: Hendan útgávan av libtycoin-mappuni kann bert innlesa útgávu 1 dumsufílur. Læs útgávu %s dumsufílu</translation>
     </message>
     <message>
         <source>Error: Unable to produce descriptors for this legacy wallet. Make sure to provide the wallet's passphrase if it is encrypted.</source>

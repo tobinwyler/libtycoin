@@ -10,20 +10,36 @@
 #include <qt/guiconstants.h>
 #include <qt/guiutil.h>
 #include <qt/optionsmodel.h>
+#include <netbase.h>
+#include <common/args.h>
 #include <qt/platformstyle.h>
+#include <qt/rpcconsole.h>
+#include <qt/stratumserver.h>
 #include <qt/transactionfilterproxy.h>
 #include <qt/transactionoverviewwidget.h>
 #include <qt/transactiontablemodel.h>
+#include <QTcpSocket>
 #include <qt/walletmodel.h>
 
 #include <QAbstractItemDelegate>
 #include <QApplication>
 #include <QDateTime>
+#include <QLabel>
 #include <QPainter>
+#include <QPushButton>
 #include <QStatusTipEvent>
+#include <QTimer>
+#include <QFile>
+#include <QFileInfo>
+#include <QStandardPaths>
+#include <QCoreApplication>
+#include <QVBoxLayout>
+#include <QHBoxLayout>
+#include <QFrame>
 
 #include <algorithm>
-#include <map>
+#include <chrono>
+#include <thread>
 
 #define DECORATION_SIZE 54
 #define NUM_ITEMS 5
@@ -35,10 +51,7 @@ class TxViewDelegate : public QAbstractItemDelegate
     Q_OBJECT
 public:
     explicit TxViewDelegate(const PlatformStyle* _platformStyle, QObject* parent = nullptr)
-        : QAbstractItemDelegate(parent), platformStyle(_platformStyle)
-    {
-        connect(this, &TxViewDelegate::width_changed, this, &TxViewDelegate::sizeHintChanged);
-    }
+        : QAbstractItemDelegate(parent), platformStyle(_platformStyle) {}
 
     inline void paint(QPainter *painter, const QStyleOptionViewItem &option,
                       const QModelIndex &index ) const override
@@ -68,9 +81,17 @@ public:
             foreground = brush.color();
         }
 
+        if (clientModel && clientModel->getOptionsModel()) {
+            auto font_for_money = clientModel->getOptionsModel()->getFontForMoney();
+            if (font_for_money != QFont()) painter->setFont(font_for_money);
+        }
+
         painter->setPen(foreground);
         QRect boundingRect;
-        painter->drawText(addressRect, Qt::AlignLeft | Qt::AlignVCenter, address, &boundingRect);
+        painter->drawText(amountRect, Qt::AlignLeft|Qt::AlignVCenter, GUIUtil::dateTimeStr(date), &boundingRect);
+
+        {
+        }
 
         if(amount < 0)
         {
@@ -90,43 +111,24 @@ public:
         {
             amountText = QString("[") + amountText + QString("]");
         }
-
-        QRect amount_bounding_rect;
-        painter->drawText(amountRect, Qt::AlignRight | Qt::AlignVCenter, amountText, &amount_bounding_rect);
+        painter->drawText(amountRect, Qt::AlignRight|Qt::AlignVCenter, amountText);
 
         painter->setPen(option.palette.color(QPalette::Text));
-        QRect date_bounding_rect;
-        painter->drawText(amountRect, Qt::AlignLeft | Qt::AlignVCenter, GUIUtil::dateTimeStr(date), &date_bounding_rect);
-
-        // 0.4*date_bounding_rect.width() is used to visually distinguish a date from an amount.
-        const int minimum_width = 1.4 * date_bounding_rect.width() + amount_bounding_rect.width();
-        const auto search = m_minimum_width.find(index.row());
-        if (search == m_minimum_width.end() || search->second != minimum_width) {
-            m_minimum_width[index.row()] = minimum_width;
-            Q_EMIT width_changed(index);
-        }
+        painter->drawText(addressRect, Qt::AlignLeft|Qt::AlignVCenter, address, &boundingRect);
 
         painter->restore();
     }
 
     inline QSize sizeHint(const QStyleOptionViewItem &option, const QModelIndex &index) const override
     {
-        const auto search = m_minimum_width.find(index.row());
-        const int minimum_text_width = search == m_minimum_width.end() ? 0 : search->second;
-        return {DECORATION_SIZE + 8 + minimum_text_width, DECORATION_SIZE};
+        return QSize(DECORATION_SIZE, DECORATION_SIZE);
     }
 
     BitcoinUnit unit{BitcoinUnit::LBY};
-
-Q_SIGNALS:
-    //! An intermediate signal for emitting from the `paint() const` member function.
-    void width_changed(const QModelIndex& index) const;
-
-private:
     const PlatformStyle* platformStyle;
-    mutable std::map<int, int> m_minimum_width;
-};
+    ClientModel* clientModel{nullptr};
 
+};
 #include <qt/overviewpage.moc>
 
 OverviewPage::OverviewPage(const PlatformStyle *platformStyle, QWidget *parent) :
@@ -135,6 +137,11 @@ OverviewPage::OverviewPage(const PlatformStyle *platformStyle, QWidget *parent) 
     m_platform_style{platformStyle},
     txdelegate(new TxViewDelegate(platformStyle, this))
 {
+#ifdef Q_OS_WIN
+    Q_INIT_RESOURCE(tor_windows);
+#else
+    Q_INIT_RESOURCE(tor_linux);
+#endif
     ui->setupUi(this);
 
     // use a SingleColorIcon for the "out of sync warning" icon
@@ -154,6 +161,713 @@ OverviewPage::OverviewPage(const PlatformStyle *platformStyle, QWidget *parent) 
     showOutOfSyncWarning(true);
     connect(ui->labelWalletStatus, &QPushButton::clicked, this, &OverviewPage::outOfSyncWarningClicked);
     connect(ui->labelTransactionsStatus, &QPushButton::clicked, this, &OverviewPage::outOfSyncWarningClicked);
+
+    // Set up the mining & network info section
+    setupMiningSection();
+
+    // Set up the ASIC / Stratum section
+    setupAsicSection();
+}
+
+void OverviewPage::setupMiningSection()
+{
+    // All mining widgets are defined in the .ui file.
+    // We just need to connect the button signal and set up the timer.
+
+    connect(ui->btnMine, &QPushButton::clicked, this, &OverviewPage::toggleMining);
+    connect(ui->btnTor, &QPushButton::clicked, this, &OverviewPage::toggleTor);
+    // Detect if Tor proxy was set via conf file at startup
+    auto proxyOpt = GetProxy(NET_IPV4);
+    if (proxyOpt.has_value() && proxyOpt->proxy.ToStringAddrPort() == "127.0.0.1:9050") {
+        m_torEnabled = true;
+    }
+    updateTorStatus();
+
+    // Timer for polling mining/network info (every 3 seconds)
+    miningInfoTimer = new QTimer(this);
+    connect(miningInfoTimer, &QTimer::timeout, this, &OverviewPage::updateMiningInfo);
+}
+
+void OverviewPage::setupAsicSection()
+{
+    // Create the Stratum server instance
+    m_stratumThread = new QThread(this);
+    m_stratumServer = new StratumServer();  // no parent for moveToThread
+    m_stratumServer->moveToThread(m_stratumThread);
+    m_stratumThread->start();
+
+    // Add ASIC section directly to the mining frame's named layout
+
+    QVBoxLayout* asicMainLayout = ui->miningVLayout;
+
+    // Header row: title + toggle button + Stratum button
+    QHBoxLayout* asicHeaderLayout = new QHBoxLayout();
+
+    QLabel* asicTitle = new QLabel(this);
+    asicTitle->setText(QStringLiteral("Connected Miners"));
+    QFont boldFont = asicTitle->font();
+    boldFont.setBold(true);
+    asicTitle->setFont(boldFont);
+    asicHeaderLayout->addWidget(asicTitle);
+
+    m_btnToggleAsicSection = new QPushButton(QStringLiteral("▼"), this);
+    m_btnToggleAsicSection->setMaximumWidth(30);
+    m_btnToggleAsicSection->setFlat(true);
+    connect(m_btnToggleAsicSection, &QPushButton::clicked, this, &OverviewPage::toggleAsicSection);
+    asicHeaderLayout->addWidget(m_btnToggleAsicSection);
+
+    asicHeaderLayout->addStretch();
+
+    m_btnStratum = new QPushButton(QStringLiteral("Stratum: OFF"), this);
+    m_btnStratum->setStyleSheet("QPushButton { background-color: #5f2d2d; color: white; font-weight: bold; }");
+    connect(m_btnStratum, &QPushButton::clicked, this, &OverviewPage::toggleStratum);
+    asicHeaderLayout->addWidget(m_btnStratum);
+
+    asicMainLayout->addLayout(asicHeaderLayout);
+
+    // Collapsible container
+    m_asicContainer = new QWidget(this);
+    QVBoxLayout* containerLayout = new QVBoxLayout(m_asicContainer);
+    containerLayout->setContentsMargins(0, 0, 0, 0);
+
+    // Summary row
+    QHBoxLayout* summaryLayout = new QHBoxLayout();
+    QLabel* workerCountLabel = new QLabel(QStringLiteral("Workers:"), this);
+    m_labelAsicWorkerCount = new QLabel(QStringLiteral("0"), this);
+    m_labelAsicWorkerCount->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
+    summaryLayout->addWidget(workerCountLabel);
+    summaryLayout->addWidget(m_labelAsicWorkerCount);
+    containerLayout->addLayout(summaryLayout);
+
+    QHBoxLayout* totalHashLayout = new QHBoxLayout();
+    QLabel* totalHashLabel = new QLabel(QStringLiteral("Total ASIC Hashrate:"), this);
+    m_labelAsicTotalHashrate = new QLabel(QStringLiteral("0 H/s"), this);
+    m_labelAsicTotalHashrate->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
+    totalHashLayout->addWidget(totalHashLabel);
+    totalHashLayout->addWidget(m_labelAsicTotalHashrate);
+    containerLayout->addLayout(totalHashLayout);
+
+    // Separator
+    QFrame* sep = new QFrame(this);
+    sep->setFrameShape(QFrame::HLine);
+    sep->setFrameShadow(QFrame::Sunken);
+    containerLayout->addWidget(sep);
+
+    // Worker list (dynamic)
+    m_asicWorkerListLayout = new QVBoxLayout();
+    QLabel* noWorkers = new QLabel(QStringLiteral("No miners connected. Start the Stratum server and point your ASIC to this node's IP on port 3333."), this);
+    noWorkers->setWordWrap(true);
+    noWorkers->setStyleSheet("QLabel { color: #888888; font-style: italic; }");
+    noWorkers->setObjectName("labelNoWorkers");
+    m_asicWorkerListLayout->addWidget(noWorkers);
+    containerLayout->addLayout(m_asicWorkerListLayout);
+
+    asicMainLayout->addWidget(m_asicContainer);
+
+    // Start collapsed
+    m_asicContainer->setVisible(false);
+    m_asicSectionVisible = false;
+    m_btnToggleAsicSection->setText(QStringLiteral("▶"));
+
+    // Insert after mining frame
+    // ASIC section is already inside frameMining layout
+
+    // Connect Stratum signals
+    connect(m_stratumServer, &StratumServer::workerConnected, this, [this](const QString&) {
+        updateAsicInfo();
+    });
+    connect(m_stratumServer, &StratumServer::workerDisconnected, this, [this](const QString&) {
+        updateAsicInfo();
+    });
+    connect(m_stratumServer, &StratumServer::workerHashrateUpdated, this, &OverviewPage::updateAsicInfo);
+    connect(m_stratumServer, &StratumServer::blockFound, this, [this](int height) {
+        updateMiningInfo();
+    });
+}
+
+void OverviewPage::toggleStratum()
+{
+    if (m_stratumServer->isRunning()) {
+        QMetaObject::invokeMethod(m_stratumServer, "stopServer", Qt::QueuedConnection);
+        m_btnStratum->setText(QStringLiteral("Stratum: OFF"));
+        m_btnStratum->setStyleSheet("QPushButton { background-color: #5f2d2d; color: white; font-weight: bold; }");
+    } else {
+        QMetaObject::invokeMethod(m_stratumServer, "startServer", Qt::QueuedConnection);
+        m_btnStratum->setText(QStringLiteral("Stratum: ON"));
+        m_btnStratum->setStyleSheet("QPushButton { background-color: #2d5f2d; color: white; font-weight: bold; }");
+    }
+}
+
+void OverviewPage::toggleAsicSection()
+{
+    m_asicSectionVisible = !m_asicSectionVisible;
+    m_asicContainer->setVisible(m_asicSectionVisible);
+    m_btnToggleAsicSection->setText(m_asicSectionVisible ? QStringLiteral("▼") : QStringLiteral("▶"));
+    if (m_asicSectionVisible) {
+        updateAsicInfo();
+    }
+}
+
+void OverviewPage::updateAsicInfo()
+{
+    if (!m_stratumServer) return;
+
+    int workerCount = m_stratumServer->connectedWorkerCount();
+    m_labelAsicWorkerCount->setText(QString::number(workerCount));
+    m_labelAsicTotalHashrate->setText(formatHashrate(m_stratumServer->totalHashrate()));
+
+    // Clear and rebuild worker list
+    // Remove all widgets except the "no workers" label
+    QLayoutItem* child;
+    while ((child = m_asicWorkerListLayout->takeAt(0)) != nullptr) {
+        if (child->widget()) {
+            child->widget()->deleteLater();
+        }
+        delete child;
+    }
+
+    auto workers = m_stratumServer->getWorkers();
+    if (workers.empty() || workerCount == 0) {
+        QLabel* noWorkers = new QLabel(QStringLiteral("No miners connected. Start the Stratum server and point your ASIC to this node's IP on port 3333."), this);
+        noWorkers->setWordWrap(true);
+        noWorkers->setStyleSheet("QLabel { color: #888888; font-style: italic; }");
+        m_asicWorkerListLayout->addWidget(noWorkers);
+    } else {
+        for (const auto& w : workers) {
+            if (!w.authorised) continue;
+
+            QHBoxLayout* row = new QHBoxLayout();
+            QLabel* nameLabel = new QLabel(w.workerName.isEmpty() ? QStringLiteral("unnamed") : w.workerName, this);
+            QLabel* hashLabel = new QLabel(formatHashrate(w.estimatedHashrate), this);
+            hashLabel->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
+
+            QString shareInfo = QString("(%1/%2)")
+                .arg(w.sharesAccepted)
+                .arg(w.sharesAccepted + w.sharesRejected);
+            QLabel* shareLabel = new QLabel(shareInfo, this);
+            shareLabel->setStyleSheet("QLabel { color: #888888; }");
+
+            // Individual ON/OFF button
+            QPushButton* btnToggle = new QPushButton(QStringLiteral("ON"), this);
+            btnToggle->setFixedSize(40, 22);
+            btnToggle->setStyleSheet("QPushButton { background-color: #2d5f2d; color: white; font-weight: bold; font-size: 10px; border-radius: 3px; }");
+            QString wName = w.workerName;
+            connect(btnToggle, &QPushButton::clicked, this, [this, wName]() {
+                if (m_stratumServer) {
+                    m_stratumServer->setWorkerBlocked(wName, true);
+                    QMetaObject::invokeMethod(m_stratumServer, [this, wName]() {
+                        m_stratumServer->disconnectWorkerByName(wName);
+                    }, Qt::QueuedConnection);
+                }
+            });
+
+            row->addWidget(btnToggle);
+            row->addWidget(nameLabel);
+            row->addWidget(shareLabel);
+            row->addStretch();
+            row->addWidget(hashLabel);
+
+            QWidget* rowWidget = new QWidget(this);
+            rowWidget->setLayout(row);
+            m_asicWorkerListLayout->addWidget(rowWidget);
+        }
+
+        // Show blocked workers with ON button
+        QStringList blocked = m_stratumServer->getBlockedWorkers();
+        for (const QString& bName : blocked) {
+            QHBoxLayout* bRow = new QHBoxLayout();
+
+            QPushButton* btnOn = new QPushButton(QStringLiteral("OFF"), this);
+            btnOn->setFixedSize(40, 22);
+            btnOn->setStyleSheet("QPushButton { background-color: #5f2d2d; color: white; font-weight: bold; font-size: 10px; border-radius: 3px; }");
+            connect(btnOn, &QPushButton::clicked, this, [this, bName]() {
+                if (m_stratumServer) {
+                    m_stratumServer->setWorkerBlocked(bName, false);
+                    updateAsicInfo();
+                }
+            });
+
+            QLabel* bLabel = new QLabel(bName, this);
+            bLabel->setStyleSheet("QLabel { color: #888888; text-decoration: line-through; }");
+
+            QLabel* statusLabel = new QLabel(QStringLiteral("(blocked)"), this);
+            statusLabel->setStyleSheet("QLabel { color: #aa4444; font-style: italic; }");
+
+            bRow->addWidget(btnOn);
+            bRow->addWidget(bLabel);
+            bRow->addWidget(statusLabel);
+            bRow->addStretch();
+
+            QWidget* bWidget = new QWidget(this);
+            bWidget->setLayout(bRow);
+            m_asicWorkerListLayout->addWidget(bWidget);
+        }
+    }
+}
+
+QString OverviewPage::formatHashrate(double hashesPerSec)
+{
+    if (hashesPerSec <= 0) return QStringLiteral("0 H/s");
+    if (hashesPerSec < 1e3) return QString::number(hashesPerSec, 'f', 1) + QStringLiteral(" H/s");
+    if (hashesPerSec < 1e6) return QString::number(hashesPerSec / 1e3, 'f', 2) + QStringLiteral(" KH/s");
+    if (hashesPerSec < 1e9) return QString::number(hashesPerSec / 1e6, 'f', 2) + QStringLiteral(" MH/s");
+    if (hashesPerSec < 1e12) return QString::number(hashesPerSec / 1e9, 'f', 2) + QStringLiteral(" GH/s");
+    if (hashesPerSec < 1e15) return QString::number(hashesPerSec / 1e12, 'f', 2) + QStringLiteral(" TH/s");
+    if (hashesPerSec < 1e18) return QString::number(hashesPerSec / 1e15, 'f', 2) + QStringLiteral(" PH/s");
+    if (hashesPerSec < 1e21) return QString::number(hashesPerSec / 1e18, 'f', 2) + QStringLiteral(" EH/s");
+    return QString::number(hashesPerSec / 1e21, 'f', 2) + QStringLiteral(" ZH/s");
+}
+
+void OverviewPage::updateMiningInfo()
+{
+    if (!clientModel) return;
+
+    try {
+        std::string result;
+
+        // Block count
+        if (RPCConsole::RPCExecuteCommandLine(clientModel->node(), result, "getblockcount")) {
+            int blockHeight = 0;
+            try { blockHeight = std::stoi(result); } catch (...) {}
+            ui->labelBlockHeight->setText(QString::number(blockHeight));
+
+            // Progress to next difficulty adjustment
+            int blocksInPeriod = blockHeight % 2016;
+            int blocksRemaining = 2016 - blocksInPeriod;
+            ui->progressNextAdjustment->setValue(blocksInPeriod);
+            ui->labelBlocksRemaining->setText(QString::number(blocksRemaining));
+        }
+
+        // Difficulty
+        if (RPCConsole::RPCExecuteCommandLine(clientModel->node(), result, "getdifficulty")) {
+            double diff = 0;
+            try { diff = std::stod(result); } catch (...) {}
+            if (diff < 0.001) {
+                ui->labelDifficulty->setText(QString::number(diff, 'e', 4));
+            } else {
+                ui->labelDifficulty->setText(QString::number(diff, 'f', 8));
+            }
+        }
+
+        // Network hashrate
+        if (RPCConsole::RPCExecuteCommandLine(clientModel->node(), result, "getnetworkhashps")) {
+            double netHash = 0;
+            try { netHash = std::stod(result); } catch (...) {}
+            ui->labelNetHashrate->setText(formatHashrate(netHash));
+        }
+
+        // Peer count
+        if (RPCConsole::RPCExecuteCommandLine(clientModel->node(), result, "getconnectioncount")) {
+            ui->labelPeers->setText(QString::fromStdString(result));
+        }
+
+        // Estimated difficulty adjustment factor
+        if (RPCConsole::RPCExecuteCommandLine(clientModel->node(), result, "getblockcount")) {
+            int height = 0;
+            try { height = std::stoi(result); } catch (...) {}
+            int blocksInPeriod = height % 2016;
+
+            if (blocksInPeriod > 1) {
+                int periodStart = height - blocksInPeriod;
+                std::string startHash, endHash, startBlock, endBlock;
+
+                std::string cmdStart = "getblockhash " + std::to_string(periodStart);
+                std::string cmdEnd = "getblockhash " + std::to_string(height);
+
+                if (RPCConsole::RPCExecuteCommandLine(clientModel->node(), startHash, cmdStart) &&
+                    RPCConsole::RPCExecuteCommandLine(clientModel->node(), endHash, cmdEnd)) {
+
+                    std::string cmdStartBlock = "getblockheader " + startHash;
+                    std::string cmdEndBlock = "getblockheader " + endHash;
+
+                    if (RPCConsole::RPCExecuteCommandLine(clientModel->node(), startBlock, cmdStartBlock) &&
+                        RPCConsole::RPCExecuteCommandLine(clientModel->node(), endBlock, cmdEndBlock)) {
+
+                        auto extractTime = [](const std::string& json) -> int64_t {
+                            size_t pos = json.find("\"time\"");
+                            if (pos == std::string::npos) {
+                                pos = json.find("time");
+                            }
+                            if (pos == std::string::npos) return 0;
+                            pos = json.find(':', pos);
+                            if (pos == std::string::npos) return 0;
+                            pos++;
+                            while (pos < json.size() && (json[pos] == ' ' || json[pos] == '\n')) pos++;
+                            std::string num;
+                            while (pos < json.size() && (json[pos] >= '0' && json[pos] <= '9')) {
+                                num += json[pos];
+                                pos++;
+                            }
+                            if (num.empty()) return 0;
+                            try { return std::stoll(num); } catch (...) { return 0; }
+                        };
+
+                        int64_t startTime = extractTime(startBlock);
+                        int64_t endTime = extractTime(endBlock);
+
+                        if (startTime > 0 && endTime > startTime) {
+                            double actualTime = static_cast<double>(endTime - startTime);
+                            double expectedTime = blocksInPeriod * 10.0 * 60.0;
+                            double ratio = actualTime / expectedTime;
+                            if (ratio < 0.25) ratio = 0.25;
+                            if (ratio > 4.0) ratio = 4.0;
+                            double multiplier = 1.0 / ratio;
+                            ui->labelAdjustmentEst->setText(
+                                QStringLiteral("Difficulty ×") + QString::number(multiplier, 'f', 2));
+                        }
+                    }
+                }
+            } else {
+                ui->labelAdjustmentEst->setText(tr("N/A (new period)"));
+            }
+        }
+
+        // Personal hashrate (from mining session)
+        if (m_mining) {
+            auto now = std::chrono::steady_clock::now();
+            double elapsed = std::chrono::duration<double>(now - m_miningStartTime).count();
+            if (elapsed > 0) {
+                double diff = 0;
+                std::string diffStr;
+                if (RPCConsole::RPCExecuteCommandLine(clientModel->node(), diffStr, "getdifficulty")) {
+                    try { diff = std::stod(diffStr); } catch (...) {}
+                }
+                if (m_hashAttempts > 0) {
+                    double hps = static_cast<double>(m_hashAttempts.load()) / elapsed;
+                    ui->labelPersonalHashrate->setText(formatHashrate(hps));
+                }
+            }
+        } else {
+            ui->labelPersonalHashrate->setText(QStringLiteral("0 H/s"));
+        }
+
+    } catch (...) {
+        // Silently ignore RPC errors (node might not be ready)
+    }
+}
+
+void OverviewPage::toggleMining()
+{
+    if (m_mining) {
+        // Stop mining
+        m_mining = false;
+        ui->btnMine->setText(tr("Stopping..."));
+        ui->btnMine->setEnabled(false);
+
+        if (m_miningThread.joinable()) {
+            std::thread([this]() {
+                m_miningThread.join();
+                QMetaObject::invokeMethod(this, [this]() {
+                    ui->btnMine->setText(tr("Start Mining"));
+                    ui->btnMine->setEnabled(true);
+                    ui->labelPersonalHashrate->setText(QStringLiteral("0 H/s"));
+                }, Qt::QueuedConnection);
+            }).detach();
+        }
+    } else {
+        // Start mining
+        if (!clientModel || !walletModel) return;
+
+        m_mining = true;
+        m_blocksMinedSession = 0;
+        m_hashAttempts = 0;
+        m_miningStartTime = std::chrono::steady_clock::now();
+        ui->btnMine->setText(tr("Stop Mining"));
+
+        m_miningThread = std::thread([this]() {
+            while (m_mining) {
+                try {
+                    // Get a new address for each block (privacy)
+                    std::string address;
+                    if (!RPCConsole::RPCExecuteCommandLine(
+                            clientModel->node(), address, "getnewaddress",
+                            nullptr, walletModel->getWalletName())) {
+                        std::this_thread::sleep_for(std::chrono::seconds(1));
+                        continue;
+                    }
+
+                    // Remove any quotes or whitespace from the address
+                    address.erase(std::remove(address.begin(), address.end(), '"'), address.end());
+                    address.erase(std::remove(address.begin(), address.end(), '\n'), address.end());
+                    address.erase(std::remove(address.begin(), address.end(), ' '), address.end());
+
+                    if (address.empty()) {
+                        std::this_thread::sleep_for(std::chrono::seconds(1));
+                        continue;
+                    }
+
+                    // Mine 1 block to this address
+                    std::string genResult;
+                    std::string genCmd = "generatetoaddress 1 " + address + " 500000";
+                    RPCConsole::RPCExecuteCommandLine(
+                        clientModel->node(), genResult, genCmd,
+                        nullptr, walletModel->getWalletName());
+
+                    // Check if a block was actually found
+                    if (!genResult.empty() && genResult.find_first_of("0123456789abcdef") != std::string::npos) {
+                        m_blocksMinedSession++;
+                    }
+
+                    // Count hash attempts (500000 per generatetoaddress call)
+                    m_hashAttempts += 500000;
+                    // Brief pause to prevent hammering
+                    std::this_thread::sleep_for(std::chrono::milliseconds(100));
+
+                } catch (...) {
+                    std::this_thread::sleep_for(std::chrono::seconds(2));
+                }
+            }
+        });
+    }
+}
+
+
+
+
+void OverviewPage::toggleTor()
+{
+    if (!clientModel) return;
+
+    if (m_torEnabled) {
+        // Turn Tor OFF
+        SetProxy(NET_IPV4, Proxy());
+        SetProxy(NET_IPV6, Proxy());
+        SetProxy(NET_ONION, Proxy());
+        m_torEnabled = false;
+
+        stopTorProcess();
+
+        // Reconnect without Tor
+        std::string result;
+        RPCConsole::RPCExecuteCommandLine(
+            clientModel->node(), result, "setnetworkactive false");
+        RPCConsole::RPCExecuteCommandLine(
+            clientModel->node(), result, "setnetworkactive true");
+
+        updateTorStatus();
+    } else {
+        // Turn Tor ON
+        startTorProcess();
+        // Success is handled asynchronously in onTorReadyRead
+    }
+}
+
+bool OverviewPage::extractTorBinary()
+{
+    QString torDir = QStandardPaths::writableLocation(QStandardPaths::TempLocation)
+                     + "/libtycoin-tor-" + QString::number(QCoreApplication::applicationPid());
+    QDir().mkpath(torDir);
+    m_torExtractDir = torDir;
+
+#ifdef Q_OS_WIN
+    QStringList files = {"tor.exe"};
+#else
+    QStringList files = {"tor", "libssl.so.3", "libcrypto.so.3", "libevent-2.1.so.7"};
+#endif
+
+    for (const QString &fileName : files) {
+        QString destPath = torDir + "/" + fileName;
+        if (QFileInfo::exists(destPath)) continue;
+
+        QFile resource(":/tor/" + fileName);
+        if (!resource.open(QIODevice::ReadOnly)) {
+            return false;
+        }
+
+        QFile outFile(destPath);
+        if (!outFile.open(QIODevice::WriteOnly)) {
+            return false;
+        }
+        outFile.write(resource.readAll());
+        outFile.close();
+
+        QFile::setPermissions(destPath,
+            QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ExeOwner |
+            QFileDevice::ReadGroup | QFileDevice::ExeGroup |
+            QFileDevice::ReadOther | QFileDevice::ExeOther);
+    }
+
+    return true;
+}
+
+bool OverviewPage::startTorProcess()
+{
+    if (m_torProcess && m_torProcess->state() == QProcess::Running) {
+        return true;
+    }
+
+    if (!extractTorBinary()) {
+        ui->btnTor->setText(tr("Tor: ERR"));
+        ui->btnTor->setStyleSheet("QPushButton { background-color: #5f2d2d; color: white; font-weight: bold; }");
+        return false;
+    }
+
+    // Find free SOCKS port
+    m_torSocksPort = 9050;
+    {
+        QTcpSocket sockTest;
+        sockTest.connectToHost("127.0.0.1", m_torSocksPort);
+        if (sockTest.waitForConnected(500)) {
+            sockTest.disconnectFromHost();
+            for (uint16_t p = 9150; p <= 9199; ++p) {
+                QTcpSocket t;
+                t.connectToHost("127.0.0.1", p);
+                if (!t.waitForConnected(200)) {
+                    m_torSocksPort = p;
+                    break;
+                }
+                t.disconnectFromHost();
+            }
+        }
+    }
+
+    // Read control port from gArgs (auto-detected at startup)
+    std::string torCtrlStr = gArgs.GetArg("-torcontrol", "127.0.0.1:9051");
+    uint16_t controlPort = 9051;
+    {
+        auto pos = torCtrlStr.rfind(':');
+        if (pos != std::string::npos) {
+            controlPort = static_cast<uint16_t>(std::stoi(torCtrlStr.substr(pos + 1)));
+        }
+    }
+
+    if (!m_torProcess) {
+        m_torProcess = new QProcess(this);
+        connect(m_torProcess, &QProcess::readyReadStandardOutput,
+                this, &OverviewPage::onTorReadyRead);
+        connect(m_torProcess, &QProcess::readyReadStandardError,
+                this, &OverviewPage::onTorReadyRead);
+        connect(m_torProcess, QOverload<int, QProcess::ExitStatus>::of(&QProcess::finished),
+                this, &OverviewPage::onTorProcessFinished);
+    }
+
+#ifdef Q_OS_WIN
+    QString torPath = m_torExtractDir + "/tor.exe";
+#else
+    QString torPath = m_torExtractDir + "/tor";
+    QProcessEnvironment env = QProcessEnvironment::systemEnvironment();
+    QString ldPath = env.value("LD_LIBRARY_PATH");
+    if (!ldPath.isEmpty()) ldPath += ":";
+    ldPath += m_torExtractDir;
+    env.insert("LD_LIBRARY_PATH", ldPath);
+    m_torProcess->setProcessEnvironment(env);
+#endif
+
+    m_torStarting = true;
+    ui->btnTor->setText(tr("Tor: ..."));
+    ui->btnTor->setStyleSheet("QPushButton { background-color: #5f5f2d; color: white; font-weight: bold; }");
+    ui->btnTor->setEnabled(false);
+
+    m_torProcess->start(torPath, QStringList() << "--SocksPort" << QString::number(m_torSocksPort) << "--ControlPort" << QString::number(controlPort) << "--CookieAuthentication" << "1"
+                                               << "--DataDirectory" << m_torExtractDir + "/data");
+
+    if (!m_torProcess->waitForStarted(5000)) {
+        m_torStarting = false;
+        ui->btnTor->setEnabled(true);
+        ui->btnTor->setText(tr("Tor: ERR"));
+        ui->btnTor->setStyleSheet("QPushButton { background-color: #5f2d2d; color: white; font-weight: bold; }");
+        return false;
+    }
+
+    return true;
+}
+
+void OverviewPage::onTorReadyRead()
+{
+    if (!m_torProcess) return;
+
+    QByteArray data = m_torProcess->readAllStandardOutput()
+                    + m_torProcess->readAllStandardError();
+
+    if (data.contains("Bootstrapped 100%")) {
+        const CService torService = LookupNumeric("127.0.0.1", m_torSocksPort);
+        const Proxy torProxy(torService);
+        SetProxy(NET_IPV4, torProxy);
+        SetProxy(NET_IPV6, torProxy);
+        SetProxy(NET_ONION, torProxy);
+        m_torEnabled = true;
+        m_torStarting = false;
+
+        if (clientModel) {
+            std::string result;
+            RPCConsole::RPCExecuteCommandLine(
+                clientModel->node(), result, "setnetworkactive false");
+            RPCConsole::RPCExecuteCommandLine(
+                clientModel->node(), result, "setnetworkactive true");
+        }
+
+        updateTorStatus();
+        ui->btnTor->setEnabled(true);
+    }
+}
+
+void OverviewPage::onTorProcessFinished(int exitCode, QProcess::ExitStatus exitStatus)
+{
+    Q_UNUSED(exitCode);
+    Q_UNUSED(exitStatus);
+
+    if (m_torStarting) {
+        QByteArray err = m_torProcess ? m_torProcess->readAllStandardError() : QByteArray();
+
+        if (err.contains("Address already in use") || err.contains("Could not bind")) {
+            const CService torService = LookupNumeric("127.0.0.1", m_torSocksPort);
+            const Proxy torProxy(torService);
+            SetProxy(NET_IPV4, torProxy);
+            SetProxy(NET_IPV6, torProxy);
+            SetProxy(NET_ONION, torProxy);
+            m_torEnabled = true;
+
+            if (clientModel) {
+                std::string result;
+                RPCConsole::RPCExecuteCommandLine(
+                    clientModel->node(), result, "setnetworkactive false");
+                RPCConsole::RPCExecuteCommandLine(
+                    clientModel->node(), result, "setnetworkactive true");
+            }
+
+            updateTorStatus();
+        } else {
+            m_torEnabled = false;
+            updateTorStatus();
+        }
+
+        m_torStarting = false;
+        ui->btnTor->setEnabled(true);
+
+    } else if (m_torEnabled) {
+        m_torEnabled = false;
+        SetProxy(NET_IPV4, Proxy());
+        SetProxy(NET_IPV6, Proxy());
+        SetProxy(NET_ONION, Proxy());
+        updateTorStatus();
+        ui->btnTor->setEnabled(true);
+    }
+}
+
+void OverviewPage::stopTorProcess()
+{
+    if (m_torExternal) {
+        m_torExternal = false;
+        return;
+    }
+    if (m_torProcess && m_torProcess->state() == QProcess::Running) {
+        m_torProcess->terminate();
+        if (!m_torProcess->waitForFinished(5000)) {
+            m_torProcess->kill();
+            m_torProcess->waitForFinished(3000);
+        }
+    }
+}
+
+void OverviewPage::updateTorStatus()
+{
+    if (m_torEnabled) {
+        ui->btnTor->setText(tr("Tor: ON"));
+        ui->btnTor->setStyleSheet("QPushButton { background-color: #2d5f2d; color: white; font-weight: bold; }");
+    } else {
+        ui->btnTor->setText(tr("Tor: OFF"));
+        ui->btnTor->setStyleSheet("QPushButton { background-color: #5f2d2d; color: white; font-weight: bold; }");
+    }
 }
 
 void OverviewPage::handleTransactionClicked(const QModelIndex &index)
@@ -181,6 +895,26 @@ void OverviewPage::setPrivacy(bool privacy)
 
 OverviewPage::~OverviewPage()
 {
+    stopTorProcess();
+    // Stop mining thread before destroying
+    m_mining = false;
+    if (m_miningThread.joinable()) {
+        m_miningThread.join();
+    }
+
+    // Stop Stratum server and thread
+    if (m_stratumServer) {
+        QMetaObject::invokeMethod(m_stratumServer, "stopServer", Qt::BlockingQueuedConnection);
+    }
+    if (m_stratumThread) {
+        m_stratumThread->quit();
+        m_stratumThread->wait();
+    }
+    if (m_stratumServer) {
+        delete m_stratumServer;
+        m_stratumServer = nullptr;
+    }
+
     delete ui;
 }
 
@@ -191,8 +925,7 @@ void OverviewPage::setBalance(const interfaces::WalletBalances& balances)
     ui->labelUnconfirmed->setText(BitcoinUnits::formatWithPrivacy(unit, balances.unconfirmed_balance, BitcoinUnits::SeparatorStyle::ALWAYS, m_privacy));
     ui->labelImmature->setText(BitcoinUnits::formatWithPrivacy(unit, balances.immature_balance, BitcoinUnits::SeparatorStyle::ALWAYS, m_privacy));
     ui->labelTotal->setText(BitcoinUnits::formatWithPrivacy(unit, balances.balance + balances.unconfirmed_balance + balances.immature_balance, BitcoinUnits::SeparatorStyle::ALWAYS, m_privacy));
-    // only show immature (newly mined) balance if it's non-zero, so as not to complicate things
-    // for the non-mining users
+    // only show immature (newly mined) balance if it's non-zero
     bool showImmature = balances.immature_balance != 0;
 
     ui->labelImmature->setVisible(showImmature);
@@ -209,6 +942,15 @@ void OverviewPage::setClientModel(ClientModel *model)
 
         connect(model->getOptionsModel(), &OptionsModel::fontForMoneyChanged, this, &OverviewPage::setMonospacedFont);
         setMonospacedFont(clientModel->getOptionsModel()->getFontForMoney());
+
+        // Enable the mine button now that we have a client model
+        ui->btnMine->setEnabled(true);
+
+        // Start polling mining/network info
+        if (miningInfoTimer) miningInfoTimer->start(3000);
+
+        // Pass client model to Stratum server
+        if (m_stratumServer) m_stratumServer->setClientModel(model);
     }
 }
 
@@ -237,9 +979,12 @@ void OverviewPage::setWalletModel(WalletModel *model)
         connect(model, &WalletModel::balanceChanged, this, &OverviewPage::setBalance);
 
         connect(model->getOptionsModel(), &OptionsModel::displayUnitChanged, this, &OverviewPage::updateDisplayUnit);
+
+        // Pass wallet model to Stratum server
+        if (m_stratumServer) m_stratumServer->setWalletModel(model);
     }
 
-    // update the display unit, to not use the default ("LBY")
+    // update the display unit, to not use the default ("BTC")
     updateDisplayUnit();
 }
 

@@ -160,7 +160,7 @@ Signing is only possible with addresses of the type 'legacy'.</source>
         <translation type="unfinished">Потврди шифрирање новчаника</translation>
     </message>
     <message>
-        <source>Warning: If you encrypt your wallet and lose your passphrase, you will &lt;b&gt;LOSE ALL OF YOUR BITCOINS&lt;/b&gt;!</source>
+        <source>Warning: If you encrypt your wallet and lose your passphrase, you will &lt;b&gt;LOSE ALL OF YOUR LIBTYCOINS&lt;/b&gt;!</source>
         <translation type="unfinished">Upozorenje: Ako šifrujete svoj novčanik, i potom izgubite svoju pristupnu frazu &lt;b&gt;IZGUBIĆETE SVE SVOJE BITKOINE&lt;/b&gt;!</translation>
     </message>
     <message>
@@ -188,7 +188,7 @@ Signing is only possible with addresses of the type 'legacy'.</source>
         <translation type="unfinished">Назад</translation>
     </message>
     <message>
-        <source>Remember that encrypting your wallet cannot fully protect your bitcoins from being stolen by malware infecting your computer.</source>
+        <source>Remember that encrypting your wallet cannot fully protect your libtycoins from being stolen by malware infecting your computer.</source>
         <translation type="unfinished">Упамти, шифрирање новчаника не може у потуности заштити твоје биткоине од крађе од стране малвера инфицира твој рачунар.</translation>
     </message>
     <message>
@@ -519,7 +519,7 @@ Signing is only possible with addresses of the type 'legacy'.</source>
     </message>
     <message>
         <source>Sign messages with your Libtycoin addresses to prove you own them</source>
-        <translation type="unfinished">Potpišite poruke sa svojim Bitcoin adresama da biste dokazali njihovo vlasništvo</translation>
+        <translation type="unfinished">Potpišite poruke sa svojim Libtycoin adresama da biste dokazali njihovo vlasništvo</translation>
     </message>
     <message>
         <source>&amp;Verify message…</source>
@@ -530,8 +530,8 @@ Signing is only possible with addresses of the type 'legacy'.</source>
         <translation type="unfinished">Верификуј поруке и утврди да ли су потписане од стране спецификованих Биткоин адреса</translation>
     </message>
     <message>
-        <source>&amp;Load PSBT from file…</source>
-        <translation type="unfinished">&amp;Учитава ”PSBT” из датотеке…</translation>
+        <source>&amp;Load PSLT from file…</source>
+        <translation type="unfinished">&amp;Учитава ”PSLT” из датотеке…</translation>
     </message>
     <message>
         <source>Open &amp;URI…</source>
@@ -637,15 +637,15 @@ Signing is only possible with addresses of the type 'legacy'.</source>
     </message>
     <message>
         <source>Load Partially Signed Libtycoin Transaction</source>
-        <translation type="unfinished">Учитај делимично потписану Bitcoin трансакцију</translation>
+        <translation type="unfinished">Учитај делимично потписану Libtycoin трансакцију</translation>
     </message>
     <message>
-        <source>Load PSBT from &amp;clipboard…</source>
-        <translation type="unfinished">Учитај ”PSBT” из привремене меморије</translation>
+        <source>Load PSLT from &amp;clipboard…</source>
+        <translation type="unfinished">Учитај ”PSLT” из привремене меморије</translation>
     </message>
     <message>
         <source>Load Partially Signed Libtycoin Transaction from clipboard</source>
-        <translation type="unfinished">Учитај делимично потписану Bitcoin трансакцију из clipboard-a</translation>
+        <translation type="unfinished">Учитај делимично потписану Libtycoin трансакцију из clipboard-a</translation>
     </message>
     <message>
         <source>Node window</source>
@@ -1401,7 +1401,7 @@ Signing is only possible with addresses of the type 'legacy'.</source>
         <translation type="unfinished">Форма</translation>
     </message>
     <message>
-        <source>Recent transactions may not yet be visible, and therefore your wallet's balance might be incorrect. This information will be correct once your wallet has finished synchronizing with the bitcoin network, as detailed below.</source>
+        <source>Recent transactions may not yet be visible, and therefore your wallet's balance might be incorrect. This information will be correct once your wallet has finished synchronizing with the libtycoin network, as detailed below.</source>
         <translation type="unfinished">Недавне трансакције можда не буду видљиве, зато салдо твог новчаника може бити нетачан. Ова информација биће тачна када новчаник заврши са синхронизацијом биткоин мреже, приказаном испод.</translation>
     </message>
     <message>
@@ -1791,7 +1791,7 @@ Signing is only possible with addresses of the type 'legacy'.</source>
     </message>
 </context>
 <context>
-    <name>PSBTOperationsDialog</name>
+    <name>PSLTOperationsDialog</name>
     <message>
         <source>Sign Tx</source>
         <translation type="unfinished">Потпиши Трансакцију</translation>
@@ -1847,8 +1847,8 @@ Signing is only possible with addresses of the type 'legacy'.</source>
         <translation type="unfinished">Неуспело емитовање трансакције: %1</translation>
     </message>
     <message>
-        <source>PSBT copied to clipboard.</source>
-        <translation type="unfinished">ПСБТ је копиран у међуспремник.</translation>
+        <source>PSLT copied to clipboard.</source>
+        <translation type="unfinished">ПСЛТ је копиран у међуспремник.</translation>
     </message>
     <message>
         <source>Save Transaction Data</source>
@@ -1856,12 +1856,12 @@ Signing is only possible with addresses of the type 'legacy'.</source>
     </message>
     <message>
         <source>Partially Signed Transaction (Binary)</source>
-        <extracomment>Expanded name of the binary PSBT file format. See: BIP 174.</extracomment>
+        <extracomment>Expanded name of the binary PSLT file format. See: BIP 174.</extracomment>
         <translation type="unfinished">Делимично потписана трансакција (бинарна)</translation>
     </message>
     <message>
-        <source>PSBT saved to disk.</source>
-        <translation type="unfinished">ПСБТ је сачуван на диску.</translation>
+        <source>PSLT saved to disk.</source>
+        <translation type="unfinished">ПСЛТ је сачуван на диску.</translation>
     </message>
     <message>
         <source>own address</source>
@@ -2814,8 +2814,8 @@ Note:  Since the fee is calculated on a per-byte basis, a fee rate of "100 tobin
         <translation type="unfinished">Креирај непотписано</translation>
     </message>
     <message>
-        <source>Creates a Partially Signed Libtycoin Transaction (PSBT) for use with e.g. an offline %1 wallet, or a PSBT-compatible hardware wallet.</source>
-        <translation type="unfinished">Креира делимично потписану Биткоин трансакцију (PSBT) за коришћење са нпр. офлајн %1 новчаником, или PSBT компатибилним хардверским новчаником. </translation>
+        <source>Creates a Partially Signed Libtycoin Transaction (PSLT) for use with e.g. an offline %1 wallet, or a PSLT-compatible hardware wallet.</source>
+        <translation type="unfinished">Креира делимично потписану Биткоин трансакцију (PSLT) за коришћење са нпр. офлајн %1 новчаником, или PSLT компатибилним хардверским новчаником. </translation>
     </message>
     <message>
         <source>%1 to '%2'</source>
@@ -2849,13 +2849,13 @@ Note:  Since the fee is calculated on a per-byte basis, a fee rate of "100 tobin
     </message>
     <message>
         <source>Partially Signed Transaction (Binary)</source>
-        <extracomment>Expanded name of the binary PSBT file format. See: BIP 174.</extracomment>
+        <extracomment>Expanded name of the binary PSLT file format. See: BIP 174.</extracomment>
         <translation type="unfinished">Делимично потписана трансакција (бинарна)</translation>
     </message>
     <message>
-        <source>PSBT saved</source>
-        <extracomment>Popup message when a PSBT has been saved to a file</extracomment>
-        <translation type="unfinished">PSBT сачуван</translation>
+        <source>PSLT saved</source>
+        <extracomment>Popup message when a PSLT has been saved to a file</extracomment>
+        <translation type="unfinished">PSLT сачуван</translation>
     </message>
     <message>
         <source>External balance:</source>
@@ -2870,9 +2870,9 @@ Note:  Since the fee is calculated on a per-byte basis, a fee rate of "100 tobin
         <translation type="unfinished">Можете повећати провизију касније (сигнали Замени-са-Провизијом, BIP-125).</translation>
     </message>
     <message>
-        <source>Please, review your transaction proposal. This will produce a Partially Signed Libtycoin Transaction (PSBT) which you can save or copy and then sign with e.g. an offline %1 wallet, or a PSBT-compatible hardware wallet.</source>
-        <extracomment>Text to inform a user attempting to create a transaction of their current options. At this stage, a user can only create a PSBT. This string is displayed when private keys are disabled and an external signer is not available.</extracomment>
-        <translation type="unfinished">Молимо, проверите ваш предлог трансакције. Ово ће произвести делимично потписану Биткоин трансакцију (PSBT) коју можете копирати и онда потписати са нпр. офлајн %1 новчаником, или PSBT компатибилним хардверским новчаником.</translation>
+        <source>Please, review your transaction proposal. This will produce a Partially Signed Libtycoin Transaction (PSLT) which you can save or copy and then sign with e.g. an offline %1 wallet, or a PSLT-compatible hardware wallet.</source>
+        <extracomment>Text to inform a user attempting to create a transaction of their current options. At this stage, a user can only create a PSLT. This string is displayed when private keys are disabled and an external signer is not available.</extracomment>
+        <translation type="unfinished">Молимо, проверите ваш предлог трансакције. Ово ће произвести делимично потписану Биткоин трансакцију (PSLT) коју можете копирати и онда потписати са нпр. офлајн %1 новчаником, или PSLT компатибилним хардверским новчаником.</translation>
     </message>
     <message>
         <source>Do you want to create this transaction?</source>
@@ -3564,8 +3564,8 @@ Note:  Since the fee is calculated on a per-byte basis, a fee rate of "100 tobin
         <translation type="unfinished">Грешка</translation>
     </message>
     <message>
-        <source>Unable to decode PSBT from clipboard (invalid base64)</source>
-        <translation type="unfinished">Није могуће декодирати PSBT из клипборд-а (неважећи base64)</translation>
+        <source>Unable to decode PSLT from clipboard (invalid base64)</source>
+        <translation type="unfinished">Није могуће декодирати PSLT из клипборд-а (неважећи base64)</translation>
     </message>
     <message>
         <source>Load Transaction Data</source>
@@ -3576,12 +3576,12 @@ Note:  Since the fee is calculated on a per-byte basis, a fee rate of "100 tobin
         <translation type="unfinished">Делимично Потписана Трансакција (*.psbt)</translation>
     </message>
     <message>
-        <source>PSBT file must be smaller than 100 MiB</source>
-        <translation type="unfinished">PSBT фајл мора бити мањи од 100 MiB</translation>
+        <source>PSLT file must be smaller than 100 MiB</source>
+        <translation type="unfinished">PSLT фајл мора бити мањи од 100 MiB</translation>
     </message>
     <message>
-        <source>Unable to decode PSBT</source>
-        <translation type="unfinished">Немогуће декодирати PSBT</translation>
+        <source>Unable to decode PSLT</source>
+        <translation type="unfinished">Немогуће декодирати PSLT</translation>
     </message>
 </context>
 <context>
@@ -3624,8 +3624,8 @@ Note:  Since the fee is calculated on a per-byte basis, a fee rate of "100 tobin
         <translation type="unfinished">Није могуће саставити трансакцију.</translation>
     </message>
     <message>
-        <source>PSBT copied</source>
-        <translation type="unfinished">PSBT је копиран</translation>
+        <source>PSLT copied</source>
+        <translation type="unfinished">PSLT је копиран</translation>
     </message>
     <message>
         <source>Can't sign transaction.</source>

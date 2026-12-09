@@ -55,6 +55,7 @@ HelpMessageDialog::HelpMessageDialog(QWidget *parent, bool about) :
         ui->aboutMessage->setText(version + "<br><br>" + licenseInfoHTML);
         ui->aboutMessage->setWordWrap(true);
         ui->helpMessage->setVisible(false);
+        ui->aboutLogo->setVisible(false);
     } else {
         setWindowTitle(tr("Command-line options"));
         QString header = "The libtycoin-qt application provides a graphical interface for interacting with " CLIENT_NAME ".\n\n"

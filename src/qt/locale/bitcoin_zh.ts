@@ -104,7 +104,7 @@ Signing is only possible with addresses of the type 'legacy'.</source>
     </message>
     <message>
         <source>Load Partially Signed Libtycoin Transaction</source>
-        <translation type="unfinished">加载部分签名比特币交易（PSBT）</translation>
+        <translation type="unfinished">加载部分签名比特币交易（PSLT）</translation>
     </message>
     <message>
         <source>No wallets available</source>
@@ -374,7 +374,7 @@ Signing is only possible with addresses of the type 'legacy'.</source>
     </message>
     </context>
 <context>
-    <name>PSBTOperationsDialog</name>
+    <name>PSLTOperationsDialog</name>
     <message numerus="yes">
         <source>Signed %n input(s), but more signatures are still required.</source>
         <translation type="unfinished">
@@ -858,8 +858,8 @@ Go to File &gt; Open Wallet to load a wallet.
         <translation type="unfinished">错误</translation>
     </message>
     <message>
-        <source>Unable to decode PSBT from clipboard (invalid base64)</source>
-        <translation type="unfinished">无法从剪贴板解码PSBT(Base64值无效)</translation>
+        <source>Unable to decode PSLT from clipboard (invalid base64)</source>
+        <translation type="unfinished">无法从剪贴板解码PSLT(Base64值无效)</translation>
     </message>
     <message>
         <source>Load Transaction Data</source>
@@ -870,12 +870,12 @@ Go to File &gt; Open Wallet to load a wallet.
         <translation type="unfinished">部分签名交易 (*.psbt)</translation>
     </message>
     <message>
-        <source>PSBT file must be smaller than 100 MiB</source>
-        <translation type="unfinished">PSBT文件必须小于100MiB</translation>
+        <source>PSLT file must be smaller than 100 MiB</source>
+        <translation type="unfinished">PSLT文件必须小于100MiB</translation>
     </message>
     <message>
-        <source>Unable to decode PSBT</source>
-        <translation type="unfinished">无法解码PSBT</translation>
+        <source>Unable to decode PSLT</source>
+        <translation type="unfinished">无法解码PSLT</translation>
     </message>
 </context>
 <context>
@@ -918,8 +918,8 @@ Go to File &gt; Open Wallet to load a wallet.
         <translation type="unfinished">无法起草交易。</translation>
     </message>
     <message>
-        <source>PSBT copied</source>
-        <translation type="unfinished">PSBT已複製</translation>
+        <source>PSLT copied</source>
+        <translation type="unfinished">PSLT已複製</translation>
     </message>
     <message>
         <source>Can't sign transaction.</source>
@@ -975,8 +975,8 @@ Go to File &gt; Open Wallet to load a wallet.
 %s。</translation>
     </message>
     <message>
-        <source>Error: Dumpfile version is not supported. This version of bitcoin-wallet only supports version 1 dumpfiles. Got dumpfile with version %s</source>
-        <translation type="unfinished">錯誤: 轉儲文件版本不支援。 這個版本的 bitcoin-wallet 只支援版本為 1 的轉儲檔案。 得到的轉儲文件版本是%s</translation>
+        <source>Error: Dumpfile version is not supported. This version of libtycoin-wallet only supports version 1 dumpfiles. Got dumpfile with version %s</source>
+        <translation type="unfinished">錯誤: 轉儲文件版本不支援。 這個版本的 libtycoin-wallet 只支援版本為 1 的轉儲檔案。 得到的轉儲文件版本是%s</translation>
     </message>
     <message>
         <source>Error: Unable to produce descriptors for this legacy wallet. Make sure to provide the wallet's passphrase if it is encrypted.</source>

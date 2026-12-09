@@ -643,6 +643,41 @@
        </item>
       </layout>
      </widget>
+     <widget class="QWidget" name="tab_hashrate">
+      <attribute name="title">
+       <string>&amp;Hashrate</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="verticalLayout_hashrate">
+       <item>
+        <widget class="HashrateGraphWidget" name="hashrateGraph" native="true">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="horizontalLayout_hashrate">
+         <item>
+          <spacer name="horizontalSpacer_hashrate">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnClearHashrateGraph">
+           <property name="text">
+            <string>Clear</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
      <widget class="QWidget" name="tab_nettraffic">
       <attribute name="title">
        <string>&amp;Network Traffic</string>
@@ -1848,6 +1883,15 @@
   <customwidget>
    <class>PlainCopyTextEdit</class>
    <extends>QTextEdit</extends>
+  </customwidget>
+  <customwidget>
+   <class>HashrateGraphWidget</class>
+   <extends>QWidget</extends>
+   <header>qt/hashrategraphwidget.h</header>
+   <container>1</container>
+   <slots>
+    <slot>clear()</slot>
+   </slots>
   </customwidget>
  </customwidgets>
  <resources>

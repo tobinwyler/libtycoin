@@ -59,12 +59,12 @@
     </message>
     <message>
         <source>These are your Libtycoin addresses for sending payments. Always check the amount and the receiving address before sending coins.</source>
-        <translation type="unfinished">Hauek dira ordainketak egiteko zure Bitcoin helbideak. Txanponak bidali aurretik, beti egiaztatu zenbatekoa eta hartzailearen helbidea.</translation>
+        <translation type="unfinished">Hauek dira ordainketak egiteko zure Libtycoin helbideak. Txanponak bidali aurretik, beti egiaztatu zenbatekoa eta hartzailearen helbidea.</translation>
     </message>
     <message>
         <source>These are your Libtycoin addresses for receiving payments. Use the 'Create new receiving address' button in the receive tab to create new addresses.
 Signing is only possible with addresses of the type 'legacy'.</source>
-        <translation type="unfinished">Hauek dira ordainketak jasotzeko zure Bitcoin helbideak. Helbide berriak sortzeko, erabili 'Jasotzeko helbide berria sortu' botoia "jasotzea" fitxan.
+        <translation type="unfinished">Hauek dira ordainketak jasotzeko zure Libtycoin helbideak. Helbide berriak sortzeko, erabili 'Jasotzeko helbide berria sortu' botoia "jasotzea" fitxan.
 Sinatzea soilik posible da 'legacy' motako helbideekin.</translation>
     </message>
     <message>
@@ -164,7 +164,7 @@ Sinatzea soilik posible da 'legacy' motako helbideekin.</translation>
         <translation type="unfinished">Zorroaren enkriptazioa berretsi</translation>
     </message>
     <message>
-        <source>Warning: If you encrypt your wallet and lose your passphrase, you will &lt;b&gt;LOSE ALL OF YOUR BITCOINS&lt;/b&gt;!</source>
+        <source>Warning: If you encrypt your wallet and lose your passphrase, you will &lt;b&gt;LOSE ALL OF YOUR LIBTYCOINS&lt;/b&gt;!</source>
         <translation type="unfinished">Abisua: Zure zorroa enkriptatzen baduzu eta zure pasahitza galtzen baduzu, &lt;b&gt;BITCOIN GUZTIAK GALDUKO DITUZU&lt;/b&gt;!</translation>
     </message>
     <message>
@@ -192,8 +192,8 @@ Sinatzea soilik posible da 'legacy' motako helbideekin.</translation>
         <translation type="unfinished">Atzera</translation>
     </message>
     <message>
-        <source>Remember that encrypting your wallet cannot fully protect your bitcoins from being stolen by malware infecting your computer.</source>
-        <translation type="unfinished">Gogoan izan zorroaren enkripzioak ezin dituela zure bitcoinak zure ordenagailuan izan dezakezun malware batengandik lapurtuak izatetik guztiz babestu .</translation>
+        <source>Remember that encrypting your wallet cannot fully protect your libtycoins from being stolen by malware infecting your computer.</source>
+        <translation type="unfinished">Gogoan izan zorroaren enkripzioak ezin dituela zure libtycoinak zure ordenagailuan izan dezakezun malware batengandik lapurtuak izatetik guztiz babestu .</translation>
     </message>
     <message>
         <source>Wallet to be encrypted</source>
@@ -328,7 +328,7 @@ Sinatzea soilik posible da 'legacy' motako helbideekin.</translation>
     </message>
     <message>
         <source>Enter a Libtycoin address (e.g. %1)</source>
-        <translation type="unfinished">Sartu Bitcoin helbide bat (adibidez:%1 )</translation>
+        <translation type="unfinished">Sartu Libtycoin helbide bat (adibidez:%1 )</translation>
     </message>
     <message>
         <source>Unroutable</source>
@@ -512,7 +512,7 @@ Sinatzea soilik posible da 'legacy' motako helbideekin.</translation>
     </message>
     <message>
         <source>Send coins to a Libtycoin address</source>
-        <translation type="unfinished">Bidali txanponak Bitcoin helbide batera</translation>
+        <translation type="unfinished">Bidali txanponak Libtycoin helbide batera</translation>
     </message>
     <message>
         <source>Backup wallet to another location</source>
@@ -556,7 +556,7 @@ Sinatzea soilik posible da 'legacy' motako helbideekin.</translation>
     </message>
     <message>
         <source>Sign messages with your Libtycoin addresses to prove you own them</source>
-        <translation type="unfinished">Sinatu mezuak zure Bitcoin helbideekin haien jabetza duzula frogatzeko.</translation>
+        <translation type="unfinished">Sinatu mezuak zure Libtycoin helbideekin haien jabetza duzula frogatzeko.</translation>
     </message>
     <message>
         <source>&amp;Verify message…</source>
@@ -564,11 +564,11 @@ Sinatzea soilik posible da 'legacy' motako helbideekin.</translation>
     </message>
     <message>
         <source>Verify messages to ensure they were signed with specified Libtycoin addresses</source>
-        <translation type="unfinished">Egiaztatu mezuak zehaztutako Bitcoin helbideekin sinatu direla ziurtatzeko.</translation>
+        <translation type="unfinished">Egiaztatu mezuak zehaztutako Libtycoin helbideekin sinatu direla ziurtatzeko.</translation>
     </message>
     <message>
-        <source>&amp;Load PSBT from file…</source>
-        <translation type="unfinished">&amp;kargatu PSBT fitxategitik...</translation>
+        <source>&amp;Load PSLT from file…</source>
+        <translation type="unfinished">&amp;kargatu PSLT fitxategitik...</translation>
     </message>
     <message>
         <source>Open &amp;URI…</source>
@@ -679,15 +679,15 @@ Sinatzea soilik posible da 'legacy' motako helbideekin.</translation>
     </message>
     <message>
         <source>Load Partially Signed Libtycoin Transaction</source>
-        <translation type="unfinished">Zati batean sinatutako Bitcoin transakzioa kargatu</translation>
+        <translation type="unfinished">Zati batean sinatutako Libtycoin transakzioa kargatu</translation>
     </message>
     <message>
-        <source>Load PSBT from &amp;clipboard…</source>
-        <translation type="unfinished">kargatu PSBT arbeletik...</translation>
+        <source>Load PSLT from &amp;clipboard…</source>
+        <translation type="unfinished">kargatu PSLT arbeletik...</translation>
     </message>
     <message>
         <source>Load Partially Signed Libtycoin Transaction from clipboard</source>
-        <translation type="unfinished">Kargatu zati batean sinatutako Bitcoin transakzioa arbeletik.</translation>
+        <translation type="unfinished">Kargatu zati batean sinatutako Libtycoin transakzioa arbeletik.</translation>
     </message>
     <message>
         <source>Node window</source>
@@ -707,7 +707,7 @@ Sinatzea soilik posible da 'legacy' motako helbideekin.</translation>
     </message>
     <message>
         <source>Open a libtycoin: URI</source>
-        <translation type="unfinished">Ireki bitcoin bat: URI</translation>
+        <translation type="unfinished">Ireki libtycoin bat: URI</translation>
     </message>
     <message>
         <source>Open Wallet</source>
@@ -745,7 +745,7 @@ Sinatzea soilik posible da 'legacy' motako helbideekin.</translation>
     </message>
     <message>
         <source>Show the %1 help message to get a list with possible Libtycoin command-line options</source>
-        <translation type="unfinished">Erakutsi %1(r)en laguntza-mezua Bitcoin-en komando-lerroko aukera posibleen zerrenda lortzeko.</translation>
+        <translation type="unfinished">Erakutsi %1(r)en laguntza-mezua Libtycoin-en komando-lerroko aukera posibleen zerrenda lortzeko.</translation>
     </message>
     <message>
         <source>&amp;Mask values</source>
@@ -824,8 +824,8 @@ Sinatzea soilik posible da 'legacy' motako helbideekin.</translation>
         <source>%n active connection(s) to Libtycoin network.</source>
         <extracomment>A substring of the tooltip.</extracomment>
         <translation type="unfinished">
-            <numerusform>%nBitcoin sarearekiko konexio aktibo.</numerusform>
-            <numerusform>%n konexio aktibo Bitcoin sarearekin.</numerusform>
+            <numerusform>%nLibtycoin sarearekiko konexio aktibo.</numerusform>
+            <numerusform>%n konexio aktibo Libtycoin sarearekin.</numerusform>
         </translation>
     </message>
     <message>
@@ -1374,7 +1374,7 @@ Migrazio-prozesuak zorroaren segurtasun-kopia bat sortuko du migratu aurretik. S
     </message>
     <message>
         <source>The entered address "%1" is not a valid Libtycoin address.</source>
-        <translation type="unfinished">Sartutako "%1" helbidea ez da baliozko Bitcoin helbide bat.</translation>
+        <translation type="unfinished">Sartutako "%1" helbidea ez da baliozko Libtycoin helbide bat.</translation>
     </message>
     <message>
         <source>Address "%1" already exists as a receiving address with label "%2" and so cannot be added as a sending address.</source>
@@ -1531,7 +1531,7 @@ Migrazio-prozesuak zorroaren segurtasun-kopia bat sortuko du migratu aurretik. S
     </message>
     <message>
         <source>%1 will download and store a copy of the Libtycoin block chain.</source>
-        <translation type="unfinished">%1Bitcoin bloke-katearen kopia bat deskargatu eta gordeko du.</translation>
+        <translation type="unfinished">%1Libtycoin bloke-katearen kopia bat deskargatu eta gordeko du.</translation>
     </message>
     <message>
         <source>The wallet will also be stored in this directory.</source>
@@ -1553,12 +1553,12 @@ Migrazio-prozesuak zorroaren segurtasun-kopia bat sortuko du migratu aurretik. S
         <translation type="unfinished">Inprimakia</translation>
     </message>
     <message>
-        <source>Recent transactions may not yet be visible, and therefore your wallet's balance might be incorrect. This information will be correct once your wallet has finished synchronizing with the bitcoin network, as detailed below.</source>
-        <translation type="unfinished">Azken transakzioak baliteke oraindik ikusgai ez egotea, eta, hortaz, zure zorroaren saldoa ez da zuzena izan daiteke. Informazio hau eguneratua egongo da zure zorroa Bitcoin sarearekin sinkronizatzea amaitzen duenean, behean zehazten den bezala.</translation>
+        <source>Recent transactions may not yet be visible, and therefore your wallet's balance might be incorrect. This information will be correct once your wallet has finished synchronizing with the libtycoin network, as detailed below.</source>
+        <translation type="unfinished">Azken transakzioak baliteke oraindik ikusgai ez egotea, eta, hortaz, zure zorroaren saldoa ez da zuzena izan daiteke. Informazio hau eguneratua egongo da zure zorroa Libtycoin sarearekin sinkronizatzea amaitzen duenean, behean zehazten den bezala.</translation>
     </message>
     <message>
         <source>Attempting to spend libtycoins that are affected by not-yet-displayed transactions will not be accepted by the network.</source>
-        <translation type="unfinished">Oraindik bistaratugabe dauden transakzioek eragindako bitcoin-ak gastatzen saiatzea ez du sareak onartuko.</translation>
+        <translation type="unfinished">Oraindik bistaratugabe dauden transakzioek eragindako libtycoin-ak gastatzen saiatzea ez du sareak onartuko.</translation>
     </message>
     <message>
         <source>Number of blocks left</source>
@@ -1662,7 +1662,7 @@ Migrazio-prozesuak zorroaren segurtasun-kopia bat sortuko du migratu aurretik. S
     </message>
     <message>
         <source>Automatically open the Libtycoin client port on the router. This only works when your router supports PCP or NAT-PMP and it is enabled. The external port could be random.</source>
-        <translation type="unfinished">Bitcoin bezeroaren portua automatikoki ireki router-ean. Honek bakarrik funtzionatzen du zure router-ak PCP edo NAT-PMP onartzen badu eta gaituta badago. Kanpoko portua ausazkoa izan daiteke.</translation>
+        <translation type="unfinished">Libtycoin bezeroaren portua automatikoki ireki router-ean. Honek bakarrik funtzionatzen du zure router-ak PCP edo NAT-PMP onartzen badu eta gaituta badago. Kanpoko portua ausazkoa izan daiteke.</translation>
     </message>
     <message>
         <source>Map port using PCP or NA&amp;T-PMP</source>
@@ -1766,14 +1766,14 @@ Migrazio-prozesuak zorroaren segurtasun-kopia bat sortuko du migratu aurretik. S
         <translation type="unfinished">&amp;Gastu berretsi gabeko itzulketa</translation>
     </message>
     <message>
-        <source>Enable &amp;PSBT controls</source>
-        <extracomment>An options window setting to enable PSBT controls.</extracomment>
-        <translation type="unfinished">Gaitu &amp;PSBT kontrolak</translation>
+        <source>Enable &amp;PSLT controls</source>
+        <extracomment>An options window setting to enable PSLT controls.</extracomment>
+        <translation type="unfinished">Gaitu &amp;PSLT kontrolak</translation>
     </message>
     <message>
-        <source>Whether to show PSBT controls.</source>
-        <extracomment>Tooltip text for options window setting that enables PSBT controls.</extracomment>
-        <translation type="unfinished">PSBT kontrolak erakutsiko diren ala ez.</translation>
+        <source>Whether to show PSLT controls.</source>
+        <extracomment>Tooltip text for options window setting that enables PSLT controls.</extracomment>
+        <translation type="unfinished">PSLT kontrolak erakutsiko diren ala ez.</translation>
     </message>
     <message>
         <source>External Signer (e.g. hardware wallet)</source>
@@ -1793,7 +1793,7 @@ Migrazio-prozesuak zorroaren segurtasun-kopia bat sortuko du migratu aurretik. S
     </message>
     <message>
         <source>Connect to the Libtycoin network through a SOCKS5 proxy.</source>
-        <translation type="unfinished">Bitcoin sarearekin konektatu SOCKS5 proxy baten bidez.</translation>
+        <translation type="unfinished">Libtycoin sarearekin konektatu SOCKS5 proxy baten bidez.</translation>
     </message>
     <message>
         <source>&amp;Connect through SOCKS5 proxy (default proxy):</source>
@@ -1873,7 +1873,7 @@ Migrazio-prozesuak zorroaren segurtasun-kopia bat sortuko du migratu aurretik. S
     </message>
     <message>
         <source>Connect to the Libtycoin network through a separate SOCKS5 proxy for Tor onion services.</source>
-        <translation type="unfinished">Bitcoin sarearekin konektatu Tor onion zerbitzuetarako bereizitako SOCKS5 proxy baten bidez.</translation>
+        <translation type="unfinished">Libtycoin sarearekin konektatu Tor onion zerbitzuetarako bereizitako SOCKS5 proxy baten bidez.</translation>
     </message>
     <message>
         <source>Use separate SOCKS&amp;5 proxy to reach peers via Tor onion services:</source>
@@ -1970,7 +1970,7 @@ Migrazio-prozesuak zorroaren segurtasun-kopia bat sortuko du migratu aurretik. S
     </message>
     <message>
         <source>The displayed information may be out of date. Your wallet automatically synchronizes with the Libtycoin network after a connection is established, but this process has not completed yet.</source>
-        <translation type="unfinished">Erakutsitako informazioa zaharkituta egon daiteke. Zure zorroak automatikoki sinkronizatzen du Bitcoin sarearekin konexioa ezarri ondoren, baina prozesu hori oraindik ez da amaitu.</translation>
+        <translation type="unfinished">Erakutsitako informazioa zaharkituta egon daiteke. Zure zorroak automatikoki sinkronizatzen du Libtycoin sarearekin konexioa ezarri ondoren, baina prozesu hori oraindik ez da amaitu.</translation>
     </message>
     <message>
         <source>Available:</source>
@@ -2018,10 +2018,10 @@ Migrazio-prozesuak zorroaren segurtasun-kopia bat sortuko du migratu aurretik. S
     </message>
 </context>
 <context>
-    <name>PSBTOperationsDialog</name>
+    <name>PSLTOperationsDialog</name>
     <message>
-        <source>PSBT Operations</source>
-        <translation type="unfinished">PSBT Operazioak</translation>
+        <source>PSLT Operations</source>
+        <translation type="unfinished">PSLT Operazioak</translation>
     </message>
     <message>
         <source>Sign Tx</source>
@@ -2083,8 +2083,8 @@ Migrazio-prozesuak zorroaren segurtasun-kopia bat sortuko du migratu aurretik. S
         <translation type="unfinished">Transakzioaren zabalkundeak huts egin du: %1</translation>
     </message>
     <message>
-        <source>PSBT copied to clipboard.</source>
-        <translation type="unfinished">PSBT arbelera kopiatu da.</translation>
+        <source>PSLT copied to clipboard.</source>
+        <translation type="unfinished">PSLT arbelera kopiatu da.</translation>
     </message>
     <message>
         <source>Save Transaction Data</source>
@@ -2092,12 +2092,12 @@ Migrazio-prozesuak zorroaren segurtasun-kopia bat sortuko du migratu aurretik. S
     </message>
     <message>
         <source>Partially Signed Transaction (Binary)</source>
-        <extracomment>Expanded name of the binary PSBT file format. See: BIP 174.</extracomment>
+        <extracomment>Expanded name of the binary PSLT file format. See: BIP 174.</extracomment>
         <translation type="unfinished">Zati batean sinatutako transakzioa (bitarra)</translation>
     </message>
     <message>
-        <source>PSBT saved to disk.</source>
-        <translation type="unfinished">PSBT diskoan gorde da.</translation>
+        <source>PSLT saved to disk.</source>
+        <translation type="unfinished">PSLT diskoan gorde da.</translation>
     </message>
     <message>
         <source>Sends %1 to %2</source>
@@ -2167,7 +2167,7 @@ Migrazio-prozesuak zorroaren segurtasun-kopia bat sortuko du migratu aurretik. S
     </message>
     <message>
         <source>Cannot start libtycoin: click-to-pay handler</source>
-        <translation type="unfinished">Ezin da Bitcoin abiarazi: klik-ordaintzeko kudeatzailea.</translation>
+        <translation type="unfinished">Ezin da Libtycoin abiarazi: klik-ordaintzeko kudeatzailea.</translation>
     </message>
     <message>
         <source>URI handling</source>
@@ -2187,7 +2187,7 @@ Errore hau jasotzen baduzu, merkatariei BIP21-arekin bateragarria den URI bat em
     </message>
     <message>
         <source>URI cannot be parsed! This can be caused by an invalid Libtycoin address or malformed URI parameters.</source>
-        <translation type="unfinished">URIa ezin da analizatu! Hau Bitcoin helbide baliogabe batek edo gaizki osatutako URI parametroek eragin dezakete.</translation>
+        <translation type="unfinished">URIa ezin da analizatu! Hau Libtycoin helbide baliogabe batek edo gaizki osatutako URI parametroek eragin dezakete.</translation>
     </message>
     <message>
         <source>Payment request file handling</source>
@@ -2336,7 +2336,7 @@ Errore hau jasotzen baduzu, merkatariei BIP21-arekin bateragarria den URI bat em
     </message>
     <message>
         <source>Network addresses that your Libtycoin node is currently using to communicate with other nodes.</source>
-        <translation type="unfinished">Zure Bitcoin nodoak beste nodoekin komunikatzeko une honetan erabiltzen dituen sare-helbideak.</translation>
+        <translation type="unfinished">Zure Libtycoin nodoak beste nodoekin komunikatzeko une honetan erabiltzen dituen sare-helbideak.</translation>
     </message>
     <message>
         <source>Block chain</source>
@@ -2792,7 +2792,7 @@ Kontsola hau erabiltzeko informazio gehiago nahi izanez gero, idatzi .
     </message>
     <message>
         <source>An optional message to attach to the payment request, which will be displayed when the request is opened. Note: The message will not be sent with the payment over the Libtycoin network.</source>
-        <translation type="unfinished">Ordainketa eskaerari erants dakiokeen mezu aukerakoa, eskaera irekitzen denean bistaratuko dena. Oharra: mezua ez da Bitcoin sarean zehar bidaliko ordainketarekin batera.</translation>
+        <translation type="unfinished">Ordainketa eskaerari erants dakiokeen mezu aukerakoa, eskaera irekitzen denean bistaratuko dena. Oharra: mezua ez da Libtycoin sarean zehar bidaliko ordainketarekin batera.</translation>
     </message>
     <message>
         <source>An optional label to associate with the new receiving address.</source>
@@ -3089,7 +3089,7 @@ Oharra: Komisioa byte bakoitzeko kalkulatzen denez, "100 tobin kvB bakoitzeko" k
     </message>
     <message>
         <source>When there is less transaction volume than space in the blocks, miners as well as relaying nodes may enforce a minimum fee. Paying only this minimum fee is just fine, but be aware that this can result in a never confirming transaction once there is more demand for libtycoin transactions than the network can process.</source>
-        <translation type="unfinished">Transakzio-bolumena bloketan dagoen espazioa baino txikiagoa denean, meatzaileek zein nodo errepikatzaileek gutxieneko komisio bat ezar dezakete. Komisio horretara mugatzea egokia izan daiteke, baina kontuan izan: Bitcoin transakzioen eskaera sarearen gaitasuna baino handiagoa denean, gutxieneko komisioa duten transakzioak inoiz ez baieztatzeko arriskua dago.</translation>
+        <translation type="unfinished">Transakzio-bolumena bloketan dagoen espazioa baino txikiagoa denean, meatzaileek zein nodo errepikatzaileek gutxieneko komisio bat ezar dezakete. Komisio horretara mugatzea egokia izan daiteke, baina kontuan izan: Libtycoin transakzioen eskaera sarearen gaitasuna baino handiagoa denean, gutxieneko komisioa duten transakzioak inoiz ez baieztatzeko arriskua dago.</translation>
     </message>
     <message>
         <source>A too low fee might result in a never confirming transaction (read the tooltip)</source>
@@ -3174,8 +3174,8 @@ Oharra: Komisioa byte bakoitzeko kalkulatzen denez, "100 tobin kvB bakoitzeko" k
         <translation type="unfinished">Sortu sinatu gabea</translation>
     </message>
     <message>
-        <source>Creates a Partially Signed Libtycoin Transaction (PSBT) for use with e.g. an offline %1 wallet, or a PSBT-compatible hardware wallet.</source>
-        <translation type="unfinished">Partzialki Sinatutako Bitcoin Transakzio (PSBT) bat sortzen du, adibidez, lineaz kanpoko %1 zorro batekin edo PSBT bateragarria den hardware-zorro batekin erabiltzeko.</translation>
+        <source>Creates a Partially Signed Libtycoin Transaction (PSLT) for use with e.g. an offline %1 wallet, or a PSLT-compatible hardware wallet.</source>
+        <translation type="unfinished">Partzialki Sinatutako Libtycoin Transakzio (PSLT) bat sortzen du, adibidez, lineaz kanpoko %1 zorro batekin edo PSLT bateragarria den hardware-zorro batekin erabiltzeko.</translation>
     </message>
     <message>
         <source>%1 to '%2'</source>
@@ -3209,13 +3209,13 @@ Oharra: Komisioa byte bakoitzeko kalkulatzen denez, "100 tobin kvB bakoitzeko" k
     </message>
     <message>
         <source>Partially Signed Transaction (Binary)</source>
-        <extracomment>Expanded name of the binary PSBT file format. See: BIP 174.</extracomment>
+        <extracomment>Expanded name of the binary PSLT file format. See: BIP 174.</extracomment>
         <translation type="unfinished">Zati batean sinatutako transakzioa (bitarra)</translation>
     </message>
     <message>
-        <source>PSBT saved</source>
-        <extracomment>Popup message when a PSBT has been saved to a file</extracomment>
-        <translation type="unfinished">PSBT gordeta</translation>
+        <source>PSLT saved</source>
+        <extracomment>Popup message when a PSLT has been saved to a file</extracomment>
+        <translation type="unfinished">PSLT gordeta</translation>
     </message>
     <message>
         <source>External balance:</source>
@@ -3230,9 +3230,9 @@ Oharra: Komisioa byte bakoitzeko kalkulatzen denez, "100 tobin kvB bakoitzeko" k
         <translation type="unfinished">Komisioa geroago handitu dezakezu (Replace-By-Fee seinaleztapena, BIP-125).</translation>
     </message>
     <message>
-        <source>Please, review your transaction proposal. This will produce a Partially Signed Libtycoin Transaction (PSBT) which you can save or copy and then sign with e.g. an offline %1 wallet, or a PSBT-compatible hardware wallet.</source>
-        <extracomment>Text to inform a user attempting to create a transaction of their current options. At this stage, a user can only create a PSBT. This string is displayed when private keys are disabled and an external signer is not available.</extracomment>
-        <translation type="unfinished">Mesedez, berrikusi zure transakzio-proposamena. Honek Zati Batez Sinatutako Bitcoin Transakzio bat (PSBT) sortuko du, eta hori gorde edo kopiatu dezakezu, ondoren sinatzeko, adibidez, lineaz kanpoko %1 zorro batekin edo PSBT bateragarria den hardware zorro batekin.</translation>
+        <source>Please, review your transaction proposal. This will produce a Partially Signed Libtycoin Transaction (PSLT) which you can save or copy and then sign with e.g. an offline %1 wallet, or a PSLT-compatible hardware wallet.</source>
+        <extracomment>Text to inform a user attempting to create a transaction of their current options. At this stage, a user can only create a PSLT. This string is displayed when private keys are disabled and an external signer is not available.</extracomment>
+        <translation type="unfinished">Mesedez, berrikusi zure transakzio-proposamena. Honek Zati Batez Sinatutako Libtycoin Transakzio bat (PSLT) sortuko du, eta hori gorde edo kopiatu dezakezu, ondoren sinatzeko, adibidez, lineaz kanpoko %1 zorro batekin edo PSLT bateragarria den hardware zorro batekin.</translation>
     </message>
     <message>
         <source>%1 from wallet '%2'</source>
@@ -3244,10 +3244,10 @@ Oharra: Komisioa byte bakoitzeko kalkulatzen denez, "100 tobin kvB bakoitzeko" k
         <translation type="unfinished">Transakzio hau sortu nahi duzu?</translation>
     </message>
     <message>
-        <source>Please, review your transaction. You can create and send this transaction or create a Partially Signed Libtycoin Transaction (PSBT), which you can save or copy and then sign with, e.g., an offline %1 wallet, or a PSBT-compatible hardware wallet.</source>
-        <extracomment>Text to inform a user attempting to create a transaction of their current options. At this stage, a user can send their transaction or create a PSBT. This string is displayed when both private keys and PSBT controls are enabled.</extracomment>
+        <source>Please, review your transaction. You can create and send this transaction or create a Partially Signed Libtycoin Transaction (PSLT), which you can save or copy and then sign with, e.g., an offline %1 wallet, or a PSLT-compatible hardware wallet.</source>
+        <extracomment>Text to inform a user attempting to create a transaction of their current options. At this stage, a user can send their transaction or create a PSLT. This string is displayed when both private keys and PSLT controls are enabled.</extracomment>
         <translation type="unfinished">Euskara Jasoa dijo:
-Mesedez, berrikusi zure transakzioa. Transakzio hau sor eta bidali dezakezu, edo bestela, Partzialki Sinatutako Bitcoin Transakzio (PSBT) bat sor dezakezu; hori gorde edo kopiatu, eta ondoren, adibidez, lineaz kanpoko %1 zorro batekin edo PSBT bateragarria den hardware-zorro batekin sinatu.</translation>
+Mesedez, berrikusi zure transakzioa. Transakzio hau sor eta bidali dezakezu, edo bestela, Partzialki Sinatutako Libtycoin Transakzio (PSLT) bat sor dezakezu; hori gorde edo kopiatu, eta ondoren, adibidez, lineaz kanpoko %1 zorro batekin edo PSLT bateragarria den hardware-zorro batekin sinatu.</translation>
     </message>
     <message>
         <source>Please, review your transaction.</source>
@@ -3260,8 +3260,8 @@ Mesedez, berrikusi zure transakzioa. Transakzio hau sor eta bidali dezakezu, edo
     </message>
     <message>
         <source>%1 kvB</source>
-        <comment>PSBT transaction creation</comment>
-        <extracomment>When reviewing a newly created PSBT (via Send flow), the transaction fee is shown, with "virtual size" of the transaction displayed for context</extracomment>
+        <comment>PSLT transaction creation</comment>
+        <extracomment>When reviewing a newly created PSLT (via Send flow), the transaction fee is shown, with "virtual size" of the transaction displayed for context</extracomment>
         <translation type="unfinished">%1kvB</translation>
     </message>
     <message>
@@ -3274,17 +3274,17 @@ Mesedez, berrikusi zure transakzioa. Transakzio hau sor eta bidali dezakezu, edo
     </message>
     <message>
         <source>Unsigned Transaction</source>
-        <comment>PSBT copied</comment>
-        <extracomment>Caption of "PSBT has been copied" messagebox</extracomment>
+        <comment>PSLT copied</comment>
+        <extracomment>Caption of "PSLT has been copied" messagebox</extracomment>
         <translation type="unfinished">Sinatu gabeko transakzioa</translation>
     </message>
     <message>
-        <source>The PSBT has been copied to the clipboard. You can also save it.</source>
-        <translation type="unfinished">PSBT arbelean kopiatu da. Gorde ere egin dezakezu.</translation>
+        <source>The PSLT has been copied to the clipboard. You can also save it.</source>
+        <translation type="unfinished">PSLT arbelean kopiatu da. Gorde ere egin dezakezu.</translation>
     </message>
     <message>
-        <source>PSBT saved to disk</source>
-        <translation type="unfinished">PSBT diskoan gordeta</translation>
+        <source>PSLT saved to disk</source>
+        <translation type="unfinished">PSLT diskoan gordeta</translation>
     </message>
     <message>
         <source>Confirm send coins</source>
@@ -3323,7 +3323,7 @@ Mesedez, berrikusi zure transakzioa. Transakzio hau sor eta bidali dezakezu, edo
     </message>
     <message>
         <source>Warning: Invalid Libtycoin address</source>
-        <translation type="unfinished">Abisua: Bitcoin helbide baliogabea</translation>
+        <translation type="unfinished">Abisua: Libtycoin helbide baliogabea</translation>
     </message>
     <message>
         <source>Warning: Unknown change address</source>
@@ -3362,7 +3362,7 @@ Mesedez, berrikusi zure transakzioa. Transakzio hau sor eta bidali dezakezu, edo
     </message>
     <message>
         <source>The Libtycoin address to send the payment to</source>
-        <translation type="unfinished">Ordaina bidaltzeko Bitcoin helbidea</translation>
+        <translation type="unfinished">Ordaina bidaltzeko Libtycoin helbidea</translation>
     </message>
     <message>
         <source>Paste address from clipboard</source>
@@ -3378,7 +3378,7 @@ Mesedez, berrikusi zure transakzioa. Transakzio hau sor eta bidali dezakezu, edo
     </message>
     <message>
         <source>The fee will be deducted from the amount being sent. The recipient will receive less libtycoins than you enter in the amount field. If multiple recipients are selected, the fee is split equally.</source>
-        <translation type="unfinished">Komisioa bidaltzen ari zaren zenbatekotik kenduko da. Hartzaileak zenbateko eremuan sartzen duzun baino bitcoin gutxiago jasoko ditu. Hartzaile bat baino gehiago hautatzen badira, komisioa berdin banatuko da.</translation>
+        <translation type="unfinished">Komisioa bidaltzen ari zaren zenbatekotik kenduko da. Hartzaileak zenbateko eremuan sartzen duzun baino libtycoin gutxiago jasoko ditu. Hartzaile bat baino gehiago hautatzen badira, komisioa berdin banatuko da.</translation>
     </message>
     <message>
         <source>S&amp;ubtract fee from amount</source>
@@ -3398,7 +3398,7 @@ Mesedez, berrikusi zure transakzioa. Transakzio hau sor eta bidali dezakezu, edo
     </message>
     <message>
         <source>A message that was attached to the libtycoin: URI which will be stored with the transaction for your reference. Note: This message will not be sent over the Libtycoin network.</source>
-        <translation type="unfinished">Bitcoin: URIari erantsitako mezua, transakzioarekin batera gordeko dena zure kontsultarako. Oharra: Mezu hau ez da Bitcoin sarean zehar bidaliko.</translation>
+        <translation type="unfinished">Libtycoin: URIari erantsitako mezua, transakzioarekin batera gordeko dena zure kontsultarako. Oharra: Mezu hau ez da Libtycoin sarean zehar bidaliko.</translation>
     </message>
 </context>
 <context>
@@ -3424,11 +3424,11 @@ Mesedez, berrikusi zure transakzioa. Transakzio hau sor eta bidali dezakezu, edo
     </message>
     <message>
         <source>You can sign messages/agreements with your legacy (P2PKH) addresses to prove you can receive libtycoins sent to them. Be careful not to sign anything vague or random, as phishing attacks may try to trick you into signing your identity over to them. Only sign fully-detailed statements you agree to.</source>
-        <translation type="unfinished">Mezuak edo akordioak sinatu ditzakezu zure jatorrizko (P2PKH) helbideekin, helbide horietara bidalitako bitcoinak jasotzeko gaitasuna duzula frogatzeko. Kontuz ibili mezu lauso edo ausazkoak sinatzean, phishing erasoei esker zure identitatea lapurtu nahi dizuten iruzurrezko eskaerak izan baitaitezke. Sinatu soilik xehetasun osoak dituzten eta ados zauden adierazpenak.</translation>
+        <translation type="unfinished">Mezuak edo akordioak sinatu ditzakezu zure jatorrizko (P2PKH) helbideekin, helbide horietara bidalitako libtycoinak jasotzeko gaitasuna duzula frogatzeko. Kontuz ibili mezu lauso edo ausazkoak sinatzean, phishing erasoei esker zure identitatea lapurtu nahi dizuten iruzurrezko eskaerak izan baitaitezke. Sinatu soilik xehetasun osoak dituzten eta ados zauden adierazpenak.</translation>
     </message>
     <message>
         <source>The Libtycoin address to sign the message with</source>
-        <translation type="unfinished">Mezua sinatzeko erabiliko den Bitcoin helbidea</translation>
+        <translation type="unfinished">Mezua sinatzeko erabiliko den Libtycoin helbidea</translation>
     </message>
     <message>
         <source>Choose previously used address</source>
@@ -3452,7 +3452,7 @@ Mesedez, berrikusi zure transakzioa. Transakzio hau sor eta bidali dezakezu, edo
     </message>
     <message>
         <source>Sign the message to prove you own this Libtycoin address</source>
-        <translation type="unfinished">Sinatu mezua Bitcoin helbide horren jabe zarela frogatzeko</translation>
+        <translation type="unfinished">Sinatu mezua Libtycoin helbide horren jabe zarela frogatzeko</translation>
     </message>
     <message>
         <source>Sign &amp;Message</source>
@@ -3476,7 +3476,7 @@ Mesedez, berrikusi zure transakzioa. Transakzio hau sor eta bidali dezakezu, edo
     </message>
     <message>
         <source>The Libtycoin address the message was signed with</source>
-        <translation type="unfinished">Mezua sinatzeko erabili zen Bitcoin helbidea</translation>
+        <translation type="unfinished">Mezua sinatzeko erabili zen Libtycoin helbidea</translation>
     </message>
     <message>
         <source>The signed message to verify</source>
@@ -3488,7 +3488,7 @@ Mesedez, berrikusi zure transakzioa. Transakzio hau sor eta bidali dezakezu, edo
     </message>
     <message>
         <source>Verify the message to ensure it was signed with the specified Libtycoin address</source>
-        <translation type="unfinished">Egiaztatu mezua, zehaztutako Bitcoin helbidearekin sinatua izan zela bermatzeko</translation>
+        <translation type="unfinished">Egiaztatu mezua, zehaztutako Libtycoin helbidearekin sinatua izan zela bermatzeko</translation>
     </message>
     <message>
         <source>Verify &amp;Message</source>
@@ -3996,8 +3996,8 @@ Joan Fitxategia &gt; Ireki Zorro menura zorro bat kargatzeko.
         <translation type="unfinished">Akatsa</translation>
     </message>
     <message>
-        <source>Unable to decode PSBT from clipboard (invalid base64)</source>
-        <translation type="unfinished">Ezin izan da arbeletik hartutako PSBT deskodetu (base64 baliogabea).</translation>
+        <source>Unable to decode PSLT from clipboard (invalid base64)</source>
+        <translation type="unfinished">Ezin izan da arbeletik hartutako PSLT deskodetu (base64 baliogabea).</translation>
     </message>
     <message>
         <source>Load Transaction Data</source>
@@ -4008,12 +4008,12 @@ Joan Fitxategia &gt; Ireki Zorro menura zorro bat kargatzeko.
         <translation type="unfinished">Partez Sinatutako Transakzioa (*.psbt)</translation>
     </message>
     <message>
-        <source>PSBT file must be smaller than 100 MiB</source>
-        <translation type="unfinished">PSBT fitxategiak 100 MiB baino txikiagoa izan behar du.</translation>
+        <source>PSLT file must be smaller than 100 MiB</source>
+        <translation type="unfinished">PSLT fitxategiak 100 MiB baino txikiagoa izan behar du.</translation>
     </message>
     <message>
-        <source>Unable to decode PSBT</source>
-        <translation type="unfinished">Ezin da PSBT deskodetu</translation>
+        <source>Unable to decode PSLT</source>
+        <translation type="unfinished">Ezin da PSLT deskodetu</translation>
     </message>
 </context>
 <context>
@@ -4060,12 +4060,12 @@ Joan Fitxategia &gt; Ireki Zorro menura zorro bat kargatzeko.
         <translation type="unfinished">Ezin da transakzio zirriborroa sortu.</translation>
     </message>
     <message>
-        <source>PSBT copied</source>
-        <translation type="unfinished">PSBT kopiatua</translation>
+        <source>PSLT copied</source>
+        <translation type="unfinished">PSLT kopiatua</translation>
     </message>
     <message>
-        <source>Fee-bump PSBT copied to clipboard</source>
-        <translation type="unfinished">Komisio-igoerako PSBT arbelean kopiatu da</translation>
+        <source>Fee-bump PSLT copied to clipboard</source>
+        <translation type="unfinished">Komisio-igoerako PSLT arbelean kopiatu da</translation>
     </message>
     <message>
         <source>Can't sign transaction.</source>
@@ -4167,8 +4167,8 @@ Joan Fitxategia &gt; Ireki Zorro menura zorro bat kargatzeko.
         <translation type="unfinished">Errorea: Dumpfile identifikatzaile erregistroa okerra da. Lortu "%s", espero zen "%s".</translation>
     </message>
     <message>
-        <source>Error: Dumpfile version is not supported. This version of bitcoin-wallet only supports version 1 dumpfiles. Got dumpfile with version %s</source>
-        <translation type="unfinished">Errorea: Dump fitxategiaren bertsioa ez da onartzen. Bitcoin-wallet honen bertsio honek soilik 1. bertsioko dump fitxategiak onartzen ditu. Jasotako dump fitxategiak %s bertsioa du.</translation>
+        <source>Error: Dumpfile version is not supported. This version of libtycoin-wallet only supports version 1 dumpfiles. Got dumpfile with version %s</source>
+        <translation type="unfinished">Errorea: Dump fitxategiaren bertsioa ez da onartzen. Libtycoin-wallet honen bertsio honek soilik 1. bertsioko dump fitxategiak onartzen ditu. Jasotako dump fitxategiak %s bertsioa du.</translation>
     </message>
     <message>
         <source>Error: Unable to produce descriptors for this legacy wallet. Make sure to provide the wallet's passphrase if it is encrypted.</source>

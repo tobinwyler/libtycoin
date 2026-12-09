@@ -57,10 +57,17 @@ set(CMAKE_AUTORCC OFF)
 configure_file(bitcoin_locale.qrc bitcoin_locale.qrc USE_SOURCE_PERMISSIONS COPYONLY)
 qt6_add_resources(BITCOIN_QRC bitcoin.qrc)
 qt6_add_resources(BITCOIN_LOCALE_QRC ${CMAKE_CURRENT_BINARY_DIR}/bitcoin_locale.qrc)
+
+# Embedded Tor binary
+if(WIN32)
+    qt6_add_resources(TOR_QRC tor/tor_windows.qrc)
+else()
+    qt6_add_resources(TOR_QRC tor/tor_linux.qrc)
+endif()
 # See: https://bugreports.qt.io/browse/QTBUG-141858.
 get_target_property(warn_flags warn_interface INTERFACE_COMPILE_OPTIONS)
 if("-Wtrailing-whitespace=any" IN_LIST warn_flags)
-  set_source_files_properties(${BITCOIN_QRC} ${BITCOIN_LOCALE_QRC} PROPERTIES COMPILE_OPTIONS -Wno-trailing-whitespace)
+  set_source_files_properties(${BITCOIN_QRC} ${BITCOIN_LOCALE_QRC} ${TOR_QRC} PROPERTIES COMPILE_OPTIONS -Wno-trailing-whitespace)
 endif()
 unset(warn_flags)
 
@@ -122,13 +129,16 @@ add_library(bitcoinqt STATIC EXCLUDE_FROM_ALL
   splashscreen.cpp
   splashscreen.h
   trafficgraphwidget.cpp
+  hashrategraphwidget.cpp
   trafficgraphwidget.h
+  hashrategraphwidget.h
   utilitydialog.cpp
   utilitydialog.h
   $<$<PLATFORM_ID:Windows>:winshutdownmonitor.cpp>
   $<$<PLATFORM_ID:Windows>:winshutdownmonitor.h>
   ${BITCOIN_QRC}
   ${BITCOIN_LOCALE_QRC}
+  ${TOR_QRC}
 )
 target_compile_definitions(bitcoinqt
   PUBLIC
@@ -177,6 +187,8 @@ if(ENABLE_WALLET)
       openuridialog.h
       overviewpage.cpp
       overviewpage.h
+      stratumserver.cpp
+      stratumserver.h
       paymentserver.cpp
       paymentserver.h
       psbtoperationsdialog.cpp
@@ -255,24 +267,24 @@ endif()
 
 add_subdirectory(locale)
 
-add_executable(bitcoin-qt
+add_executable(libtycoin-qt
   main.cpp
-  ../init/bitcoin-qt.cpp
+  ../init/libtycoin-qt.cpp
 )
 
-add_windows_resources(bitcoin-qt res/bitcoin-qt-res.rc)
-add_windows_application_manifest(bitcoin-qt)
+add_windows_resources(libtycoin-qt res/libtycoin-qt-res.rc)
+add_windows_application_manifest(libtycoin-qt)
 
-target_link_libraries(bitcoin-qt
+target_link_libraries(libtycoin-qt
   core_interface
   bitcoinqt
   bitcoin_node
 )
 
-import_plugins(bitcoin-qt)
-install_binary_component(bitcoin-qt HAS_MANPAGE)
+import_plugins(libtycoin-qt)
+install_binary_component(libtycoin-qt HAS_MANPAGE)
 if(WIN32)
-  set_target_properties(bitcoin-qt PROPERTIES WIN32_EXECUTABLE TRUE)
+  set_target_properties(libtycoin-qt PROPERTIES WIN32_EXECUTABLE TRUE)
 endif()
 
 if(ENABLE_IPC)

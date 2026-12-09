@@ -1,0 +1,569 @@
+// Copyright (c) 2011-present The Libtycoin Core developers
+// Distributed under the MIT software license, see the accompanying
+// file COPYING or http://www.opensource.org/licenses/mit-license.php.
+
+#include <qt/overviewpage.h>
+#include <qt/forms/ui_overviewpage.h>
+
+#include <qt/bitcoinunits.h>
+#include <qt/clientmodel.h>
+#include <qt/guiconstants.h>
+#include <qt/guiutil.h>
+#include <qt/optionsmodel.h>
+#include <qt/platformstyle.h>
+#include <qt/rpcconsole.h>
+#include <qt/transactionfilterproxy.h>
+#include <qt/transactionoverviewwidget.h>
+#include <qt/transactiontablemodel.h>
+#include <qt/walletmodel.h>
+
+#include <QAbstractItemDelegate>
+#include <QApplication>
+#include <QDateTime>
+#include <QFrame>
+#include <QGridLayout>
+#include <QHBoxLayout>
+#include <QLabel>
+#include <QPainter>
+#include <QProgressBar>
+#include <QPushButton>
+#include <QStatusTipEvent>
+#include <QTimer>
+#include <QVBoxLayout>
+
+#include <algorithm>
+#include <chrono>
+#include <map>
+
+using BitcoinUnit = BitcoinUnits::Unit;
+
+#define DECORATION_SIZE 54
+#define NUM_ITEMS 5
+
+Q_DECLARE_METATYPE(interfaces::WalletBalances)
+
+class TxViewDelegate : public QAbstractItemDelegate
+{
+    Q_OBJECT
+public:
+    explicit TxViewDelegate(const PlatformStyle* _platformStyle, QObject* parent = nullptr)
+        : QAbstractItemDelegate(parent), platformStyle(_platformStyle)
+    {
+        connect(this, &TxViewDelegate::width_changed, this, &TxViewDelegate::sizeHintChanged);
+    }
+
+    inline void paint(QPainter *painter, const QStyleOptionViewItem &option,
+                      const QModelIndex &index ) const override
+    {
+        painter->save();
+
+        QIcon icon = qvariant_cast<QIcon>(index.data(TransactionTableModel::RawDecorationRole));
+        QRect mainRect = option.rect;
+        QRect decorationRect(mainRect.topLeft(), QSize(DECORATION_SIZE, DECORATION_SIZE));
+        int xspace = DECORATION_SIZE + 8;
+        int ypad = 6;
+        int halfheight = (mainRect.height() - 2*ypad)/2;
+        QRect amountRect(mainRect.left() + xspace, mainRect.top()+ypad, mainRect.width() - xspace, halfheight);
+        QRect addressRect(mainRect.left() + xspace, mainRect.top()+ypad+halfheight, mainRect.width() - xspace, halfheight);
+        icon = platformStyle->SingleColorIcon(icon);
+        icon.paint(painter, decorationRect);
+
+        QDateTime date = index.data(TransactionTableModel::DateRole).toDateTime();
+        QString address = index.data(Qt::DisplayRole).toString();
+        qint64 amount = index.data(TransactionTableModel::AmountRole).toLongLong();
+        bool confirmed = index.data(TransactionTableModel::ConfirmedRole).toBool();
+        QVariant value = index.data(Qt::ForegroundRole);
+        QColor foreground = option.palette.color(QPalette::Text);
+        if(value.canConvert<QBrush>())
+        {
+            QBrush brush = qvariant_cast<QBrush>(value);
+            foreground = brush.color();
+        }
+
+        painter->setPen(foreground);
+        QRect boundingRect;
+        painter->drawText(addressRect, Qt::AlignLeft | Qt::AlignVCenter, address, &boundingRect);
+
+        if(amount < 0)
+        {
+            foreground = COLOR_NEGATIVE;
+        }
+        else if(!confirmed)
+        {
+            foreground = COLOR_UNCONFIRMED;
+        }
+        else
+        {
+            foreground = option.palette.color(QPalette::Text);
+        }
+        painter->setPen(foreground);
+        QString amountText = BitcoinUnits::formatWithUnit(unit, amount, true, BitcoinUnits::SeparatorStyle::ALWAYS);
+        if(!confirmed)
+        {
+            amountText = QString("[") + amountText + QString("]");
+        }
+
+        QRect amount_bounding_rect;
+        painter->drawText(amountRect, Qt::AlignRight | Qt::AlignVCenter, amountText, &amount_bounding_rect);
+
+        painter->setPen(option.palette.color(QPalette::Text));
+        QRect date_bounding_rect;
+        painter->drawText(amountRect, Qt::AlignLeft | Qt::AlignVCenter, GUIUtil::dateTimeStr(date), &date_bounding_rect);
+
+        // 0.4*date_bounding_rect.width() is used to visually distinguish a date from an amount.
+        const int minimum_width = 1.4 * date_bounding_rect.width() + amount_bounding_rect.width();
+        const auto search = m_minimum_width.find(index.row());
+        if (search == m_minimum_width.end() || search->second != minimum_width) {
+            m_minimum_width[index.row()] = minimum_width;
+            Q_EMIT width_changed(index);
+        }
+
+        painter->restore();
+    }
+
+    inline QSize sizeHint(const QStyleOptionViewItem &option, const QModelIndex &index) const override
+    {
+        const auto search = m_minimum_width.find(index.row());
+        const int minimum_text_width = search == m_minimum_width.end() ? 0 : search->second;
+        return {DECORATION_SIZE + 8 + minimum_text_width, DECORATION_SIZE};
+    }
+
+    BitcoinUnit unit{BitcoinUnit::BTC};
+
+Q_SIGNALS:
+    //! An intermediate signal for emitting from the `paint() const` member function.
+    void width_changed(const QModelIndex& index) const;
+
+private:
+    const PlatformStyle* platformStyle;
+    mutable std::map<int, int> m_minimum_width;
+};
+
+#include <qt/overviewpage.moc>
+
+OverviewPage::OverviewPage(const PlatformStyle *platformStyle, QWidget *parent) :
+    QWidget(parent),
+    ui(new Ui::OverviewPage),
+    m_platform_style{platformStyle},
+    txdelegate(new TxViewDelegate(platformStyle, this))
+{
+    ui->setupUi(this);
+
+    // use a SingleColorIcon for the "out of sync warning" icon
+    QIcon icon = m_platform_style->SingleColorIcon(QStringLiteral(":/icons/warning"));
+    ui->labelTransactionsStatus->setIcon(icon);
+    ui->labelWalletStatus->setIcon(icon);
+
+    // Recent transactions
+    ui->listTransactions->setItemDelegate(txdelegate);
+    ui->listTransactions->setIconSize(QSize(DECORATION_SIZE, DECORATION_SIZE));
+    ui->listTransactions->setMinimumHeight(NUM_ITEMS * (DECORATION_SIZE + 2));
+    ui->listTransactions->setAttribute(Qt::WA_MacShowFocusRect, false);
+
+    connect(ui->listTransactions, &TransactionOverviewWidget::clicked, this, &OverviewPage::handleTransactionClicked);
+
+    // start with displaying the "out of sync" warnings
+    showOutOfSyncWarning(true);
+    connect(ui->labelWalletStatus, &QPushButton::clicked, this, &OverviewPage::outOfSyncWarningClicked);
+    connect(ui->labelTransactionsStatus, &QPushButton::clicked, this, &OverviewPage::outOfSyncWarningClicked);
+
+    // Set up the mining & network info section
+    setupMiningSection();
+}
+
+void OverviewPage::setupMiningSection()
+{
+    QLabel* test = new QLabel("MINING TEST VISIBLE", this);
+    test->setStyleSheet("background-color: red; color: white; font-size: 24px; padding: 20px;");
+    test->setMinimumHeight(100);
+    ui->topLayout->insertWidget(0, test);
+    qWarning(">>> MINING SECTION ADDED <<<");
+}
+
+QString OverviewPage::formatHashrate(double hashesPerSec)
+{
+    if (hashesPerSec <= 0) return QStringLiteral("0 H/s");
+    if (hashesPerSec < 1e3) return QString::number(hashesPerSec, 'f', 1) + QStringLiteral(" H/s");
+    if (hashesPerSec < 1e6) return QString::number(hashesPerSec / 1e3, 'f', 2) + QStringLiteral(" KH/s");
+    if (hashesPerSec < 1e9) return QString::number(hashesPerSec / 1e6, 'f', 2) + QStringLiteral(" MH/s");
+    if (hashesPerSec < 1e12) return QString::number(hashesPerSec / 1e9, 'f', 2) + QStringLiteral(" GH/s");
+    if (hashesPerSec < 1e15) return QString::number(hashesPerSec / 1e12, 'f', 2) + QStringLiteral(" TH/s");
+    if (hashesPerSec < 1e18) return QString::number(hashesPerSec / 1e15, 'f', 2) + QStringLiteral(" PH/s");
+    return QString::number(hashesPerSec / 1e18, 'f', 2) + QStringLiteral(" EH/s");
+}
+
+void OverviewPage::updateMiningInfo()
+{
+    if (!clientModel) return;
+
+    try {
+        std::string result;
+
+        // Block count
+        if (RPCConsole::RPCExecuteCommandLine(clientModel->node(), result, "getblockcount")) {
+            int blockHeight = 0;
+            try { blockHeight = std::stoi(result); } catch (...) {}
+            labelBlockHeight->setText(QString::number(blockHeight));
+
+            // Progress to next difficulty adjustment
+            int blocksInPeriod = blockHeight % 2016;
+            int blocksRemaining = 2016 - blocksInPeriod;
+            progressNextAdjustment->setValue(blocksInPeriod);
+            labelBlocksRemaining->setText(QString::number(blocksRemaining));
+        }
+
+        // Difficulty
+        if (RPCConsole::RPCExecuteCommandLine(clientModel->node(), result, "getdifficulty")) {
+            double diff = 0;
+            try { diff = std::stod(result); } catch (...) {}
+            if (diff < 0.001) {
+                labelDifficulty->setText(QString::number(diff, 'e', 4));
+            } else {
+                labelDifficulty->setText(QString::number(diff, 'f', 8));
+            }
+        }
+
+        // Network hashrate
+        if (RPCConsole::RPCExecuteCommandLine(clientModel->node(), result, "getnetworkhashps")) {
+            double netHash = 0;
+            try { netHash = std::stod(result); } catch (...) {}
+            labelNetHashrate->setText(formatHashrate(netHash));
+        }
+
+        // Peer count
+        if (RPCConsole::RPCExecuteCommandLine(clientModel->node(), result, "getconnectioncount")) {
+            labelPeers->setText(QString::fromStdString(result));
+        }
+
+        // Estimated difficulty adjustment factor
+        // We estimate by comparing the time for the current period's blocks
+        // vs the expected time (2016 blocks * 10 minutes = 20160 minutes)
+        if (RPCConsole::RPCExecuteCommandLine(clientModel->node(), result, "getblockcount")) {
+            int height = 0;
+            try { height = std::stoi(result); } catch (...) {}
+            int blocksInPeriod = height % 2016;
+
+            if (blocksInPeriod > 1) {
+                // Get the timestamp of the first block in this period
+                int periodStart = height - blocksInPeriod;
+                std::string startHash, endHash, startBlock, endBlock;
+
+                std::string cmdStart = "getblockhash " + std::to_string(periodStart);
+                std::string cmdEnd = "getblockhash " + std::to_string(height);
+
+                if (RPCConsole::RPCExecuteCommandLine(clientModel->node(), startHash, cmdStart) &&
+                    RPCConsole::RPCExecuteCommandLine(clientModel->node(), endHash, cmdEnd)) {
+
+                    std::string cmdStartBlock = "getblockheader " + startHash;
+                    std::string cmdEndBlock = "getblockheader " + endHash;
+
+                    if (RPCConsole::RPCExecuteCommandLine(clientModel->node(), startBlock, cmdStartBlock) &&
+                        RPCConsole::RPCExecuteCommandLine(clientModel->node(), endBlock, cmdEndBlock)) {
+
+                        // Parse timestamps from the JSON responses
+                        // The getblockheader returns JSON; we need the "time" field
+                        // Simple approach: search for "time" in the result
+                        auto extractTime = [](const std::string& json) -> int64_t {
+                            // Look for "time" : <number> pattern
+                            size_t pos = json.find("\"time\"");
+                            if (pos == std::string::npos) {
+                                pos = json.find("time");
+                            }
+                            if (pos == std::string::npos) return 0;
+                            // Find the colon after "time"
+                            pos = json.find(':', pos);
+                            if (pos == std::string::npos) return 0;
+                            pos++; // skip colon
+                            // Skip whitespace
+                            while (pos < json.size() && (json[pos] == ' ' || json[pos] == '\n')) pos++;
+                            // Read the number
+                            std::string num;
+                            while (pos < json.size() && (json[pos] >= '0' && json[pos] <= '9')) {
+                                num += json[pos];
+                                pos++;
+                            }
+                            if (num.empty()) return 0;
+                            try { return std::stoll(num); } catch (...) { return 0; }
+                        };
+
+                        int64_t startTime = extractTime(startBlock);
+                        int64_t endTime = extractTime(endBlock);
+
+                        if (startTime > 0 && endTime > startTime) {
+                            double actualTime = static_cast<double>(endTime - startTime);
+                            // Expected time for blocksInPeriod blocks at 10 min each
+                            double expectedTime = blocksInPeriod * 10.0 * 60.0;
+                            // Adjustment factor: if actual < expected, difficulty goes up
+                            double ratio = actualTime / expectedTime;
+                            // Clamp to [0.25, 4.0] as per Bitcoin protocol
+                            if (ratio < 0.25) ratio = 0.25;
+                            if (ratio > 4.0) ratio = 4.0;
+                            QString sign = (ratio < 1.0) ? QStringLiteral("+") : QStringLiteral("");
+                            double pct = (1.0 / ratio - 1.0) * 100.0;
+                            labelAdjustmentEst->setText(
+                                QString::number(ratio, 'f', 4) +
+                                QStringLiteral(" (") + sign + QString::number(pct, 'f', 1) + QStringLiteral("%)"));
+                        }
+                    }
+                }
+            } else {
+                labelAdjustmentEst->setText(tr("N/A (new period)"));
+            }
+        }
+
+        // Personal hashrate (from mining session)
+        if (m_mining) {
+            auto now = std::chrono::steady_clock::now();
+            double elapsed = std::chrono::duration<double>(now - m_miningStartTime).count();
+            if (elapsed > 0) {
+                // Very rough estimate: blocks found / time * difficulty * 2^32
+                // For CPU mining on low difficulty, this gives a rough H/s
+                double diff = 0;
+                std::string diffStr;
+                if (RPCConsole::RPCExecuteCommandLine(clientModel->node(), diffStr, "getdifficulty")) {
+                    try { diff = std::stod(diffStr); } catch (...) {}
+                }
+                if (diff > 0 && m_blocksMinedSession > 0) {
+                    // hashrate ≈ (blocks_found * difficulty * 2^32) / elapsed_seconds
+                    double hps = (static_cast<double>(m_blocksMinedSession.load()) * diff * 4294967296.0) / elapsed;
+                    labelPersonalHashrate->setText(formatHashrate(hps));
+                }
+            }
+        } else {
+            labelPersonalHashrate->setText(QStringLiteral("0 H/s"));
+        }
+
+    } catch (...) {
+        // Silently ignore RPC errors (node might not be ready)
+    }
+}
+
+void OverviewPage::toggleMining()
+{
+    if (m_mining) {
+        // Stop mining
+        m_mining = false;
+        btnMine->setText(tr("Stopping..."));
+        btnMine->setEnabled(false);
+
+        // Wait for mining thread to finish in a detached manner
+        // to avoid blocking the UI
+        if (m_miningThread.joinable()) {
+            std::thread([this]() {
+                m_miningThread.join();
+                QMetaObject::invokeMethod(this, [this]() {
+                    btnMine->setText(tr("Start Mining"));
+                    btnMine->setEnabled(true);
+                    labelPersonalHashrate->setText(QStringLiteral("0 H/s"));
+                }, Qt::QueuedConnection);
+            }).detach();
+        }
+    } else {
+        // Start mining
+        if (!clientModel || !walletModel) return;
+
+        m_mining = true;
+        m_blocksMinedSession = 0;
+        m_miningStartTime = std::chrono::steady_clock::now();
+        btnMine->setText(tr("Stop Mining"));
+
+        m_miningThread = std::thread([this]() {
+            while (m_mining) {
+                try {
+                    // Get a new address for each block (privacy)
+                    std::string address;
+                    if (!RPCConsole::RPCExecuteCommandLine(
+                            clientModel->node(), address, "getnewaddress",
+                            nullptr, walletModel->getWalletName())) {
+                        // If getnewaddress fails, wait and retry
+                        std::this_thread::sleep_for(std::chrono::seconds(1));
+                        continue;
+                    }
+
+                    // Remove any quotes or whitespace from the address
+                    address.erase(std::remove(address.begin(), address.end(), '"'), address.end());
+                    address.erase(std::remove(address.begin(), address.end(), '\n'), address.end());
+                    address.erase(std::remove(address.begin(), address.end(), ' '), address.end());
+
+                    if (address.empty()) {
+                        std::this_thread::sleep_for(std::chrono::seconds(1));
+                        continue;
+                    }
+
+                    // Mine 1 block to this address
+                    // maxtries=500000 to allow stopping reasonably quickly
+                    std::string genResult;
+                    std::string genCmd = "generatetoaddress 1 " + address + " 500000";
+                    RPCConsole::RPCExecuteCommandLine(
+                        clientModel->node(), genResult, genCmd,
+                        nullptr, walletModel->getWalletName());
+
+                    // Check if a block was actually found (result contains a hash)
+                    if (!genResult.empty() && genResult.find_first_of("0123456789abcdef") != std::string::npos) {
+                        m_blocksMinedSession++;
+                    }
+
+                    // Brief pause to prevent hammering
+                    std::this_thread::sleep_for(std::chrono::milliseconds(100));
+
+                } catch (...) {
+                    std::this_thread::sleep_for(std::chrono::seconds(2));
+                }
+            }
+        });
+    }
+}
+
+void OverviewPage::handleTransactionClicked(const QModelIndex &index)
+{
+    if(filter)
+        Q_EMIT transactionClicked(filter->mapToSource(index));
+}
+
+void OverviewPage::setPrivacy(bool privacy)
+{
+    m_privacy = privacy;
+    clientModel->getOptionsModel()->setOption(OptionsModel::OptionID::MaskValues, privacy);
+    const auto& balances = walletModel->getCachedBalance();
+    if (balances.balance != -1) {
+        setBalance(balances);
+    }
+
+    ui->listTransactions->setVisible(!m_privacy);
+
+    const QString status_tip = m_privacy ? tr("Privacy mode activated for the Overview tab. To unmask the values, uncheck Settings->Mask values.") : "";
+    setStatusTip(status_tip);
+    QStatusTipEvent event(status_tip);
+    QApplication::sendEvent(this, &event);
+}
+
+OverviewPage::~OverviewPage()
+{
+    // Stop mining thread before destroying
+    m_mining = false;
+    if (m_miningThread.joinable()) {
+        m_miningThread.join();
+    }
+    delete ui;
+}
+
+void OverviewPage::setBalance(const interfaces::WalletBalances& balances)
+{
+    BitcoinUnit unit = walletModel->getOptionsModel()->getDisplayUnit();
+    ui->labelBalance->setText(BitcoinUnits::formatWithPrivacy(unit, balances.balance, BitcoinUnits::SeparatorStyle::ALWAYS, m_privacy));
+    ui->labelUnconfirmed->setText(BitcoinUnits::formatWithPrivacy(unit, balances.unconfirmed_balance, BitcoinUnits::SeparatorStyle::ALWAYS, m_privacy));
+    ui->labelImmature->setText(BitcoinUnits::formatWithPrivacy(unit, balances.immature_balance, BitcoinUnits::SeparatorStyle::ALWAYS, m_privacy));
+    ui->labelTotal->setText(BitcoinUnits::formatWithPrivacy(unit, balances.balance + balances.unconfirmed_balance + balances.immature_balance, BitcoinUnits::SeparatorStyle::ALWAYS, m_privacy));
+    // only show immature (newly mined) balance if it's non-zero, so as not to complicate things
+    // for the non-mining users
+    bool showImmature = balances.immature_balance != 0;
+
+    ui->labelImmature->setVisible(showImmature);
+    ui->labelImmatureText->setVisible(showImmature);
+}
+
+void OverviewPage::setClientModel(ClientModel *model)
+{
+    this->clientModel = model;
+    if (model) {
+        // Show warning, for example if this is a prerelease version
+        connect(model, &ClientModel::alertsChanged, this, &OverviewPage::updateAlerts);
+        updateAlerts(model->getStatusBarWarnings());
+
+        connect(model->getOptionsModel(), &OptionsModel::fontForMoneyChanged, this, &OverviewPage::setMonospacedFont);
+        setMonospacedFont(clientModel->getOptionsModel()->getFontForMoney());
+
+        // Enable the mine button now that we have a client model
+        if (btnMine) btnMine->setEnabled(true);
+
+        // Start polling mining/network info
+        if (miningInfoTimer) miningInfoTimer->start(3000);
+    }
+}
+
+void OverviewPage::setWalletModel(WalletModel *model)
+{
+    this->walletModel = model;
+    if(model && model->getOptionsModel())
+    {
+        // Set up transaction list
+        filter.reset(new TransactionFilterProxy());
+        filter->setSourceModel(model->getTransactionTableModel());
+        filter->setDynamicSortFilter(true);
+        filter->setSortRole(Qt::EditRole);
+        filter->setShowInactive(false);
+        filter->sort(TransactionTableModel::Date, Qt::DescendingOrder);
+
+        ui->listTransactions->setModel(filter.get());
+        ui->listTransactions->setModelColumn(TransactionTableModel::ToAddress);
+
+        connect(filter.get(), &TransactionFilterProxy::rowsInserted, this, &OverviewPage::LimitTransactionRows);
+        connect(filter.get(), &TransactionFilterProxy::rowsRemoved, this, &OverviewPage::LimitTransactionRows);
+        connect(filter.get(), &TransactionFilterProxy::rowsMoved, this, &OverviewPage::LimitTransactionRows);
+        LimitTransactionRows();
+        // Keep up to date with wallet
+        setBalance(model->getCachedBalance());
+        connect(model, &WalletModel::balanceChanged, this, &OverviewPage::setBalance);
+
+        connect(model->getOptionsModel(), &OptionsModel::displayUnitChanged, this, &OverviewPage::updateDisplayUnit);
+    }
+
+    // update the display unit, to not use the default ("BTC")
+    updateDisplayUnit();
+}
+
+void OverviewPage::changeEvent(QEvent* e)
+{
+    if (e->type() == QEvent::PaletteChange) {
+        QIcon icon = m_platform_style->SingleColorIcon(QStringLiteral(":/icons/warning"));
+        ui->labelTransactionsStatus->setIcon(icon);
+        ui->labelWalletStatus->setIcon(icon);
+    }
+
+    QWidget::changeEvent(e);
+}
+
+// Only show most recent NUM_ITEMS rows
+void OverviewPage::LimitTransactionRows()
+{
+    if (filter && ui->listTransactions && ui->listTransactions->model() && filter.get() == ui->listTransactions->model()) {
+        for (int i = 0; i < filter->rowCount(); ++i) {
+            ui->listTransactions->setRowHidden(i, i >= NUM_ITEMS);
+        }
+    }
+}
+
+void OverviewPage::updateDisplayUnit()
+{
+    if (walletModel && walletModel->getOptionsModel()) {
+        const auto& balances = walletModel->getCachedBalance();
+        if (balances.balance != -1) {
+            setBalance(balances);
+        }
+
+        // Update txdelegate->unit with the current unit
+        txdelegate->unit = walletModel->getOptionsModel()->getDisplayUnit();
+
+        ui->listTransactions->update();
+    }
+}
+
+void OverviewPage::updateAlerts(const QString &warnings)
+{
+    this->ui->labelAlerts->setVisible(!warnings.isEmpty());
+    this->ui->labelAlerts->setText(warnings);
+}
+
+void OverviewPage::showOutOfSyncWarning(bool fShow)
+{
+    ui->labelWalletStatus->setVisible(fShow);
+    ui->labelTransactionsStatus->setVisible(fShow);
+}
+
+void OverviewPage::setMonospacedFont(const QFont& f)
+{
+    ui->labelBalance->setFont(f);
+    ui->labelUnconfirmed->setFont(f);
+    ui->labelImmature->setFont(f);
+    ui->labelTotal->setFont(f);
+}

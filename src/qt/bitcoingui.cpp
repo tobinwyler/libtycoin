@@ -107,7 +107,11 @@ BitcoinGUI::BitcoinGUI(interfaces::Node& node, const PlatformStyle *_platformSty
     enableWallet = WalletModel::isWalletEnabled();
 #endif // ENABLE_WALLET
     QApplication::setWindowIcon(m_network_style->getTrayAndWindowIcon());
+    // Force high-res icon for WSL/X11
+    setWindowIcon(QIcon(QStringLiteral(":/icons/bitcoin")));
     setWindowIcon(m_network_style->getTrayAndWindowIcon());
+    // Force high-res icon for WSL/X11
+    setWindowIcon(QIcon(QStringLiteral(":/icons/bitcoin")));
     updateWindowTitle();
 
     rpcConsole = new RPCConsole(node, _platformStyle, nullptr);
@@ -323,9 +327,9 @@ void BitcoinGUI::createActions()
     signMessageAction->setStatusTip(tr("Sign messages with your Libtycoin addresses to prove you own them"));
     verifyMessageAction = new QAction(tr("&Verify message…"), this);
     verifyMessageAction->setStatusTip(tr("Verify messages to ensure they were signed with specified Libtycoin addresses"));
-    m_load_psbt_action = new QAction(tr("&Load PSBT from file…"), this);
+    m_load_psbt_action = new QAction(tr("&Load PSLT from file…"), this);
     m_load_psbt_action->setStatusTip(tr("Load Partially Signed Libtycoin Transaction"));
-    m_load_psbt_clipboard_action = new QAction(tr("Load PSBT from &clipboard…"), this);
+    m_load_psbt_clipboard_action = new QAction(tr("Load PSLT from &clipboard…"), this);
     m_load_psbt_clipboard_action->setStatusTip(tr("Load Partially Signed Libtycoin Transaction from clipboard"));
 
     openRPCConsoleAction = new QAction(tr("Node window"), this);
@@ -1192,8 +1196,13 @@ void BitcoinGUI::setNumBlocks(int count, const QDateTime& blockDate, double nVer
 
     tooltip = tr("Processed %n block(s) of transaction history.", "", count);
 
-    // Set icon state: spinning if catching up, tick otherwise
-    if (secs < MAX_BLOCK_TIME_GAP) {
+    // Set icon state: check if synced by comparing headers to blocks
+    // Instead of arbitrary time gap, compare actual chain state
+    int headersTip = clientModel->getHeaderTipHeight();
+    int numPeers = clientModel->getNumConnections();
+    bool isSynced = (numPeers == 0) || (headersTip >= 0 && count >= headersTip);
+
+    if (isSynced) {
         tooltip = tr("Up to date") + QString(".<br>") + tooltip;
         labelBlocksIcon->setThemedPixmap(QStringLiteral(":/icons/synced"), STATUSBAR_ICONSIZE, STATUSBAR_ICONSIZE);
 

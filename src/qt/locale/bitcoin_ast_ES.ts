@@ -55,12 +55,12 @@
     </message>
     <message>
         <source>These are your Libtycoin addresses for sending payments. Always check the amount and the receiving address before sending coins.</source>
-        <translation type="unfinished">Estes son les tuyes direcciones de Bitcoin pa mandar pagos. Siempre revisa la cantidá y la dirección de recibimientu antes de mandar los coins.</translation>
+        <translation type="unfinished">Estes son les tuyes direcciones de Libtycoin pa mandar pagos. Siempre revisa la cantidá y la dirección de recibimientu antes de mandar los coins.</translation>
     </message>
     <message>
         <source>These are your Libtycoin addresses for receiving payments. Use the 'Create new receiving address' button in the receive tab to create new addresses.
 Signing is only possible with addresses of the type 'legacy'.</source>
-        <translation type="unfinished">Estes son les tuyes direcciones de Bitcoin pa recibir pagos. Usa el botón 'Crear nueva dirección de recibimientu' na solapa de recibir pa crear nueves direcciones.
+        <translation type="unfinished">Estes son les tuyes direcciones de Libtycoin pa recibir pagos. Usa el botón 'Crear nueva dirección de recibimientu' na solapa de recibir pa crear nueves direcciones.
 La firma ye possible solamentu con direcciones del tipu 'legacy'.</translation>
     </message>
     <message>
@@ -160,7 +160,7 @@ La firma ye possible solamentu con direcciones del tipu 'legacy'.</translation>
         <translation type="unfinished">Confirmar el cifrado de la cartera</translation>
     </message>
     <message>
-        <source>Warning: If you encrypt your wallet and lose your passphrase, you will &lt;b&gt;LOSE ALL OF YOUR BITCOINS&lt;/b&gt;!</source>
+        <source>Warning: If you encrypt your wallet and lose your passphrase, you will &lt;b&gt;LOSE ALL OF YOUR LIBTYCOINS&lt;/b&gt;!</source>
         <translation type="unfinished">Advertencia: Si cifras la tua cartera y pierdes la frase de seguridá, ¡perderás &lt;b&gt;TOOS LOS TUYOS BITCOINS&lt;/b&gt;!</translation>
     </message>
     <message>
@@ -188,8 +188,8 @@ La firma ye possible solamentu con direcciones del tipu 'legacy'.</translation>
         <translation type="unfinished">Atrás</translation>
     </message>
     <message>
-        <source>Remember that encrypting your wallet cannot fully protect your bitcoins from being stolen by malware infecting your computer.</source>
-        <translation type="unfinished">Recuerda que cifrar la tua cartera nun puede protexer completamente los tuyos bitcoins de ser robados por malware que infecte tu ordenador.</translation>
+        <source>Remember that encrypting your wallet cannot fully protect your libtycoins from being stolen by malware infecting your computer.</source>
+        <translation type="unfinished">Recuerda que cifrar la tua cartera nun puede protexer completamente los tuyos libtycoins de ser robados por malware que infecte tu ordenador.</translation>
     </message>
     <message>
         <source>Wallet to be encrypted</source>
@@ -400,7 +400,7 @@ La firma ye possible solamentu con direcciones del tipu 'legacy'.</translation>
     </message>
     <message>
         <source>Send coins to a Libtycoin address</source>
-        <translation type="unfinished">Enviar monedas a una dirección de Bitcoin</translation>
+        <translation type="unfinished">Enviar monedas a una dirección de Libtycoin</translation>
     </message>
     <message>
         <source>Backup wallet to another location</source>
@@ -444,7 +444,7 @@ La firma ye possible solamentu con direcciones del tipu 'legacy'.</translation>
     </message>
     <message>
         <source>Sign messages with your Libtycoin addresses to prove you own them</source>
-        <translation type="unfinished">Firmar mensajes con les tuyas direcciones de Bitcoin pa probar que les tienes</translation>
+        <translation type="unfinished">Firmar mensajes con les tuyas direcciones de Libtycoin pa probar que les tienes</translation>
     </message>
     <message>
         <source>&amp;Verify message…</source>
@@ -452,11 +452,11 @@ La firma ye possible solamentu con direcciones del tipu 'legacy'.</translation>
     </message>
     <message>
         <source>Verify messages to ensure they were signed with specified Libtycoin addresses</source>
-        <translation type="unfinished">Verificar los mensajes pa asegurar que fueron firmados con les direcciones de Bitcoin especificaes</translation>
+        <translation type="unfinished">Verificar los mensajes pa asegurar que fueron firmados con les direcciones de Libtycoin especificaes</translation>
     </message>
     <message>
-        <source>&amp;Load PSBT from file…</source>
-        <translation type="unfinished">&amp;Cargar PSBT dende el ficheru…</translation>
+        <source>&amp;Load PSLT from file…</source>
+        <translation type="unfinished">&amp;Cargar PSLT dende el ficheru…</translation>
     </message>
     <message>
         <source>Open &amp;URI…</source>
@@ -562,15 +562,15 @@ La firma ye possible solamentu con direcciones del tipu 'legacy'.</translation>
     </message>
     <message>
         <source>Load Partially Signed Libtycoin Transaction</source>
-        <translation type="unfinished">Cargar Transacción de Bitcoin Parcialmente Firmada</translation>
+        <translation type="unfinished">Cargar Transacción de Libtycoin Parcialmente Firmada</translation>
     </message>
     <message>
-        <source>Load PSBT from &amp;clipboard…</source>
-        <translation type="unfinished">Cargar PSBT dende el &amp;portapapeles…</translation>
+        <source>Load PSLT from &amp;clipboard…</source>
+        <translation type="unfinished">Cargar PSLT dende el &amp;portapapeles…</translation>
     </message>
     <message>
         <source>Load Partially Signed Libtycoin Transaction from clipboard</source>
-        <translation type="unfinished">Cargar Transacción de Bitcoin Parcialmente Firmada dende el portapapeles</translation>
+        <translation type="unfinished">Cargar Transacción de Libtycoin Parcialmente Firmada dende el portapapeles</translation>
     </message>
     <message>
         <source>Node window</source>
@@ -628,7 +628,7 @@ La firma ye possible solamentu con direcciones del tipu 'legacy'.</translation>
     </message>
     <message>
         <source>Show the %1 help message to get a list with possible Libtycoin command-line options</source>
-        <translation type="unfinished">Amosar el mensaxe d’ayuda de %1 pa ver una llista de les posibles opciones de la llinia de comandos de Bitcoin</translation>
+        <translation type="unfinished">Amosar el mensaxe d’ayuda de %1 pa ver una llista de les posibles opciones de la llinia de comandos de Libtycoin</translation>
     </message>
     <message>
         <source>&amp;Mask values</source>
@@ -690,7 +690,7 @@ La firma ye possible solamentu con direcciones del tipu 'legacy'.</translation>
         <source>%n active connection(s) to Libtycoin network.</source>
         <extracomment>A substring of the tooltip.</extracomment>
         <translation type="unfinished">
-            <numerusform>%n conexión(es) activa(es) a la rede de Bitcoin</numerusform>
+            <numerusform>%n conexión(es) activa(es) a la rede de Libtycoin</numerusform>
         </translation>
     </message>
     <message>
@@ -823,7 +823,7 @@ La firma ye possible solamentu con direcciones del tipu 'legacy'.</translation>
     </message>
     </context>
 <context>
-    <name>PSBTOperationsDialog</name>
+    <name>PSLTOperationsDialog</name>
     <message numerus="yes">
         <source>Signed %n input(s), but more signatures are still required.</source>
         <translation type="unfinished">

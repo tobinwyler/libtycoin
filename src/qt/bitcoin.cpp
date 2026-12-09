@@ -23,6 +23,7 @@
 #include <qt/guiconstants.h>
 #include <qt/guiutil.h>
 #include <qt/initexecutor.h>
+#include <QTcpSocket>
 #include <qt/intro.h>
 #include <qt/networkstyle.h>
 #include <qt/optionsmodel.h>
@@ -323,6 +324,24 @@ void BitcoinApplication::requestInitialize()
 {
     qDebug() << __func__ << ": Requesting initialize";
     startThread();
+    // Auto-detect free Tor control port for embedded Tor
+    if (!gArgs.IsArgSet("-torcontrol")) {
+        QTcpSocket ctrlTest;
+        ctrlTest.connectToHost("127.0.0.1", 9051);
+        if (ctrlTest.waitForConnected(500)) {
+            ctrlTest.disconnectFromHost();
+            for (uint16_t p = 9151; p <= 9199; ++p) {
+                QTcpSocket t;
+                t.connectToHost("127.0.0.1", p);
+                if (!t.waitForConnected(200)) {
+                    gArgs.ForceSetArg("-torcontrol", "127.0.0.1:" + std::to_string(p));
+                    break;
+                }
+                t.disconnectFromHost();
+            }
+        }
+    }
+
     Q_EMIT requestedInitialize();
 }
 

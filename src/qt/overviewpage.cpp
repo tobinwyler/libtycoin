@@ -503,7 +503,7 @@ void OverviewPage::updateMiningInfo()
                         };
 
                         int64_t startTime = extractTime(startBlock);
-                        int64_t endTime = extractTime(endBlock);
+                        int64_t endTime = std::chrono::duration_cast<std::chrono::seconds>(std::chrono::system_clock::now().time_since_epoch()).count();
 
                         if (startTime > 0 && endTime > startTime) {
                             double actualTime = static_cast<double>(endTime - startTime);
@@ -512,8 +512,14 @@ void OverviewPage::updateMiningInfo()
                             if (ratio < 0.25) ratio = 0.25;
                             if (ratio > 4.0) ratio = 4.0;
                             double multiplier = 1.0 / ratio;
-                            ui->labelAdjustmentEst->setText(
-                                QStringLiteral("Difficulty ×") + QString::number(multiplier, 'f', 2));
+                            if (multiplier >= 1.0) {
+                                ui->labelAdjustmentEst->setText(
+                                    QStringLiteral("Difficulty ×") + QString::number(multiplier, 'f', 2));
+                            } else {
+                                double divisor = 1.0 / multiplier;
+                                ui->labelAdjustmentEst->setText(
+                                    QStringLiteral("Difficulty ÷") + QString::number(divisor, 'f', 2));
+                            }
                         }
                     }
                 }

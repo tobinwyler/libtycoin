@@ -80,9 +80,12 @@ private:
     bool m_torEnabled{false};
     QProcess *m_torProcess{nullptr};
     bool m_torStarting{false};
-    bool m_torExternal{false};
+    bool m_torUserOff{false};
     QString m_torExtractDir;
     uint16_t m_torSocksPort{9050};
+    uint16_t m_torControlPort{9051};
+    QTimer *m_onionTimer{nullptr};
+    int m_onionRetries{0};
     std::atomic<uint64_t> m_hashAttempts{0};
     std::thread m_miningThread;
     std::atomic<int> m_blocksMinedSession{0};
@@ -118,6 +121,7 @@ private Q_SLOTS:
     void stopTorProcess();
     void onTorReadyRead();
     void onTorProcessFinished(int exitCode, QProcess::ExitStatus exitStatus);
+    void disconnectClearnetPeers();
     void toggleStratum();
     void toggleAsicSection();
     void updateAsicInfo();

@@ -10,8 +10,14 @@
 #include <qt/guiconstants.h>
 #include <qt/guiutil.h>
 #include <qt/optionsmodel.h>
+#include <net.h>
+#include <net_processing.h>
 #include <netbase.h>
+#include <interfaces/node.h>
 #include <common/args.h>
+#include <kernel/chainparams.h>
+#include <node/context.h>
+#include <torcontrol.h>
 #include <qt/platformstyle.h>
 #include <qt/rpcconsole.h>
 #include <qt/stratumserver.h>
@@ -176,11 +182,6 @@ void OverviewPage::setupMiningSection()
 
     connect(ui->btnMine, &QPushButton::clicked, this, &OverviewPage::toggleMining);
     connect(ui->btnTor, &QPushButton::clicked, this, &OverviewPage::toggleTor);
-    // Detect if Tor proxy was set via conf file at startup
-    auto proxyOpt = GetProxy(NET_IPV4);
-    if (proxyOpt.has_value() && proxyOpt->proxy.ToStringAddrPort() == "127.0.0.1:9050") {
-        m_torEnabled = true;
-    }
     updateTorStatus();
 
     // Timer for polling mining/network info (every 3 seconds)
@@ -634,14 +635,38 @@ void OverviewPage::toggleTor()
 {
     if (!clientModel) return;
 
-    if (m_torEnabled) {
-        // Turn Tor OFF
-        SetProxy(NET_IPV4, Proxy());
-        SetProxy(NET_IPV6, Proxy());
-        SetProxy(NET_ONION, Proxy());
+    if (m_torEnabled || m_torStarting) {
+        // Turn Tor OFF — stop Tor and restore clearnet networks
+        m_torUserOff = true;
         m_torEnabled = false;
+        m_torStarting = false;
+
+        // Stop the onion check timer if still running
+        if (m_onionTimer) {
+            m_onionTimer->stop();
+            m_onionTimer->deleteLater();
+            m_onionTimer = nullptr;
+        }
+
+        // Disable button during shutdown
+        ui->btnTor->setEnabled(false);
+        ui->btnTor->setText(tr("Tor: ..."));
+        ui->btnTor->setStyleSheet("QPushButton { background-color: #5f5f2d; color: white; font-weight: bold; }");
 
         stopTorProcess();
+
+        // Reset TorController so it doesn't hold a stale connection
+        if (clientModel) {
+            node::NodeContext* ctx = clientModel->node().context();
+            if (ctx) {
+                ctx->tor_controller.reset();
+            }
+        }
+
+        UnsetProxy(NET_IPV4);
+        UnsetProxy(NET_IPV6);
+        UnsetProxy(NET_ONION);
+        g_reachable_nets.Reset();
 
         // Reconnect without Tor
         std::string result;
@@ -650,11 +675,33 @@ void OverviewPage::toggleTor()
         RPCConsole::RPCExecuteCommandLine(
             clientModel->node(), result, "setnetworkactive true");
 
-        updateTorStatus();
+        // Wait until the SOCKS port is truly free before enabling the button
+        auto checkPort = [](uint16_t port) -> bool {
+            QTcpSocket t;
+            t.connectToHost("127.0.0.1", port);
+            if (t.waitForConnected(200)) {
+                t.disconnectFromHost();
+                return false; // port still in use
+            }
+            return true; // port free
+        };
+
+        uint16_t socksPort = m_torSocksPort;
+        uint16_t ctrlPort = m_torControlPort;
+        QTimer *shutdownTimer = new QTimer(this);
+        connect(shutdownTimer, &QTimer::timeout, this, [this, shutdownTimer, checkPort, socksPort, ctrlPort]() {
+            if (checkPort(socksPort) && checkPort(ctrlPort)) {
+                shutdownTimer->stop();
+                shutdownTimer->deleteLater();
+                updateTorStatus();
+                ui->btnTor->setEnabled(true);
+            }
+        });
+        shutdownTimer->start(200);
     } else {
         // Turn Tor ON
+        m_torUserOff = false;
         startTorProcess();
-        // Success is handled asynchronously in onTorReadyRead
     }
 }
 
@@ -708,33 +755,32 @@ bool OverviewPage::startTorProcess()
         return false;
     }
 
-    // Find free SOCKS port
-    m_torSocksPort = 9050;
-    {
-        QTcpSocket sockTest;
-        sockTest.connectToHost("127.0.0.1", m_torSocksPort);
-        if (sockTest.waitForConnected(500)) {
-            sockTest.disconnectFromHost();
-            for (uint16_t p = 9150; p <= 9199; ++p) {
-                QTcpSocket t;
-                t.connectToHost("127.0.0.1", p);
-                if (!t.waitForConnected(200)) {
-                    m_torSocksPort = p;
-                    break;
-                }
-                t.disconnectFromHost();
-            }
+    // Find a free SOCKS/Control port pair for our own Tor instance
+    // Scan from 9050 upward in steps of 2 (SOCKS=even, Control=odd)
+    auto isPortFree = [](uint16_t port) -> bool {
+        QTcpSocket t;
+        t.connectToHost("127.0.0.1", port);
+        if (t.waitForConnected(200)) {
+            t.disconnectFromHost();
+            return false;
+        }
+        return true;
+    };
+
+    bool portFound = false;
+    uint16_t controlPort = 0;
+    for (uint16_t p = 9050; p <= 65534; p += 2) {
+        if (isPortFree(p) && isPortFree(p + 1)) {
+            m_torSocksPort = p;
+            controlPort = p + 1;
+            portFound = true;
+            break;
         }
     }
-
-    // Read control port from gArgs (auto-detected at startup)
-    std::string torCtrlStr = gArgs.GetArg("-torcontrol", "127.0.0.1:9051");
-    uint16_t controlPort = 9051;
-    {
-        auto pos = torCtrlStr.rfind(':');
-        if (pos != std::string::npos) {
-            controlPort = static_cast<uint16_t>(std::stoi(torCtrlStr.substr(pos + 1)));
-        }
+    if (!portFound) {
+        ui->btnTor->setText(tr("Tor: ERR"));
+        ui->btnTor->setStyleSheet("QPushButton { background-color: #5f2d2d; color: white; font-weight: bold; }");
+        return false;
     }
 
     if (!m_torProcess) {
@@ -764,6 +810,8 @@ bool OverviewPage::startTorProcess()
     ui->btnTor->setStyleSheet("QPushButton { background-color: #5f5f2d; color: white; font-weight: bold; }");
     ui->btnTor->setEnabled(false);
 
+    m_torControlPort = controlPort;
+
     m_torProcess->start(torPath, QStringList() << "--SocksPort" << QString::number(m_torSocksPort) << "--ControlPort" << QString::number(controlPort) << "--CookieAuthentication" << "1"
                                                << "--DataDirectory" << m_torExtractDir + "/data");
 
@@ -776,6 +824,19 @@ bool OverviewPage::startTorProcess()
     }
 
     return true;
+}
+
+void OverviewPage::disconnectClearnetPeers()
+{
+    if (!clientModel) return;
+
+    interfaces::Node::NodesStats stats;
+    clientModel->node().getNodesStats(stats);
+    for (const auto& [nodeStats, fStateStats, stateStats] : stats) {
+        if (nodeStats.m_network != NET_ONION) {
+            clientModel->node().disconnectById(nodeStats.nodeid);
+        }
+    }
 }
 
 void OverviewPage::onTorReadyRead()
@@ -791,9 +852,14 @@ void OverviewPage::onTorReadyRead()
         SetProxy(NET_IPV4, torProxy);
         SetProxy(NET_IPV6, torProxy);
         SetProxy(NET_ONION, torProxy);
+        g_reachable_nets.RemoveAll();
+        g_reachable_nets.Add(NET_ONION);
         m_torEnabled = true;
         m_torStarting = false;
 
+        disconnectClearnetPeers();
+
+        // Reconnect through Tor
         if (clientModel) {
             std::string result;
             RPCConsole::RPCExecuteCommandLine(
@@ -802,8 +868,50 @@ void OverviewPage::onTorReadyRead()
                 clientModel->node(), result, "setnetworkactive true");
         }
 
-        updateTorStatus();
-        ui->btnTor->setEnabled(true);
+        // Poll until TorController successfully registers the .onion
+        // Each tick: check if .onion is in getnetworkinfo; if not, (re)create
+        // TorController so it retries authentication with the cookie file
+        if (m_onionTimer) {
+            m_onionTimer->stop();
+            m_onionTimer->deleteLater();
+        }
+        m_onionTimer = new QTimer(this);
+        m_onionRetries = 0;
+        connect(m_onionTimer, &QTimer::timeout, this, [this]() {
+            // If Tor was turned off while waiting, stop checking
+            if (!m_torEnabled) {
+                m_onionTimer->stop();
+                m_onionTimer->deleteLater();
+                m_onionTimer = nullptr;
+                return;
+            }
+            if (clientModel) {
+                std::string result;
+                if (RPCConsole::RPCExecuteCommandLine(
+                        clientModel->node(), result, "getnetworkinfo") && result.find(".onion") != std::string::npos) {
+                    // .onion registered, enable the button
+                    m_onionTimer->stop();
+                    m_onionTimer->deleteLater();
+                    m_onionTimer = nullptr;
+                    updateTorStatus();
+                    ui->btnTor->setEnabled(true);
+                    return;
+                }
+
+                // .onion not yet registered — (re)create TorController
+                m_onionRetries++;
+                if (m_onionRetries <= 1 || (m_onionRetries % 3 == 0)) {
+                    node::NodeContext* ctx = clientModel->node().context();
+                    if (ctx) {
+                        CService onion_target = DefaultOnionServiceTarget(Params().GetDefaultPort());
+                        std::string tor_control = strprintf("127.0.0.1:%d", m_torControlPort);
+                        ctx->tor_controller.reset();
+                        ctx->tor_controller = std::make_unique<TorController>(tor_control, onion_target);
+                    }
+                }
+            }
+        });
+        m_onionTimer->start(2000);
     }
 }
 
@@ -812,57 +920,50 @@ void OverviewPage::onTorProcessFinished(int exitCode, QProcess::ExitStatus exitS
     Q_UNUSED(exitCode);
     Q_UNUSED(exitStatus);
 
+    // User deliberately turned Tor off — do nothing
+    if (m_torUserOff) return;
+
     if (m_torStarting) {
         QByteArray err = m_torProcess ? m_torProcess->readAllStandardError() : QByteArray();
 
         if (err.contains("Address already in use") || err.contains("Could not bind")) {
-            const CService torService = LookupNumeric("127.0.0.1", m_torSocksPort);
-            const Proxy torProxy(torService);
-            SetProxy(NET_IPV4, torProxy);
-            SetProxy(NET_IPV6, torProxy);
-            SetProxy(NET_ONION, torProxy);
-            m_torEnabled = true;
-
-            if (clientModel) {
-                std::string result;
-                RPCConsole::RPCExecuteCommandLine(
-                    clientModel->node(), result, "setnetworkactive false");
-                RPCConsole::RPCExecuteCommandLine(
-                    clientModel->node(), result, "setnetworkactive true");
-            }
-
-            updateTorStatus();
+            // Port conflict — try next available port
+            m_torStarting = false;
+            ui->btnTor->setEnabled(true);
+            startTorProcess();
+            return;
         } else {
+            // Tor failed to start — show error, user can retry manually
             m_torEnabled = false;
+            m_torStarting = false;
+            ui->btnTor->setEnabled(true);
             updateTorStatus();
+            return;
         }
-
-        m_torStarting = false;
-        ui->btnTor->setEnabled(true);
-
     } else if (m_torEnabled) {
+        // Tor crashed while active — restart automatically
         m_torEnabled = false;
-        SetProxy(NET_IPV4, Proxy());
-        SetProxy(NET_IPV6, Proxy());
-        SetProxy(NET_ONION, Proxy());
-        updateTorStatus();
-        ui->btnTor->setEnabled(true);
+        startTorProcess();
     }
 }
 
 void OverviewPage::stopTorProcess()
 {
-    if (m_torExternal) {
-        m_torExternal = false;
-        return;
+    if (m_torProcess && m_torProcess->state() != QProcess::NotRunning) {
+        disconnect(m_torProcess, QOverload<int, QProcess::ExitStatus>::of(&QProcess::finished),
+                   this, &OverviewPage::onTorProcessFinished);
+
+        m_torProcess->kill();
+        m_torProcess->waitForFinished(5000);
+
+        // Drain leftover buffers so the next start reads fresh output
+        m_torProcess->readAllStandardOutput();
+        m_torProcess->readAllStandardError();
+
+        connect(m_torProcess, QOverload<int, QProcess::ExitStatus>::of(&QProcess::finished),
+                this, &OverviewPage::onTorProcessFinished);
     }
-    if (m_torProcess && m_torProcess->state() == QProcess::Running) {
-        m_torProcess->terminate();
-        if (!m_torProcess->waitForFinished(5000)) {
-            m_torProcess->kill();
-            m_torProcess->waitForFinished(3000);
-        }
-    }
+    m_torStarting = false;
 }
 
 void OverviewPage::updateTorStatus()

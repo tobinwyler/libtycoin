@@ -171,8 +171,12 @@ public:
         bech32_hrp = "lby";
 
 
-vSeeds.emplace_back("zkc7dm35hdpkcglc5sh3k2l4sxbreobnjea2bhzo5egvz27uiwehigyd.onion.");
+vSeeds.emplace_back("vh6zkg2o7yvdysmhmvqf7wbl3iufcyveuq3bfskmbmwdkanc6nxgj7ad.onion.");
 vSeeds.emplace_back("5.231.221.18");
+vSeeds.emplace_back("pwuwzmmx36myvgcz2do5d6cukltbb6j723acz72snhvkfem7lcrrsiyd.onion.");
+vSeeds.emplace_back("cvxyqyy3ergjjmwfb5qut36bakxhogpc5g7c37lcxot7lnxbabe5p4qd.onion.");
+vSeeds.emplace_back("2asa2awvdgat5z2kbsffp22mfh2nvirzstgcngkcpansnep6dd7qjpad.onion.");
+vSeeds.emplace_back("4egx5k6ziwbwbvk4auoybqcoaz7wa3g44ewui22pxepbp2zycsttj7id.onion.");
 vFixedSeeds.clear();
 
         fDefaultConsistencyChecks = false;
